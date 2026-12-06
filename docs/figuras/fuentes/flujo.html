@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<svg width="500" height="800" viewBox="0 0 500 800">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+
+  <rect class="caja-acento" x="185" y="6" width="130" height="30" rx="15"/>
+  <text class="titulo" x="250" y="26" text-anchor="middle">Inicio</text>
+  <path class="linea" d="M250,36 L250,48" marker-end="url(#f)"/>
+
+  <path class="caja" d="M120,50 L400,50 L382,90 L102,90 Z"/>
+  <text class="texto" x="250" y="67" text-anchor="middle">Leer origen, destino, entrada H, modo,</text>
+  <text class="texto" x="250" y="83" text-anchor="middle">línea de combi, perfil, lluvia y cierres</text>
+  <path class="linea" d="M250,90 L250,102" marker-end="url(#f)"/>
+
+  <rect class="caja" x="80" y="104" width="340" height="36" rx="4"/>
+  <text class="texto" x="250" y="120" text-anchor="middle">q = P80(T_real / T_estimado) con ≥ 10 viajes;</text>
+  <text class="texto" x="250" y="135" text-anchor="middle">si no, q = 1,15</text>
+  <path class="linea" d="M250,140 L250,152" marker-end="url(#f)"/>
+
+  <rect class="caja" x="80" y="154" width="340" height="36" rx="4"/>
+  <text class="texto" x="250" y="170" text-anchor="middle">s = H; se recorre hacia atrás, minuto a minuto,</text>
+  <text class="texto" x="250" y="185" text-anchor="middle">hasta H − 120: la primera s válida es s*</text>
+  <path class="linea" d="M250,190 L250,205" marker-end="url(#f)"/>
+
+  <!-- Caché por franja -->
+  <path class="caja-gris" d="M250,206 L350,232 L250,258 L150,232 Z"/>
+  <text class="texto" x="250" y="229" text-anchor="middle">¿T de la franja</text>
+  <text class="texto" x="250" y="244" text-anchor="middle">de s ya guardado?</text>
+  <path class="linea" d="M150,232 L60,232 L60,282" marker-end="url(#f)"/>
+  <text class="etiqueta" x="82" y="226">no</text>
+  <rect class="caja" x="24" y="284" width="210" height="66" rx="4"/>
+  <text class="texto" x="129" y="300" text-anchor="middle">Dijkstra peatonal desde el</text>
+  <text class="texto" x="129" y="314" text-anchor="middle">destino y vehicular (o por la</text>
+  <text class="texto" x="129" y="328" text-anchor="middle">línea de combi) con factores</text>
+  <text class="texto" x="129" y="342" text-anchor="middle">de la franja; se guarda T</text>
+  <path class="linea" d="M129,350 L129,356 L238,356" marker-end="url(#f)"/>
+  <path class="linea" d="M350,232 L420,232 L420,356 L262,356" marker-end="url(#f)"/>
+  <text class="etiqueta" x="362" y="226">sí: usar T guardado</text>
+  <circle class="caja" cx="250" cy="356" r="10"/>
+  <path class="linea" d="M250,366 L250,378" marker-end="url(#f)"/>
+
+  <path class="caja-gris" d="M250,380 L360,408 L250,436 L140,408 Z"/>
+  <text class="texto" x="250" y="405" text-anchor="middle">s + q·T + B ≤ H ?</text>
+  <path class="linea" d="M360,408 L440,408 L440,446" marker-end="url(#f)"/>
+  <text class="etiqueta" x="372" y="402">sí</text>
+  <rect class="caja" x="392" y="448" width="96" height="28" rx="4"/>
+  <text class="texto" x="440" y="467" text-anchor="middle">s* = s</text>
+  <path class="linea" d="M440,476 L440,628 L185,628 L185,640" marker-end="url(#f)"/>
+  <path class="linea" d="M250,436 L250,516" marker-end="url(#f)"/>
+  <text class="etiqueta" x="256" y="476">no</text>
+
+  <path class="caja-gris" d="M250,518 L330,540 L250,562 L170,540 Z"/>
+  <text class="texto" x="250" y="544" text-anchor="middle">¿s &gt; H − 120?</text>
+  <path class="linea" d="M170,540 L12,540 L12,197 L246,197" marker-end="url(#f)"/>
+  <text class="etiqueta" x="24" y="534">sí: s = s − 1</text>
+  <path class="linea" d="M250,562 L250,576" marker-end="url(#f)"/>
+  <text class="etiqueta" x="256" y="573">no</text>
+
+  <rect class="caja-gris" x="168" y="578" width="164" height="36" rx="4"/>
+  <text class="texto" x="250" y="593" text-anchor="middle">"No hay ruta" o "no se</text>
+  <text class="texto" x="250" y="608" text-anchor="middle">llega a tiempo"; fin</text>
+
+  <rect class="caja" x="60" y="642" width="250" height="36" rx="4"/>
+  <text class="texto" x="185" y="658" text-anchor="middle">Repetir sin lluvia ni cierres:</text>
+  <text class="texto" x="185" y="673" text-anchor="middle">salida habitual s_h</text>
+  <path class="linea" d="M185,678 L185,690" marker-end="url(#f)"/>
+
+  <path class="caja-gris" d="M185,692 L285,714 L185,736 L85,714 Z"/>
+  <text class="texto" x="185" y="718" text-anchor="middle">s_h − s* ≥ 5 min?</text>
+  <path class="linea" d="M85,714 L40,714 L40,760 L120,760" marker-end="url(#f)"/>
+  <text class="etiqueta" x="48" y="708">sí</text>
+  <rect class="caja" x="122" y="746" width="126" height="28" rx="4"/>
+  <text class="chico" x="185" y="765" text-anchor="middle">Aviso con la causa</text>
+  <path class="linea" d="M285,714 L412,714 L412,740" marker-end="url(#f)"/>
+  <text class="etiqueta" x="294" y="708">no</text>
+  <path class="linea" d="M248,760 L328,760" marker-end="url(#f)"/>
+  <rect class="caja-acento" x="330" y="742" width="164" height="40" rx="20"/>
+  <text class="texto" x="412" y="759" text-anchor="middle">Mostrar salida, ruta,</text>
+  <text class="texto" x="412" y="774" text-anchor="middle">punto de bajada; fin</text>
+</svg>
+</body></html>

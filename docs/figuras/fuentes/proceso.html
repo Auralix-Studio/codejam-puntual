@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<svg width="500" height="440" viewBox="0 0 500 440">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+
+  <text class="titulo" x="120" y="20" text-anchor="middle">Proceso actual</text>
+  <rect class="caja" x="20" y="34" width="200" height="40" rx="4"/>
+  <text class="texto" x="120" y="59" text-anchor="middle">Conoce su horario de clases</text>
+  <path class="linea" d="M120,74 L120,96" marker-end="url(#f)"/>
+  <rect class="caja" x="20" y="98" width="200" height="40" rx="4"/>
+  <text class="texto" x="120" y="123" text-anchor="middle">Sale a la hora de costumbre</text>
+  <path class="linea" d="M120,138 L120,160" marker-end="url(#f)"/>
+  <rect class="caja" x="20" y="162" width="200" height="52" rx="4"/>
+  <text class="texto" x="120" y="184" text-anchor="middle">Encuentra lluvia, hora punta</text>
+  <text class="texto" x="120" y="201" text-anchor="middle">o una calle cerrada</text>
+  <path class="linea" d="M120,214 L120,236" marker-end="url(#f)"/>
+  <rect class="caja-gris" x="20" y="238" width="200" height="52" rx="4"/>
+  <text class="texto" x="120" y="260" text-anchor="middle">Riesgo de llegar tarde o de</text>
+  <text class="texto" x="120" y="277" text-anchor="middle">cruzar avenidas con prisa</text>
+  <text class="chico" x="120" y="316" text-anchor="middle">Cada estudiante decide solo;</text>
+  <text class="chico" x="120" y="332" text-anchor="middle">nadie aprende de los viajes</text>
+  <text class="chico" x="120" y="348" text-anchor="middle">anteriores ni del efecto colectivo.</text>
+
+  <line x1="250" y1="10" x2="250" y2="430" stroke="#999" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <text class="titulo" x="380" y="20" text-anchor="middle">Proceso con Puntual</text>
+  <rect class="caja" x="280" y="34" width="200" height="40" rx="4"/>
+  <text class="texto" x="380" y="59" text-anchor="middle">Registra su clase y su zona</text>
+  <path class="linea" d="M380,74 L380,96" marker-end="url(#f)"/>
+  <rect class="caja-acento" x="280" y="98" width="200" height="52" rx="4"/>
+  <text class="texto" x="380" y="120" text-anchor="middle">Puntual calcula salida, ruta</text>
+  <text class="texto" x="380" y="137" text-anchor="middle">y punto óptimo de bajada</text>
+  <path class="linea" d="M380,150 L380,172" marker-end="url(#f)"/>
+  <rect class="caja" x="280" y="174" width="200" height="52" rx="4"/>
+  <text class="texto" x="380" y="196" text-anchor="middle">Aviso con la causa si debe</text>
+  <text class="texto" x="380" y="213" text-anchor="middle">salir antes (lluvia, cierre)</text>
+  <path class="linea" d="M380,226 L380,248" marker-end="url(#f)"/>
+  <rect class="caja" x="280" y="250" width="200" height="40" rx="4"/>
+  <text class="texto" x="380" y="275" text-anchor="middle">Viaja y registra la llegada real</text>
+
+  <!-- Ciclo de calibración -->
+  <path class="linea-punteada" d="M480,270 L494,270 L494,124 L482,124" marker-end="url(#f)"/>
+  <text class="etiqueta" x="488" y="200" transform="rotate(90 488 200)" text-anchor="middle">ajusta el margen q</text>
+
+  <path class="linea-punteada" d="M380,290 L380,322" marker-end="url(#f)"/>
+  <rect class="caja-acento" x="280" y="324" width="200" height="40" rx="4"/>
+  <text class="texto" x="380" y="349" text-anchor="middle">Campus simula N estudiantes</text>
+  <path class="linea-punteada" d="M380,364 L380,378" marker-end="url(#f)"/>
+  <rect class="caja-gris" x="280" y="380" width="200" height="48" rx="4"/>
+  <text class="texto" x="380" y="400" text-anchor="middle">La universidad evalúa</text>
+  <text class="texto" x="380" y="417" text-anchor="middle">horarios escalonados</text>
+</svg>
+</body></html>

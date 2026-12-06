@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<svg width="510" height="700" viewBox="0 0 510 700">
+  <defs>
+    <!-- Pata de gallo: "muchos" (tridente) y "uno y solo uno" (dos barras) -->
+    <marker id="muchos" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0,6 L11,0 M0,6 L11,12 M0,6 L11,6" stroke="#1a1a1a" stroke-width="1.2" fill="none"/>
+    </marker>
+    <marker id="uno" viewBox="0 0 12 12" refX="1" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M4,0 L4,12 M8,0 L8,12" stroke="#1a1a1a" stroke-width="1.2" fill="none"/>
+    </marker>
+    <marker id="cero-uno" viewBox="0 0 14 12" refX="1" refY="6" markerWidth="11" markerHeight="10" orient="auto">
+      <path d="M4,0 L4,12" stroke="#1a1a1a" stroke-width="1.2" fill="none"/>
+      <circle cx="10" cy="6" r="3" stroke="#1a1a1a" stroke-width="1.2" fill="#fff"/>
+    </marker>
+  </defs>
+  <style>
+    .ent { fill: #ffffff; stroke: #1a1a1a; stroke-width: 1.2; }
+    .cab { fill: #dbe7f3; stroke: #1a1a1a; stroke-width: 1.2; }
+    .cab-sim { fill: #eef1f5; stroke: #1a1a1a; stroke-width: 1.2; }
+    .n { font-size: 12.5px; font-weight: bold; fill: #1a1a1a; }
+    .a { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; fill: #1a1a1a; }
+    .r { stroke: #1a1a1a; stroke-width: 1.1; fill: none; }
+    .rl { font-size: 10px; fill: #333; font-style: italic; }
+  </style>
+
+  <!-- Relaciones primero, para que las cajas queden encima -->
+  <path class="r" d="M321,32 L356,32" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M321,58 L356,58" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <text class="rl" x="326" y="27">origen</text>
+  <text class="rl" x="322" y="68">dest.</text>
+  <path class="r" d="M251,76 L251,120" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M321,70 L338,70 L338,268 L321,268" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M356,292 L321,292" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M425,314 L425,344 L171,344 L171,176 L146,176" marker-start="url(#cero-uno)" marker-end="url(#muchos)"/>
+  <text class="rl" x="250" y="356">línea (opcional)</text>
+  <path class="r" d="M181,184 L163,184 L163,290 L146,290" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <text class="rl" x="100" y="242" transform="rotate(-90 158 242)"> </text>
+  <path class="r" d="M76,76 L76,120" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M76,202 L76,246" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M76,328 L76,372" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M425,132 L425,150" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M321,405 L356,405" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M425,440 L425,480" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M380,440 L380,462 L251,462 L251,480" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M494,90 L502,90 L502,530 L494,530" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M480,314 L480,364 L120,364 L120,370" marker-start="url(#cero-uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M181,46 L155,46 L155,540 L181,540" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+  <path class="r" d="M155,540 L155,667 L146,667" marker-end="url(#muchos)"/>
+  <path class="r" d="M76,538 L76,570" marker-start="url(#uno)" marker-end="url(#muchos)"/>
+
+  <!-- Columna A -->
+  <rect class="cab" x="6" y="8" width="140" height="20"/><text class="n" x="76" y="22" text-anchor="middle">zona</text>
+  <rect class="ent" x="6" y="28" width="140" height="48"/>
+  <text class="a" x="12" y="42">PK id</text><text class="a" x="12" y="56">   nombre</text><text class="a" x="12" y="70">   lat_centro, lon_c.</text>
+
+  <rect class="cab" x="6" y="120" width="140" height="20"/><text class="n" x="76" y="134" text-anchor="middle">estudiante</text>
+  <rect class="ent" x="6" y="140" width="140" height="62"/>
+  <text class="a" x="12" y="154">PK id</text><text class="a" x="12" y="168">FK zona_id</text><text class="a" x="12" y="182">FK linea_id</text><text class="a" x="12" y="196">   modo, perfil</text>
+
+  <rect class="cab" x="6" y="246" width="140" height="20"/><text class="n" x="76" y="260" text-anchor="middle">clase</text>
+  <rect class="ent" x="6" y="266" width="140" height="62"/>
+  <text class="a" x="12" y="280">PK id</text><text class="a" x="12" y="294">FK estudiante_id</text><text class="a" x="12" y="308">FK destino_id</text><text class="a" x="12" y="322">   hora_entrada</text>
+
+  <rect class="cab" x="6" y="372" width="140" height="20"/><text class="n" x="76" y="386" text-anchor="middle">viaje</text>
+  <rect class="ent" x="6" y="392" width="140" height="146"/>
+  <text class="a" x="12" y="406">PK id</text><text class="a" x="12" y="420">FK clase_id</text><text class="a" x="12" y="434">FK linea_id</text><text class="a" x="12" y="448">   fecha</text><text class="a" x="12" y="462">   salida, llegada</text><text class="a" x="12" y="476">   modo, lluvia</text><text class="a" x="12" y="490">   bajo_en, incidentes</text><text class="a" x="12" y="504">   min_estimado</text><text class="a" x="12" y="518">   min_basico, min_real</text><text class="a" x="12" y="532">FK nodo_baj_estim.</text>
+
+  <rect class="cab" x="6" y="570" width="140" height="20"/><text class="n" x="76" y="584" text-anchor="middle">viaje_tramo</text>
+  <rect class="ent" x="6" y="590" width="140" height="104"/>
+  <text class="a" x="12" y="604">PK,FK viaje_id</text><text class="a" x="12" y="618">PK orden</text><text class="a" x="12" y="632">   tipo, vehiculo</text><text class="a" x="12" y="646">   inicio, fin, metros</text><text class="a" x="12" y="660">FK nodo_subida</text><text class="a" x="12" y="674">FK nodo_bajada</text><text class="a" x="12" y="688">   lugar</text>
+
+  <!-- Columna B -->
+  <rect class="cab" x="181" y="8" width="140" height="20"/><text class="n" x="251" y="22" text-anchor="middle">nodo</text>
+  <rect class="ent" x="181" y="28" width="140" height="48"/>
+  <text class="a" x="187" y="42">PK id</text><text class="a" x="187" y="56">   lat, lon</text><text class="a" x="187" y="70">   es_avenida</text>
+
+  <rect class="cab" x="181" y="120" width="140" height="20"/><text class="n" x="251" y="134" text-anchor="middle">lugar</text>
+  <rect class="ent" x="181" y="140" width="140" height="62"/>
+  <text class="a" x="187" y="154">PK id</text><text class="a" x="187" y="168">FK nodo_id</text><text class="a" x="187" y="182">   tipo, nombre</text><text class="a" x="187" y="196">   min_transbordo</text>
+
+  <rect class="cab" x="181" y="246" width="140" height="20"/><text class="n" x="251" y="260" text-anchor="middle">linea_parada</text>
+  <rect class="ent" x="181" y="266" width="140" height="62"/>
+  <text class="a" x="187" y="280">PK,FK linea_id</text><text class="a" x="187" y="294">PK orden</text><text class="a" x="187" y="308">FK nodo_id</text><text class="a" x="187" y="322">   es_paradero</text>
+
+  <rect class="cab-sim" x="181" y="372" width="140" height="20"/><text class="n" x="251" y="386" text-anchor="middle">escenario</text>
+  <rect class="ent" x="181" y="392" width="140" height="48"/>
+  <text class="a" x="187" y="406">PK id</text><text class="a" x="187" y="420">   nombre</text><text class="a" x="187" y="434">   n_estudiantes</text>
+
+  <rect class="cab-sim" x="181" y="480" width="140" height="20"/><text class="n" x="251" y="494" text-anchor="middle">resultado_cruce</text>
+  <rect class="ent" x="181" y="500" width="140" height="76"/>
+  <text class="a" x="187" y="514">PK,FK escenario_id</text><text class="a" x="187" y="528">PK,FK franja</text><text class="a" x="187" y="542">PK,FK nodo_id</text><text class="a" x="187" y="556">   peatones, vehiculos</text><text class="a" x="187" y="570">   exposicion</text>
+
+  <!-- Columna C -->
+  <rect class="cab" x="356" y="8" width="138" height="20"/><text class="n" x="425" y="22" text-anchor="middle">tramo</text>
+  <rect class="ent" x="356" y="28" width="138" height="104"/>
+  <text class="a" x="362" y="42">PK id</text><text class="a" x="362" y="56">FK origen_id</text><text class="a" x="362" y="70">FK destino_id</text><text class="a" x="362" y="84">   largo_m, tipo_via</text><text class="a" x="362" y="98">   sentido, nombre</text><text class="a" x="362" y="112">   capacidad, riesgo</text><text class="a" x="362" y="126">   escaleras, superf.</text>
+
+  <rect class="cab" x="356" y="150" width="138" height="20"/><text class="n" x="425" y="164" text-anchor="middle">evento_vial</text>
+  <rect class="ent" x="356" y="170" width="138" height="62"/>
+  <text class="a" x="362" y="184">PK id</text><text class="a" x="362" y="198">FK tramo_id</text><text class="a" x="362" y="212">   tipo, fecha</text><text class="a" x="362" y="226">   inicio, fin</text>
+
+  <rect class="cab" x="356" y="246" width="138" height="20"/><text class="n" x="425" y="260" text-anchor="middle">linea</text>
+  <rect class="ent" x="356" y="266" width="138" height="48"/>
+  <text class="a" x="362" y="280">PK id</text><text class="a" x="362" y="294">   nombre</text><text class="a" x="362" y="308">   frecuencia_min</text>
+
+  <rect class="cab-sim" x="356" y="372" width="138" height="20"/><text class="n" x="425" y="386" text-anchor="middle">escenario_franja</text>
+  <rect class="ent" x="356" y="392" width="138" height="48"/>
+  <text class="a" x="362" y="406">PK,FK escenario_id</text><text class="a" x="362" y="420">PK franja</text><text class="a" x="362" y="434">   fraccion</text>
+
+  <rect class="cab-sim" x="356" y="480" width="138" height="20"/><text class="n" x="425" y="494" text-anchor="middle">resultado_tramo</text>
+  <rect class="ent" x="356" y="500" width="138" height="90"/>
+  <text class="a" x="362" y="514">PK,FK escenario_id</text><text class="a" x="362" y="528">PK,FK franja</text><text class="a" x="362" y="542">PK,FK tramo_id</text><text class="a" x="362" y="556">   volumen, saturacion</text><text class="a" x="362" y="570">   minutos</text><text class="a" x="362" y="584">   minutos_libre</text>
+</svg>
+</body></html>

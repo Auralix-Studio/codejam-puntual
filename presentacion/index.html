@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Puntual · CodeJAM</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+<div id="escenario">
+  <svg id="ciudad" aria-hidden="true"></svg>
+  <div id="velo"></div>
+  <div class="marco"></div>
+  <div id="reloj"><div class="que">En camino · entrada 7:00</div><div class="hora">6:20</div></div>
+  <div id="viaje"></div>
+
+  <!-- 01 ======================================================================== -->
+  <section class="lamina" data-nombre="Portada" data-expone="Alessandro"
+    data-notas="Saludo. Somos CodeJAM: Alessandro, Maricielo y Jhonstyn. Presentamos Puntual, para el reto Movilidad Segura en Huancayo del Track 1. En una frase: Puntual le dice a un estudiante a qué hora salir para llegar a tiempo y por dónde ir, y le muestra a la universidad qué pasa si cambia su horario de entrada.">
+    <div class="contenido">
+      <div class="etiqueta ent" style="--d:100">III Hackathon UPLA · Track 1 · Movilidad segura en Huancayo</div>
+      <div style="display:flex;align-items:center;gap:36px;margin-top:70px">
+        <svg class="ent zoom" style="--d:250" width="150" height="150" viewBox="0 0 100 100" aria-hidden="true">
+          <!-- Logo de Puntual (docs/figuras/logo/logo.svg) -->
+          <path d="M6 96 L22 84 L18 74 L27 70" fill="none" stroke="#3FBF8A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6" cy="96" r="4.5" fill="#0F1A16"/>
+          <circle cx="56" cy="44" r="36" fill="none" stroke="#0B6E4F" stroke-width="8"/>
+          <path d="M56 44 L56 20" stroke="#0F1A16" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M56 44 L73 53" stroke="#0F1A16" stroke-width="6.5" stroke-linecap="round"/>
+          <circle cx="56" cy="44" r="6.5" fill="#3FBF8A"/>
+        </svg>
+        <h1 class="titulo" style="font-size:200px;margin:0;letter-spacing:-.05em" data-palabras="300">Puntual</h1>
+      </div>
+      <p class="bajada" style="font-size:38px;max-width:860px;color:#24302B" data-palabras="700">A qué hora salir para llegar a clase a tiempo, y por calles más seguras.</p>
+      <div class="ent" style="--d:1500;position:absolute;bottom:20px;left:0">
+        <div class="nota" style="letter-spacing:.18em;text-transform:uppercase">Equipo CodeJAM</div>
+        <div style="display:flex;gap:46px;margin-top:12px;font:400 22px var(--mono)">
+          <div><b>Villogas Gaspar</b>, Alessandro<br><span class="nota">Algoritmos y arquitectura</span></div>
+          <div><b>Cerrón Villar</b>, Maricielo Sarai<br><span class="nota">Datos y predicción</span></div>
+          <div><b>Vega Muñoz</b>, Jhonstyn<br><span class="nota">Interfaz, pruebas y ética</span></div>
+        </div>
+      </div>
+    </div>
+    <svg class="mapa ent der" style="--d:400;left:1130px;top:230px" width="660" height="610" data-vista="ruta" data-capas="red,ruta"></svg>
+    <div class="ent" style="--d:2800;position:absolute;left:150px;top:610px;display:flex;align-items:center;gap:22px">
+      <div class="tablero" style="font-size:88px" data-tablero="viaje.salida"></div>
+      <div class="nota" style="line-height:1.5">sal a esta hora<br>taxi · centro → UPLA · entrada 7:00<br>(salida calculada por el modelo)</div>
+    </div>
+  </section>
+
+  <!-- 02 ======================================================================== -->
+  <section class="lamina" data-nombre="El problema" data-expone="Maricielo"
+    data-notas="El estudiante conoce su horario, pero el tiempo de viaje cambia: hora punta, lluvia, obras y desvíos. Y como casi todos entran a la misma hora, coinciden en los mismos tramos y cruces. Leer el enunciado del problema de abajo.">
+    <div class="contenido">
+      <div class="etiqueta ent">01 · Problema</div>
+      <h2 class="titulo" data-palabras="150">Conocen su horario. <em>No saben a qué hora salir.</em></h2>
+      <div class="rejilla r4 grande" style="margin-top:80px">
+        <div class="tarjeta ent" style="--d:700"><span class="ficha">HORA PUNTA</span><h3>6:30 a 8:15</h3><p>Las avenidas se llenan justo antes de clase. El modelo multiplica su tiempo por 1,6.</p></div>
+        <div class="tarjeta ent" style="--d:850"><span class="ficha">LLUVIA</span><h3>+15 % a +30 %</h3><p>Con lluvia el vehículo tarda más y caminar es más lento e inseguro.</p></div>
+        <div class="tarjeta ent" style="--d:1000"><span class="ficha">CIERRES</span><h3>Obras y desvíos</h3><p>La ruta de siempre se bloquea sin aviso y la costumbre deja de servir.</p></div>
+        <div class="tarjeta verde ent" style="--d:1150"><span class="ficha">TODOS A LAS 7:00</span><h3>Mismos cruces</h3><p>Las entradas concentradas juntan vehículos y peatones en los mismos puntos.</p></div>
+      </div>
+      <p class="bajada ent" style="--d:1500;max-width:1500px;font-size:34px;margin-top:76px;color:var(--tinta);border-left:6px solid var(--verde);padding-left:26px">
+        En los horarios de entrada, los estudiantes que llegan a la zona universitaria de Huancayo no saben cuándo salir ni por dónde ir para llegar a tiempo y de forma segura, y la coincidencia de horarios concentra vehículos y peatones en los mismos puntos críticos.</p>
+    </div>
+  </section>
+
+  <!-- 03 ======================================================================== -->
+  <section class="lamina" data-nombre="Antecedentes" data-expone="Maricielo"
+    data-notas="Revisamos la base teórica: Dijkstra para caminos mínimos, Wardrop y BPR para el tráfico, Braess y Roughgarden para el efecto colectivo, y estudios de horarios escalonados. Google Maps y los estudios locales de Huancayo no hacen lo que proponemos: Puntual junta las tres ideas de la derecha.">
+    <div class="contenido">
+      <div class="etiqueta ent">02 · Antecedentes</div>
+      <h2 class="titulo chico" data-palabras="150">Lo que ya se sabe, <em>y lo que faltaba.</em></h2>
+      <div style="position:relative;margin-top:80px;height:300px">
+        <div class="ent" style="--d:500;position:absolute;left:0;right:0;top:40px;height:3px;background:var(--tinta)"></div>
+        <div class="rejilla" style="grid-template-columns:repeat(7,1fr);gap:18px;position:relative">
+          <div class="ent" style="--d:600"><div class="mono" style="font-size:30px;font-weight:700;background:var(--papel);display:inline-block;padding-right:10px">1952</div><p style="font-size:23px;margin-top:22px"><b>Wardrop.</b> En equilibrio nadie gana cambiando de ruta.</p></div>
+          <div class="ent" style="--d:700"><div class="mono" style="font-size:30px;font-weight:700;background:var(--papel);display:inline-block;padding-right:10px">1959</div><p style="font-size:23px;margin-top:22px"><b>Dijkstra.</b> Caminos de costo mínimo en un grafo.</p></div>
+          <div class="ent" style="--d:800"><div class="mono" style="font-size:30px;font-weight:700;background:var(--papel);display:inline-block;padding-right:10px">1964</div><p style="font-size:23px;margin-top:22px"><b>BPR.</b> El tiempo crece con el volumen sobre la capacidad.</p></div>
+          <div class="ent" style="--d:900"><div class="mono" style="font-size:30px;font-weight:700;background:var(--papel);display:inline-block;padding-right:10px">1968</div><p style="font-size:23px;margin-top:22px"><b>Braess.</b> Decidir solo por uno mismo puede empeorar a todos.</p></div>
+          <div class="ent" style="--d:1000"><div class="mono" style="font-size:30px;font-weight:700;background:var(--papel);display:inline-block;padding-right:10px">2005</div><p style="font-size:23px;margin-top:22px"><b>Roughgarden.</b> El precio de la anarquía mide esa pérdida.</p></div>
+          <div class="ent" style="--d:1100"><div class="mono" style="font-size:30px;font-weight:700;background:var(--papel);display:inline-block;padding-right:10px">2015</div><p style="font-size:23px;margin-top:22px"><b>Al Ain.</b> Escalonar 30 min la entrada de colegios.</p></div>
+          <div class="ent" style="--d:1200"><div class="mono" style="font-size:30px;font-weight:700;background:var(--papel);display:inline-block;padding-right:10px">2022</div><p style="font-size:23px;margin-top:22px"><b>He et al.</b> Escalonar puede mejorar o empeorar: hay que simular.</p></div>
+        </div>
+      </div>
+      <div class="rejilla r2" style="margin-top:20px">
+        <div class="tarjeta ent" style="--d:1400"><span class="ficha">LO QUE FALTA</span>
+          <p>Google Maps estima con datos de todos: no aprende el margen de cada persona, no evalúa bajar antes y caminar, y no deja a una institución probar su horario. Los estudios de Huancayo miden avenidas concretas, sin conectar horarios de entrada y congestión.</p></div>
+        <div class="tarjeta verde ent" style="--d:1600"><span class="ficha">PUNTUAL JUNTA TRES COSAS</span>
+          <ul class="lista" style="margin-top:6px">
+            <li><b>1</b>Salida calculada hacia atrás con un margen aprendido por persona.</li>
+            <li><b>2</b>Punto de bajada entre vehículo y caminata.</li>
+            <li><b>3</b>Simulación colectiva de un horario sobre la red real.</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 ======================================================================== -->
+  <section class="lamina" data-nombre="Actores" data-expone="Maricielo"
+    data-notas="Cada actor aporta algo y recibe algo. El estudiante es el usuario directo; la universidad, la municipalidad y la Policía usan la capa colectiva para evaluar horarios, cierres y cruces antes de actuar. Los datos de la red son abiertos (OpenStreetMap).">
+    <div class="contenido">
+      <div class="etiqueta ent">03 · Actores</div>
+      <h2 class="titulo chico" data-palabras="150">Quién aporta y <em>quién recibe.</em></h2>
+      <div style="display:grid;grid-template-columns:1fr 360px 1fr;gap:40px;align-items:center;margin-top:60px">
+        <div style="display:grid;gap:24px">
+          <div class="tarjeta ent izq" style="--d:600"><h3>Estudiante</h3><p><b>Aporta:</b> horario y viajes reales.<br><b>Recibe:</b> salida, ruta y punto de bajada.</p></div>
+          <div class="tarjeta ent izq" style="--d:750"><h3>Universidad (UPLA)</h3><p><b>Aporta:</b> horarios de entrada.<br><b>Recibe:</b> escenarios de Campus.</p></div>
+          <div class="tarjeta ent izq" style="--d:900"><h3>Movilidad reducida</h3><p><b>Recibe:</b> ruta accesible, sin escaleras.</p></div>
+        </div>
+        <div class="ent zoom" style="--d:400;text-align:center">
+          <div style="width:300px;height:300px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-content:center;margin:auto;box-shadow:0 0 0 18px rgba(11,110,79,.12),0 0 0 40px rgba(11,110,79,.06)">
+            <div style="font-size:52px;font-weight:700;letter-spacing:-.03em">Puntual</div>
+            <div class="mono" style="font-size:18px;opacity:.85">Personal + Campus</div>
+          </div>
+          <div class="nota" style="margin-top:60px">Datos abiertos:<br>OpenStreetMap</div>
+        </div>
+        <div style="display:grid;gap:24px">
+          <div class="tarjeta ent der" style="--d:600"><h3>Municipalidad</h3><p><b>Aporta:</b> cierres y obras.<br><b>Recibe:</b> puntos críticos.</p></div>
+          <div class="tarjeta ent der" style="--d:750"><h3>PNP de tránsito</h3><p><b>Aporta:</b> siniestros y tramos riesgosos.<br><b>Recibe:</b> cruces más expuestos.</p></div>
+          <div class="tarjeta ent der" style="--d:900"><h3>Transportistas</h3><p><b>Aporta:</b> rutas y paraderos.<br><b>Recibe:</b> bajadas mejor repartidas.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ======================================================================== -->
+  <section class="lamina" data-nombre="Causas y respuesta" data-expone="Jhonstyn"
+    data-notas="Análisis sistémico: cada causa del problema tiene un efecto y una respuesta concreta en Puntual. Hoy cada estudiante decide solo y por costumbre; con Puntual la decisión usa la red real, el clima y los cierres, y cada viaje registrado ajusta su margen.">
+    <div class="contenido">
+      <div class="etiqueta ent">04 · Análisis sistémico</div>
+      <h2 class="titulo chico" data-palabras="150">Cada causa tiene <em>una respuesta.</em></h2>
+      <table class="tabla" style="margin-top:56px;font-size:30px">
+        <thead class="ent" style="--d:400"><tr><th>Causa</th><th></th><th>Efecto</th><th></th><th>Respuesta de Puntual</th></tr></thead>
+        <tbody>
+          <tr class="ent" style="--d:600"><td>Entradas concentradas a la misma hora</td><td class="mono">→</td><td>Cuellos de botella y cruces saturados</td><td class="mono">→</td><td><b>Campus compara horarios escalonados</b></td></tr>
+          <tr class="ent" style="--d:750"><td>Tiempo de viaje variable (hora, lluvia)</td><td class="mono">→</td><td>Tardanzas imprevistas</td><td class="mono">→</td><td><b>Margen P80 y factores de hora y clima</b></td></tr>
+          <tr class="ent" style="--d:900"><td>Desvíos y obras sin aviso</td><td class="mono">→</td><td>Rutas habituales bloqueadas</td><td class="mono">→</td><td><b>Calles cerradas y recálculo</b></td></tr>
+          <tr class="ent" style="--d:1050"><td>Bajar en la puerta por costumbre</td><td class="mono">→</td><td>Colas frente al campus</td><td class="mono">→</td><td><b>Punto óptimo de transbordo</b></td></tr>
+          <tr class="ent" style="--d:1200"><td>Cruces de avenidas con prisa</td><td class="mono">→</td><td>Exposición de peatones</td><td class="mono">→</td><td><b>Ruta segura e índice de exposición</b></td></tr>
+        </tbody>
+      </table>
+      <div class="rejilla r2 ent" style="--d:1500;margin-top:40px">
+        <div class="nota" style="font-size:21px"><b style="color:var(--tinta)">HOY</b> · cada estudiante decide solo, por costumbre, sin saber qué pasa en la red.</div>
+        <div class="nota" style="font-size:21px"><b style="color:var(--verde)">CON PUNTUAL</b> · red real, clima y cierres; cada viaje ajusta el margen y la universidad prueba horarios.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 ======================================================================== -->
+  <section class="lamina" data-nombre="Objetivos" data-expone="Jhonstyn"
+    data-notas="Objetivo general y los seis específicos, que siguen el orden de la presentación. La pregunta de investigación tiene dos partes: puntualidad individual (80 % de llegadas a tiempo) y efecto colectivo. La hipótesis H1 la evaluamos con Campus más adelante.">
+    <div class="contenido">
+      <div class="etiqueta ent">05 · Objetivos</div>
+      <h2 class="titulo chico" data-palabras="150">Qué queremos <em>lograr.</em></h2>
+      <div class="rejilla" style="grid-template-columns:1fr 1.15fr;gap:50px;margin-top:50px">
+        <div>
+          <div class="tarjeta verde ent" style="--d:300"><span class="ficha">OBJETIVO GENERAL</span>
+            <p style="font-size:28px;color:#fff;line-height:1.4">Desarrollar un algoritmo que recomiende rutas, puntos de transbordo y horas de salida seguras a estudiantes de la UPLA, y que simule el efecto colectivo de los horarios de entrada sobre los puntos críticos.</p></div>
+          <div class="tarjeta ent" style="--d:1500;margin-top:40px"><span class="ficha">PREGUNTA E HIPÓTESIS</span>
+            <p>¿Puede un algoritmo de caminos mínimos con costos de hora, clima y riesgo recomendar salidas que lleguen a tiempo en al menos el <b>80 %</b> de los casos, y cuantificar cuánto se reduce la congestión al escalonar la entrada?</p>
+            <p style="margin-top:12px"><b>H1.</b> En la misma ventana, el escenario escalonado pierde menos minutos-vehículo que el único.</p></div>
+        </div>
+        <ul class="lista" style="gap:22px">
+          <li class="ent" style="--d:500"><b>O1</b>Modelar la red vial y peatonal del sector como dos grafos con OpenStreetMap, lista para sumar el transporte público.</li>
+          <li class="ent" style="--d:650"><b>O2</b>Implementar Dijkstra con costos que combinan tiempo, clima y riesgo vial.</li>
+          <li class="ent" style="--d:800"><b>O3</b>Calcular la hora de salida más tardía que llega a tiempo con un margen del percentil 80.</li>
+          <li class="ent" style="--d:950"><b>O4</b>Identificar puntos críticos por carga de rutas y por cierre de tramos.</li>
+          <li class="ent" style="--d:1100"><b>O5</b>Simular la llegada de N estudiantes y comparar un horario único con uno escalonado.</li>
+          <li class="ent" style="--d:1250"><b>O6</b>Validar con casos de prueba, una implementación de referencia, viajes reales y una encuesta.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 ======================================================================== -->
+  <section class="lamina oscura" data-nombre="La solución" data-expone="Alessandro"
+    data-notas="Puntual tiene dos capas que usan los mismos grafos y el mismo Dijkstra. Personal responde al estudiante; Campus responde a la universidad. La idea central es la paradoja: si todos reciben la mejor ruta individual, todos terminan en el mismo cuello de botella. Por eso hace falta la capa colectiva.">
+    <div class="contenido">
+      <div class="etiqueta ent">06 · Solución</div>
+      <h2 class="titulo" data-palabras="150">Una decisión individual. <em>Un efecto colectivo.</em></h2>
+      <div class="rejilla r2" style="margin-top:70px;gap:50px">
+        <div class="tarjeta noche ent izq" style="--d:700"><span class="ficha" style="background:var(--menta);color:var(--noche)">PUNTUAL PERSONAL · PARA EL ESTUDIANTE</span>
+          <p class="mono" style="font-size:19px;color:#8FA39A;margin:10px 0 18px">origen · destino · hora de entrada · modo · perfil · lluvia · cierres</p>
+          <p style="font-size:30px;color:var(--sobre);line-height:1.35">Hora de salida, ruta, punto de bajada y un aviso con su causa cuando hay que salir antes.</p></div>
+        <div class="tarjeta noche ent der" style="--d:900"><span class="ficha" style="background:var(--menta);color:var(--noche)">PUNTUAL CAMPUS · PARA LA UNIVERSIDAD</span>
+          <p class="mono" style="font-size:19px;color:#8FA39A;margin:10px 0 18px">red · población · horarios de entrada</p>
+          <p style="font-size:30px;color:var(--sobre);line-height:1.35">Tramos saturados, cruces con más peatones expuestos, puntos críticos y comparación entre horarios.</p></div>
+      </div>
+      <p class="bajada ent" style="--d:1400;margin-top:60px;max-width:1500px;font-size:32px">
+        Si todos reciben la mejor ruta para sí mismos, <b style="color:var(--sobre)">todos coinciden en el mismo cuello de botella</b>. Por eso Puntual no se queda en la recomendación individual.</p>
+    </div>
+  </section>
+
+  <!-- 08 ======================================================================== -->
+  <section class="lamina" data-nombre="La red real" data-expone="Maricielo"
+    data-notas="Los datos de la red vienen de OpenStreetMap, con licencia abierta ODbL. Construimos dos grafos: el vehicular respeta el sentido de las calles; el peatonal no. Para ubicar a una persona solo usamos la componente fuertemente conexa, así nadie queda en una calle sin salida. Este mapa es la red real que usa el programa.">
+    <svg class="mapa ent zoom" style="--d:300;left:110px;top:140px" width="1000" height="800" data-vista="todo" data-capas="red,peatonal,upla" data-etiquetas="si"></svg>
+    <div style="position:absolute;left:1170px;top:170px;width:620px">
+      <div class="etiqueta ent">07 · Datos de la red</div>
+      <h2 class="titulo chico ent" style="--d:150;font-size:56px;white-space:nowrap">Huancayo, en un grafo.</h2>
+      <div class="rejilla r2 medianas" style="margin-top:40px;gap:26px 40px">
+        <div class="ent" style="--d:500"><div class="cifra" data-cuenta-de="cuentas.nodos" data-d="500">0</div><div class="cifra-et">nodos (cruces)</div></div>
+        <div class="ent" style="--d:650"><div class="cifra" data-cuenta-de="cuentas.tramos" data-d="650">0</div><div class="cifra-et">tramos de calle</div></div>
+        <div class="ent" style="--d:800"><div class="cifra" style="white-space:nowrap">9,6 × 8</div><div class="cifra-et">km de área de estudio</div></div>
+        <div class="ent" style="--d:950"><div class="cifra" data-cuenta-de="cuentas.lugares" data-d="950">0</div><div class="cifra-et">lugares marcados</div></div>
+      </div>
+      <ul class="lista ent" style="--d:1300;margin-top:36px">
+        <li><b>VEH</b>Grafo vehicular dirigido: respeta el sentido de cada calle.</li>
+        <li><b>PIE</b>Grafo peatonal: pasajes y escaleras, en ambos sentidos.</li>
+      </ul>
+      <p class="nota ent" style="--d:1500;margin-top:24px">Fuente: © colaboradores de OpenStreetMap (ODbL).</p>
+    </div>
+  </section>
+
+  <!-- 09 ======================================================================== -->
+  <section class="lamina" data-nombre="Modelo matemático" data-expone="Jhonstyn"
+    data-notas="Las siete ecuaciones del modelo. El tiempo de un tramo depende de la hora, el clima y el modo; el costo agrega el riesgo solo a pie. El punto de bajada minimiza vehículo más transbordo más caminata. El margen q es el percentil 80 de real sobre estimado. La salida es la más tardía que cumple s + qT + B ≤ H. En Campus, BPR y la exposición.">
+    <div class="contenido">
+      <div class="etiqueta ent">08 · Modelo matemático</div>
+      <h2 class="titulo chico" data-palabras="150">Siete ecuaciones, <em>una decisión.</em></h2>
+      <div class="rejilla r2" style="margin-top:60px;gap:44px 40px">
+        <div class="tarjeta ent" style="--d:500;padding:30px 32px"><span class="ficha">(1) TIEMPO</span><div class="ec"><i>t</i><sub>e</sub> = <span class="fr"><span><i>L</i><sub>e</sub></span><span><i>v</i><sub>e</sub></span></span> · <i>F</i><sub>h</sub> · <i>F</i><sub>c</sub> · <i>F</i><sub>m</sub></div><p class="nota">hora punta, clima y modo</p></div>
+        <div class="tarjeta ent" style="--d:600;padding:30px 32px"><span class="ficha">(2) COSTO</span><div class="ec"><i>c</i><sub>e</sub> = <i>t</i><sub>e</sub> (1 + <i>λ</i> <i>r</i><sub>e</sub>)</div><p class="nota">el riesgo pesa según el perfil, solo a pie</p></div>
+        <div class="tarjeta ent" style="--d:700;padding:30px 32px"><span class="ficha">(3) PUNTO DE BAJADA</span><div class="ec"><i>p</i><sup>*</sup> = arg min [<i>C</i><sub>veh</sub>(<i>o</i>,<i>p</i>) + <i>C</i><sub>tr</sub>(<i>p</i>) + <i>C</i><sub>pie</sub>(<i>p</i>,<i>d</i>)]</div><p class="nota">la puerta también es candidata</p></div>
+        <div class="tarjeta ent" style="--d:800;padding:30px 32px"><span class="ficha">(4) MARGEN</span><div class="ec"><i>q</i> = <i>P</i><sub>80</sub> ( <span class="fr"><span><i>T</i><sub>real</sub></span><span><i>T</i><sub>est</sub></span></span> )</div><p class="nota">aprendido de los viajes; 1,15 sin historial</p></div>
+        <div class="tarjeta verde ent" style="--d:900;padding:30px 32px"><span class="ficha">(5) HORA DE SALIDA</span><div class="ec"><i>s</i><sup>*</sup> = max { <i>s</i> : <i>s</i> + <i>q</i>·<i>T</i>(<i>s</i>) + <i>B</i> ≤ <i>H</i> }</div><p class="nota" style="color:#CFE8DD">la salida más tardía que llega a tiempo</p></div>
+        <div class="tarjeta ent" style="--d:1000;padding:30px 32px"><span class="ficha">(7) BPR · (8) EXPOSICIÓN</span><div class="ec"><i>t</i><sub>e</sub> = <i>t</i><sup>0</sup><sub>e</sub> [1 + 0,15 (<i>x</i><sub>e</sub>/<i>κ</i><sub>e</sub>)<sup>4</sup>] &nbsp; <i>E</i><sub>k</sub> = <i>P</i><sub>k</sub>·<i>V</i><sub>k</sub></div><p class="nota">congestión y peatones expuestos en Campus</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 ======================================================================== -->
+  <section class="lamina" data-nombre="Dijkstra y transbordo" data-expone="Alessandro"
+    data-notas="Dijkstra con un montículo binario propio, O((V+E) log V). Admite varios orígenes, que es la clave de Campus. Para el punto de bajada hago una búsqueda vehicular y una peatonal y comparo cada candidato con ir hasta la puerta. En este viaje real gana la puerta; con el centro congestionado gana bajar antes, y eso lo prueba el caso A4.">
+    <div class="contenido" style="right:auto;width:760px">
+      <div class="etiqueta ent">09 · Algoritmo</div>
+      <h2 class="titulo chico" data-palabras="150">Dijkstra en dos grafos, <em>y dónde bajar.</em></h2>
+      <ul class="lista" style="margin-top:44px;gap:22px">
+        <li class="ent" style="--d:500"><b>01</b>Dijkstra con montículo binario propio: O((V + E) log V).</li>
+        <li class="ent" style="--d:650"><b>02</b>Varios orígenes con costo inicial: equivale a un nodo virtual. Es la base de Campus.</li>
+        <li class="ent" style="--d:800"><b>03</b>Una búsqueda en vehículo y otra a pie; cada punto de bajada se compara con ir hasta la puerta (ec. 3).</li>
+        <li class="ent" style="--d:950"><b>04</b>En combi solo se baja en los paraderos de su línea y se espera f/2.</li>
+      </ul>
+      <div class="tarjeta ent" style="--d:1200;margin-top:40px"><span class="ficha">ESTE VIAJE · TAXI · 7:00</span>
+        <p>Vehículo <b data-dato="viaje.minutos.vehiculo" data-decimales="1"></b> min + bajar <b data-dato="viaje.minutos.transbordo" data-decimales="1"></b> min = <b data-dato="viaje.minutos.total" data-decimales="1"></b> min. Aquí gana bajar en la puerta; con el centro congestionado gana bajar antes (caso A4).</p>
+        <p class="nota" style="margin-top:10px" data-dato="viaje.calles" data-unir=" → " data-max="5"></p></div>
+    </div>
+    <svg class="mapa ent zoom" style="--d:300;left:980px;top:140px" width="820" height="800" data-vista="ruta" data-capas="red,ruta"></svg>
+  </section>
+
+  <!-- 11 ======================================================================== -->
+  <section class="lamina" data-nombre="Hora de salida" data-expone="Jhonstyn"
+    data-notas="Calculamos hacia atrás desde la hora de entrada. Ejemplo a mano: entrada 7:00, viaje de 30 min, sin historial q = 1,15 y colchón de 5 min: 34,5 + 5 = 39,5 min, salida 6:20. Con lluvia ligera el viaje sube a 34,5 min y la salida a 6:15. Abajo, lo que da el modelo en la red real para el viaje del centro a la UPLA. El margen q se aprende del percentil 80 de cada estudiante.">
+    <div class="contenido">
+      <div class="etiqueta ent">10 · Predicción</div>
+      <h2 class="titulo chico" data-palabras="150">Se calcula <em>hacia atrás</em> desde la entrada.</h2>
+      <div class="ent" style="--d:500;margin-top:70px;position:relative;height:150px">
+        <div style="position:absolute;left:0;right:0;top:60px;height:2px;background:var(--linea)"></div>
+        <div class="mono" style="position:absolute;left:0;top:80px;font-size:22px;color:var(--tenue)">6:00</div>
+        <div class="mono" style="position:absolute;right:0;top:80px;font-size:22px;font-weight:700">7:00 · H</div>
+        <!-- 1620 px = 60 min -->
+        <div style="position:absolute;left:540px;width:932px;top:42px;height:38px;background:var(--verde);color:#fff;font:700 18px var(--mono);display:flex;align-items:center;padding-left:14px">q · T = 1,15 × 30 = 34,5 min</div>
+        <div style="position:absolute;left:1472px;width:135px;top:42px;height:38px;background:var(--ambar);font:700 18px var(--mono);display:flex;align-items:center;justify-content:center">B = 5</div>
+        <div style="position:absolute;left:540px;top:-6px;transform:translateX(-50%);font:700 30px var(--mono);color:var(--verde)">6:20</div>
+        <div style="position:absolute;left:540px;top:36px;width:3px;height:56px;background:var(--tinta)"></div>
+      </div>
+      <div class="rejilla r3" style="margin-top:50px">
+        <div class="tarjeta ent" style="--d:900"><span class="ficha">SIN LLUVIA</span><h3>Salida 6:20</h3><p>s + q·T + B = 6:20 + 34,5 + 5 ≤ 7:00</p></div>
+        <div class="tarjeta ent" style="--d:1050"><span class="ficha">LLUVIA LIGERA</span><h3>Salida 6:15</h3><p>F<sub>c</sub> = 1,15: T = 34,5 min y q·T + B = 44,7 min</p></div>
+        <div class="tarjeta ent" style="--d:1200"><span class="ficha">MARGEN APRENDIDO</span><h3>q = P80</h3><p>Con 10 viajes o más, q sale de sus propios viajes reales; antes, 1,15.</p></div>
+      </div>
+      <div class="ent" style="--d:1500;margin-top:46px;display:flex;align-items:center;gap:30px">
+        <div class="tablero" style="font-size:54px" data-tablero="viaje.salida"></div>
+        <div class="nota" style="font-size:20px;line-height:1.55">Modelo en la red real: taxi del centro a la UPLA, entrada 7:00, sin historial.<br>Con lluvia intensa: salida <b style="color:var(--tinta)" data-dato="viaje.salidaLluvia"></b>. Es una salida del modelo, no una medición.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 ======================================================================== -->
+  <section class="lamina" data-nombre="Demostración" data-expone="Jhonstyn"
+    data-notas="Demostración en vivo (haz clic dentro de la ventana para usarla y fuera de ella para volver a las láminas). 1) tocar el mapa para elegir el origen; 2) lluvia intensa: aparece el aviso con su causa; 3) cerrar una calle de la ruta: se recalcula; 4) cambiar a perfil seguro; 5) pestaña Campus. Antes de presentar: npm start.">
+    <div class="contenido" style="bottom:auto;top:104px">
+      <div class="etiqueta ent">11 · Demostración</div>
+      <h2 class="titulo chico ent" style="--d:100;font-size:46px;margin-top:8px">Puntual, funcionando en esta laptop.</h2>
+    </div>
+    <div class="navegador ent zoom" style="--d:300">
+      <div class="barra"><i></i><i></i><i></i><span data-demo-url>localhost:3000</span><span style="margin-left:auto;border:0;background:none">1 origen · 2 lluvia · 3 cerrar calle · 4 perfil seguro · 5 Campus</span></div>
+      <iframe data-demo title="Puntual en vivo"></iframe>
+      <div class="sin-demo" hidden><b>El servidor de Puntual no está encendido.</b><code>npm start</code><span class="nota">Ábrelo y vuelve a esta lámina.</span></div>
+    </div>
+  </section>
+
+  <!-- 13 ======================================================================== -->
+  <section class="lamina" data-nombre="Puntual Campus" data-expone="Alessandro"
+    data-notas="Campus simula a muchos estudiantes a la vez. Como todos van al mismo destino, no hago un Dijkstra por estudiante: hago uno solo, inverso, desde la UPLA, con varios orígenes. Asigno en 4 grupos: después de cada grupo actualizo los tiempos con BPR y los grupos siguientes evitan lo saturado. La población es simulada hasta tener la encuesta. El mapa muestra la saturación con entrada única a las 7:00.">
+    <div class="contenido" style="right:auto;width:800px">
+      <div class="etiqueta ent">12 · Campus</div>
+      <h2 class="titulo chico" data-palabras="150">Mil quinientos estudiantes, <em>un solo Dijkstra.</em></h2>
+      <ul class="lista" style="margin-top:40px;gap:20px">
+        <li class="ent" style="--d:500"><b>01</b><span><span data-dato="campus.poblacion.estudiantes"></span> estudiantes en <span data-dato="campus.poblacion.zonas"></span> zonas de 250 m: combi 45&nbsp;%, taxi 25&nbsp;%, auto 10&nbsp;%, a pie 20&nbsp;%.</span></li>
+        <li class="ent" style="--d:650"><b>02</b>Dijkstra inverso desde la UPLA, con los puntos de bajada como orígenes: da la mejor ruta desde cualquier nodo.</li>
+        <li class="ent" style="--d:800"><b>03</b>Asignación en 4 grupos; tras cada grupo, BPR actualiza los tiempos de cada sentido.</li>
+        <li class="ent" style="--d:950"><b>04</b>Minutos perdidos Σ x·(t − t⁰) y exposición P·V en cada cruce.</li>
+      </ul>
+      <div class="ent" style="--d:1200;margin-top:36px"><span class="sello">Población simulada · no son datos reales</span></div>
+      <div class="ent nota" style="--d:1300;margin-top:20px;display:flex;gap:26px">
+        <span><i style="display:inline-block;width:30px;border-top:4px solid var(--ambar);vertical-align:middle"></i> 0,8 a 1</span>
+        <span><i style="display:inline-block;width:30px;border-top:5px solid var(--naranja);vertical-align:middle"></i> 1 a 1,5</span>
+        <span><i style="display:inline-block;width:30px;border-top:7px solid var(--rojo);vertical-align:middle"></i> más de 1,5 (cola)</span>
+      </div>
+    </div>
+    <svg class="mapa ent zoom" style="--d:300;left:1000px;top:140px" width="800" height="800" data-vista="campus" data-capas="red,unico,upla"></svg>
+  </section>
+
+  <!-- 14 ======================================================================== -->
+  <section class="lamina oscura" data-nombre="Resultado H1" data-expone="Alessandro"
+    data-notas="Resultado de la hipótesis H1, con la población simulada. A la izquierda todos entran a las 7:00: la Av. Universitaria llega a 2,3 veces su capacidad. A la derecha un tercio entra a las 7:00, otro a las 7:15 y otro a las 7:30: ningún tramo pasa de 1,06. En las tres franjas se pierden un 33 % menos de minutos-vehículo y la exposición baja un 20 %. Repetir que es simulado: la encuesta lo confirmará o no.">
+    <div class="contenido" style="bottom:auto">
+      <div class="etiqueta ent">13 · Resultado</div>
+      <h2 class="titulo chico" data-palabras="150">Escalonar la entrada <em>reduce la congestión.</em></h2>
+    </div>
+    <div class="ent" style="--d:300;position:absolute;left:150px;top:900px"><span class="sello">Población simulada · no son datos reales</span></div>
+    <svg class="mapa ent izq" style="--d:400;left:150px;top:310px" width="600" height="500" data-vista="campus" data-capas="red,unico,upla" data-etiquetas="no"></svg>
+    <svg class="mapa ent izq" style="--d:600;left:790px;top:310px" width="600" height="500" data-vista="campus" data-capas="red,escalonado,upla" data-etiquetas="no"></svg>
+    <div class="ent nota" style="--d:700;position:absolute;left:150px;top:830px;font-size:20px">ÚNICA · todos a las 7:00 · máx. <b style="color:var(--sobre)" data-dato="campus.unico.saturacionMaxima" data-decimales="2"></b> × capacidad</div>
+    <div class="ent nota" style="--d:800;position:absolute;left:790px;top:830px;font-size:20px">ESCALONADA · mapa 7:00 · máx. 3 franjas <b style="color:var(--sobre)" data-dato="campus.escalonado.saturacionMaxima" data-decimales="2"></b> × capacidad</div>
+    <div style="position:absolute;left:1440px;top:350px;width:340px">
+      <div class="ent" style="--d:1000"><div class="cifra" style="color:var(--menta)">−<span data-cuenta-de="campus.reduccionMinutos" data-d="1000">0</span><small>%</small></div>
+        <div class="cifra-et">minutos-vehículo perdidos<br><span data-dato="campus.unico.minutos" data-decimales="0"></span> → <span data-dato="campus.escalonado.minutos" data-decimales="0"></span> (Q5)</div></div>
+      <div class="ent" style="--d:1300;margin-top:50px"><div class="cifra" style="color:var(--menta)">−<span data-cuenta-de="campus.reduccionExposicion" data-d="1300">0</span><small>%</small></div>
+        <div class="cifra-et">exposición en los cruces<br><span data-dato="campus.unico.exposicionM" data-decimales="2"></span> M → <span data-dato="campus.escalonado.exposicionM" data-decimales="2"></span> M</div></div>
+    </div>
+  </section>
+
+  <!-- 15 ======================================================================== -->
+  <section class="lamina" data-nombre="Puntos críticos" data-expone="Alessandro"
+    data-notas="Puntos críticos por cierre: tomo las calles más usadas, una por calle, cierro cada una y repito la búsqueda con los tiempos ya congestionados. Ordeno por los minutos que se suman entre todos los estudiantes. El primero es un tramo que no tiene nombre en OpenStreetMap; le sigue Calle Los Alisos. Esto sirve a la municipalidad para saber qué cierre evitar en hora de entrada.">
+    <svg class="mapa ent zoom" style="--d:300;left:110px;top:140px" width="900" height="800" data-vista="criticos" data-capas="red,criticos,upla"></svg>
+    <div style="position:absolute;left:1070px;top:140px;width:720px">
+      <div class="etiqueta ent">14 · Puntos críticos</div>
+      <h2 class="titulo chico ent" style="--d:150">Qué calle <em>no se puede cerrar</em> a las 7:00.</h2>
+      <table class="tabla" style="margin-top:20px;font-size:22px" data-criticos></table>
+      <p class="nota ent" style="--d:2600;margin-top:22px">Se cierra cada calle, una por vez, con los tiempos de la hora punta ya congestionada, y se suman los minutos de desvío de los estudiantes en taxi o auto. Entrada única, 7:00.</p>
+      <div class="ent" style="--d:2700;margin-top:18px"><span class="sello">Población simulada</span></div>
+    </div>
+  </section>
+
+  <!-- 16 ======================================================================== -->
+  <section class="lamina" data-nombre="Encuesta" data-expone="Jhonstyn"
+    data-notas="Resultados de la encuesta anónima a estudiantes de la UPLA, en Google Forms con consentimiento. Solo mostramos totales: cuántos respondieron, cómo llegan y qué porcentaje llega tarde, baja antes de la puerta y aceptaría el escalonado. El colectivo cuenta como combi en Campus porque hace un recorrido fijo, y la moto como auto. Con estas respuestas reemplazamos la población simulada de Campus.">
+    <div class="contenido">
+      <div class="etiqueta ent">15 · Encuesta</div>
+      <h2 class="titulo chico" data-palabras="150">Lo que dicen <em>los estudiantes.</em></h2>
+      <div data-encuesta style="display:grid;grid-template-columns:640px 1fr;gap:70px;margin-top:46px"></div>
+    </div>
+  </section>
+
+  <!-- 17 ======================================================================== -->
+  <section class="lamina" data-nombre="Arquitectura" data-expone="Alessandro"
+    data-notas="Todo corre en una laptop: un servidor en TypeScript sobre Node.js 22, solo con node:http, carga la red, ejecuta el núcleo y expone tres rutas de API. La interfaz web la entrega el mismo servidor; el celular entra por la red Wi-Fi local. No necesita internet. Medido en la laptop del equipo: preparar la red 35 ms, dos planes 41 ms, 79 MB; Campus responde en menos de un segundo.">
+    <div class="contenido">
+      <div class="etiqueta ent">16 · Arquitectura</div>
+      <h2 class="titulo chico" data-palabras="150">Una laptop, <em>sin internet.</em></h2>
+      <div style="display:grid;grid-template-columns:1fr 380px;gap:50px;margin-top:40px">
+        <div style="display:grid;gap:16px">
+          <div class="capa ent" style="--d:500"><h4>Físico</h4><div class="chips"><span class="chip fuerte">Laptop del equipo</span><span class="chip">Router Wi-Fi</span><span class="chip">Celular del estudiante</span><span class="chip">Proyector</span></div></div>
+          <div class="flecha ent" style="--d:600">↓ red Wi-Fi local · http://IP:3000</div>
+          <div class="capa ent" style="--d:700"><h4>Lógico · Node.js 22 + TypeScript</h4>
+            <div class="chips" style="margin-bottom:12px"><span class="chip verde">Interfaz web · Vite · mapa SVG</span><span class="chip fuerte">Servidor node:http</span><span class="chip">GET /api/mapa</span><span class="chip">POST /api/plan</span><span class="chip">GET /api/campus</span></div>
+            <div class="chips" style="margin-bottom:12px"><span class="chip">red · grafo · dijkstra · costos · transbordo · salida</span><span class="chip">prediccion · poblacion · campus</span></div>
+            <div class="chips"><span class="chip fuerte">puntual.db · SQLite (node:sqlite)</span><span class="chip">red.json</span></div></div>
+          <div class="flecha ent" style="--d:800">↓ descarga previa</div>
+          <div class="capa ent" style="--d:900"><h4>Externo</h4><div class="chips"><span class="chip">OpenStreetMap</span><span class="chip">Repositorio Git</span></div></div>
+        </div>
+        <div style="display:grid;gap:26px;align-content:start">
+          <div class="ent" style="--d:1100"><div class="cifra" style="font-size:80px"><span data-cuenta-de="medidas.preparar" data-d="1100">0</span><small>ms</small></div><div class="cifra-et">leer y preparar la red</div></div>
+          <div class="ent" style="--d:1250"><div class="cifra" style="font-size:80px"><span data-cuenta-de="medidas.planes" data-d="1250">0</span><small>ms</small></div><div class="cifra-et">dos planes de salida</div></div>
+          <div class="ent" style="--d:1400"><div class="cifra" style="font-size:80px"><span data-cuenta-de="medidas.memoria" data-d="1400">0</span><small>MB</small></div><div class="cifra-et">memoria del proceso</div></div>
+          <div class="ent" style="--d:1550"><div class="cifra" style="font-size:80px">&lt; 1<small>s</small></div><div class="cifra-et">primera respuesta de Campus</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 ======================================================================== -->
+  <section class="lamina" data-nombre="Modelo de datos" data-expone="Maricielo"
+    data-notas="Quince tablas en SQLite, agrupadas en cuatro bloques. Todas con clave primaria; las de resultados con claves compuestas por escenario y franja. CHECK valida dominios y un disparador impide que las fracciones de un escenario sumen más de 1. Los valores siempre van como parámetros: no hay inyección SQL. La consulta B1 borra a un estudiante con sus clases y viajes en cascada, por la Ley 29733. Q4 y Q5 ya alimentan la pestaña Campus.">
+    <div class="contenido">
+      <div class="etiqueta ent">17 · Datos</div>
+      <h2 class="titulo chico" data-palabras="150">Quince tablas, <em>ninguna dirección.</em></h2>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:56px;margin-top:56px">
+        <div class="rejilla r2" style="gap:22px">
+          <div class="capa ent" style="--d:500"><h4>Red vial</h4><div class="chips"><span class="chip">nodo</span><span class="chip">tramo</span><span class="chip">lugar</span><span class="chip">zona</span></div></div>
+          <div class="capa ent" style="--d:600"><h4>Transporte público</h4><div class="chips"><span class="chip">linea</span><span class="chip">linea_parada</span></div></div>
+          <div class="capa ent" style="--d:700"><h4>Estudiantes y viajes</h4><div class="chips"><span class="chip">estudiante</span><span class="chip">clase</span><span class="chip">viaje</span><span class="chip">viaje_tramo</span><span class="chip">evento_vial</span></div></div>
+          <div class="capa ent" style="--d:800"><h4>Simulación Campus</h4><div class="chips"><span class="chip">escenario</span><span class="chip">escenario_franja</span><span class="chip">resultado_tramo</span><span class="chip">resultado_cruce</span></div></div>
+          <div class="tarjeta ent" style="--d:1000;grid-column:1/-1;padding:22px 28px"><span class="ficha">CONTROLES</span>
+            <p>Claves foráneas activas · CHECK en lluvia, perfil, horas y llegada > salida · disparador de fracciones · parámetros, nunca SQL concatenado · <b>B1</b> borra a un estudiante en cascada (Ley 29733).</p></div>
+        </div>
+        <div>
+          <ul class="lista ent" style="--d:900;gap:14px">
+            <li><b>Q1</b>Razones real/estimado → margen P80</li>
+            <li><b>Q2</b>Puntualidad: Puntual, básico y habitual</li>
+            <li><b>Q3</b>Efecto de la lluvia</li>
+            <li><b>Q4</b>Diez tramos más saturados</li>
+            <li><b>Q5</b>Comparación de escenarios</li>
+            <li><b>Q6</b>Calles cerradas a una hora</li>
+            <li><b>Q7</b>Paraderos de una línea</li>
+            <li><b>Q8</b>Minutos a pie, esperando y en vehículo (GPS)</li>
+            <li><b>Q9</b>Dónde bajó frente a dónde sugería Puntual</li>
+          </ul>
+          <p class="nota ent" style="--d:1200;margin-top:22px">Q4 y Q5 ya se ejecutan sobre los resultados de la simulación; Q1 a Q3, Q8 y Q9 se ejecutan al cargar los viajes que exporta la app Puntual Bitácora.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 ======================================================================== -->
+  <section class="lamina" data-nombre="Pruebas y validación" data-expone="Jhonstyn"
+    data-notas="Ciento una pruebas automáticas en ocho archivos, todas correctas, con npm test, más siete de la app de bitácora, que comprueban la detección de tramos. Cubren caminos mínimos, combi, seguridad, predicción, Campus, base de datos, la API y la carga de la bitácora. El Dijkstra se comparó con una implementación de referencia en Python sobre la red real: 5982 nodos, diferencia cero. La validación con viajes reales está en curso: margen calibrado con el 70 % de viajes más antiguos y probado con el 30 % más reciente.">
+    <div class="contenido">
+      <div class="etiqueta ent">18 · Pruebas</div>
+      <h2 class="titulo chico" data-palabras="150">Todas las pruebas, <em>cero fallas.</em></h2>
+      <div style="display:grid;grid-template-columns:440px 1fr;gap:60px;margin-top:56px">
+        <div>
+          <div class="ent" style="--d:400"><div class="cifra" style="font-size:150px;color:var(--verde)"><span data-cuenta-de="pruebas" data-d="400">0</span></div><div class="cifra-et">pruebas automáticas · npm test</div></div>
+          <div class="tarjeta ent" style="--d:1300;margin-top:40px"><span class="ficha">REFERENCIA</span><p>Dijkstra comparado con Python (heapq) en la red real: <b>5982 nodos, diferencia 0</b>. Y con Bellman-Ford en 100 pares aleatorios.</p></div>
+        </div>
+        <div>
+          <table class="tabla" style="font-size:26px">
+            <thead><tr><th>Casos</th><th>Qué comprueban</th><th class="num">Estado</th></tr></thead>
+            <tbody>
+              <tr class="ent" style="--d:600"><td class="mono">A1–A6</td><td>Caminos mínimos, sin conexión, congestión, cierres</td><td class="num">Correcto</td></tr>
+              <tr class="ent" style="--d:700"><td class="mono">L1 · S1–S2</td><td>Combi con paraderos; perfiles seguro y accesible</td><td class="num">Correcto</td></tr>
+              <tr class="ent" style="--d:800"><td class="mono">P1–P4</td><td>Hora de salida, lluvia y margen P80</td><td class="num">Correcto</td></tr>
+              <tr class="ent" style="--d:900"><td class="mono">C1–C5</td><td>Embudo, BPR, conservación, Dijkstra inverso, H1</td><td class="num">Correcto</td></tr>
+              <tr class="ent" style="--d:1000"><td class="mono">D1–D3 · I1–I3</td><td>Base de datos, consultas y API</td><td class="num">Correcto</td></tr>
+              <tr class="ent" style="--d:1050"><td class="mono">V1–V5 · E1–E4</td><td>Bitácora (archivo, carga, tramos GPS) y resumen de la encuesta</td><td class="num">Correcto</td></tr>
+              <tr class="ent" style="--d:1100"><td class="mono">U1</td><td>Una persona externa usa la interfaz sola</td><td class="num" style="color:var(--naranja)">Pendiente</td></tr>
+            </tbody>
+          </table>
+          <p class="nota ent" style="--d:1400;margin-top:24px">Validación con viajes reales (en curso): q se calibra con el 70 % de viajes más antiguos y se prueba con el 30 % más reciente; se mide el error absoluto medio y el % de llegadas a tiempo frente al cálculo básico y a la hora habitual.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 ======================================================================== -->
+  <section class="lamina" data-nombre="Ética e IA" data-expone="Maricielo"
+    data-notas="Riesgos para las personas y cómo responde Puntual. El recorrido GPS completo se queda en el teléfono del integrante; la base guarda la zona de 250 m y los puntos de subida y bajada, nunca la casa. Ley 29733: consentimiento, mínimo de datos y borrado. Perfil accesible y uso sin internet. El escalonado se presenta como opción a consultar, no como imposición. Y declaramos el uso de inteligencia artificial: el equipo revisó y probó todo, y puede explicar cada módulo.">
+    <div class="contenido">
+      <div class="etiqueta ent">19 · Ética</div>
+      <h2 class="titulo chico" data-palabras="150">Seguro también <em>para los datos.</em></h2>
+      <div class="rejilla r3 grande" style="margin-top:52px;gap:44px 34px">
+        <div class="tarjeta ent" style="--d:500"><span class="ficha">PRIVACIDAD</span><h3>Zona, no dirección</h3><p>El recorrido GPS queda en el teléfono. La base guarda la celda de 250 m y dónde subió y bajó, nunca la casa.</p></div>
+        <div class="tarjeta ent" style="--d:650"><span class="ficha">LEY N.° 29733</span><h3>Consentimiento y borrado</h3><p>Finalidad informada, alias, mínimo de datos; B1 borra al estudiante con sus viajes.</p></div>
+        <div class="tarjeta ent" style="--d:800"><span class="ficha">INCLUSIÓN</span><h3>Accesible y sin internet</h3><p>Perfil sin escaleras ni tierra; la página se abre por Wi-Fi local en cualquier celular.</p></div>
+        <div class="tarjeta ent" style="--d:950"><span class="ficha">SEGURIDAD VIAL</span><h3>Ruta segura</h3><p>Siempre disponible, con su costo en minutos. Antes de las 6:00 evita pasajes solitarios.</p></div>
+        <div class="tarjeta ent" style="--d:1100"><span class="ficha">EQUIDAD</span><h3>Se consulta, no se impone</h3><p>El escalonado afecta a quien trabaja: se pregunta en la encuesta antes de decidir.</p></div>
+        <div class="tarjeta verde ent" style="--d:1250"><span class="ficha">INTELIGENCIA ARTIFICIAL</span><h3>Declarada</h3><p>Claude (Anthropic) como apoyo para generar código, láminas y web. El diseño, las decisiones y los datos son del equipo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 ======================================================================== -->
+  <section class="lamina" data-nombre="Rúbrica y evidencias" data-expone="Alessandro"
+    data-notas="Las once competencias de la rúbrica del Track 1, dónde está la evidencia y quién la defiende. No leer la tabla: decir que cada competencia tiene una evidencia y un responsable, y dejarla para las preguntas del jurado.">
+    <div class="contenido">
+      <div class="etiqueta ent">20 · Rúbrica</div>
+      <h2 class="titulo chico" data-palabras="150">Cada competencia, <em>con su evidencia.</em></h2>
+      <table class="tabla apretada" style="margin-top:34px">
+        <thead><tr><th>Código</th><th>Competencia</th><th>Evidencia en Puntual</th><th>Defiende</th><th class="num">Láminas</th></tr></thead>
+        <tbody>
+          <tr class="ent" style="--d:400"><td class="mono"><b>CG01</b></td><td>Aprendizaje independiente</td><td>Plan, bitácora de aprendizaje, commits por módulo con coautores</td><td>Los tres</td><td class="num mono">—</td></tr>
+          <tr class="ent" style="--d:490"><td class="mono"><b>CG02</b></td><td>Investigación universitaria</td><td>Formulación, pregunta, fuentes locales, encuesta</td><td>Los tres</td><td class="num mono">2, 3, 6, 16</td></tr>
+          <tr class="ent" style="--d:580"><td class="mono"><b>CG03</b></td><td>Comunicación integral</td><td>Informe IEEE, presentación y demostración</td><td>Los tres</td><td class="num mono">12</td></tr>
+          <tr class="ent" style="--d:670"><td class="mono"><b>CG04</b></td><td>Ciudadanía y desarrollo</td><td>Actores, zonas en lugar de direcciones, accesible</td><td>Maricielo</td><td class="num mono">4, 20</td></tr>
+          <tr class="ent" style="--d:760"><td class="mono"><b>CG05</b></td><td>Manejo de información</td><td>Bitácora con GPS, encuesta, Q1–Q9, mapas</td><td>Maricielo</td><td class="num mono">8, 16, 18</td></tr>
+          <tr class="ent" style="--d:850"><td class="mono"><b>CE01</b></td><td>Matemática</td><td>Ecuaciones, ejemplo resuelto a mano, métricas</td><td>Jhonstyn</td><td class="num mono">9, 11</td></tr>
+          <tr class="ent" style="--d:940"><td class="mono"><b>CES01</b></td><td>Desarrollo de software</td><td>Algoritmos, TypeScript, interfaz, <span data-dato="pruebas"></span> pruebas</td><td>Alessandro</td><td class="num mono">10, 12, 19</td></tr>
+          <tr class="ent" style="--d:1030"><td class="mono"><b>CES02</b></td><td>Datos y analítica</td><td>Modelo E-R, SQLite, restricciones, consultas</td><td>Maricielo</td><td class="num mono">18</td></tr>
+          <tr class="ent" style="--d:1120"><td class="mono"><b>CES03</b></td><td>Infraestructura</td><td>Componentes físicos y lógicos, mediciones</td><td>Alessandro</td><td class="num mono">17</td></tr>
+          <tr class="ent" style="--d:1210"><td class="mono"><b>CES04</b></td><td>Gestión de TI</td><td>Actores, causas y efectos, horario escalonado</td><td>Jhonstyn</td><td class="num mono">4, 5, 14</td></tr>
+          <tr class="ent" style="--d:1300"><td class="mono"><b>CES05</b></td><td>Innovación</td><td>Paradoja individual-colectiva, Campus, H1 simulada</td><td>Los tres</td><td class="num mono">7, 13–15</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 22 ======================================================================== -->
+  <section class="lamina" data-nombre="Producto" data-expone="Alessandro"
+    data-notas="Qué es Puntual como producto. Para el estudiante: una app que se instala desde la web en el celular, sin Play Store (escanear el QR y tocar «Instalar la app»). Para la universidad: Campus, para probar un horario de entrada antes de aplicarlo. Para los datos: la app Puntual Bitácora. Luego la hoja de ruta: piloto con una facultad, transporte público, Play Store. Ser claro: hoy funciona en el sector de estudio y Campus usa población simulada.">
+    <div class="contenido">
+      <div class="etiqueta ent">21 · Producto</div>
+      <h2 class="titulo chico" data-palabras="150">Puntual, <em>en tu celular.</em></h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:60px;margin-top:44px;align-items:start">
+        <div style="display:grid;gap:22px">
+          <div class="rejilla r3" style="gap:22px">
+            <div class="tarjeta ent" style="--d:500"><span class="ficha">ESTUDIANTE</span><h3>Puntual</h3><p>A qué hora salir, por dónde ir y dónde bajar. Se instala desde la web como app: ícono, pantalla completa, sin Play Store.</p></div>
+            <div class="tarjeta ent" style="--d:650"><span class="ficha">UNIVERSIDAD</span><h3>Puntual Campus</h3><p>Compara el horario de entrada único con uno escalonado antes de decidir.</p></div>
+            <div class="tarjeta ent" style="--d:800"><span class="ficha">DATOS</span><h3>Puntual Bitácora</h3><p>App Android que graba los viajes reales con GPS para calibrar y validar.</p></div>
+          </div>
+          <div class="capa ent" style="--d:1000"><h4>Hoja de ruta</h4>
+            <div class="chips"><span class="chip fuerte">Hoy · sector de estudio, red real</span><span class="chip">1 · Piloto con una facultad</span><span class="chip">2 · Transporte público: combi, colectivo, bus, mototaxi</span><span class="chip">3 · Lluvia automática y horario real</span><span class="chip verde">4 · Play Store</span></div></div>
+        </div>
+        <div class="ent" style="--d:1200;text-align:center">
+          <div style="background:#fff;padding:22px;border:1.5px solid var(--tinta);box-shadow:8px 8px 0 var(--tinta)">
+            <svg viewBox="0 0 25 25" width="300" height="300" shape-rendering="crispEdges" role="img" aria-label="Código QR de puntual.aurx.pro"><path fill="#111" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM24 11h1v1h-1zM2 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM24 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM19 13h1v1h-1zM23 13h1v1h-1zM0 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM0 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM0 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM22 16h1v1h-1zM8 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z"/></svg>
+          </div>
+          <div class="mono" style="font-size:24px;margin-top:22px">puntual.aurx.pro</div>
+          <div class="cifra-et" style="margin-top:6px">Escanea e instala</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 23 ======================================================================== -->
+  <section class="lamina oscura" data-nombre="Cierre" data-expone="Los tres"
+    data-notas="Conclusión de cada uno en una frase, según su parte. Luego lo que sigue: la encuesta, los viajes de la bitácora, y, como trabajo futuro, mapear el transporte público (combi, colectivo, bus y mototaxi) y el pronóstico de lluvia. Cerrar con: llegamos a las 7:00. Gracias, ¿preguntas?">
+    <div class="contenido">
+      <div class="etiqueta ent">22 · Cierre</div>
+      <h2 class="titulo" data-palabras="150">Llegamos <em>a las 7:00.</em></h2>
+      <div class="rejilla r3 grande" style="margin-top:72px;gap:34px">
+        <div class="tarjeta noche ent" style="--d:600"><span class="ficha" style="background:var(--menta);color:var(--noche)">ALESSANDRO</span><h3>Algoritmos y arquitectura</h3><p>Grafos, Dijkstra, transbordo, salida, Campus, puntos críticos y servidor.</p></div>
+        <div class="tarjeta noche ent" style="--d:750"><span class="ficha" style="background:var(--menta);color:var(--noche)">MARICIELO</span><h3>Datos y Bitácora</h3><p>Modelo de datos en SQLite, consultas, app Puntual Bitácora y protección de datos.</p></div>
+        <div class="tarjeta noche ent" style="--d:900"><span class="ficha" style="background:var(--menta);color:var(--noche)">JHONSTYN</span><h3>Matemática e interfaz</h3><p>Modelo matemático, página web y mapa, encuesta y casos de prueba.</p></div>
+      </div>
+      <div class="rejilla r2 ent" style="--d:1200;margin-top:60px;gap:50px">
+        <p class="bajada" style="font-size:30px;margin:0">Puntual ya calcula la salida, la ruta y el punto de bajada sobre la red real, y compara horarios de entrada. <b style="color:var(--sobre)">Lo que sigue:</b> la encuesta, los viajes de la bitácora y, a futuro, el transporte público (combi, colectivo, bus y mototaxi) y el pronóstico de lluvia.</p>
+        <div style="text-align:right;align-self:end"><div style="font-size:92px;font-weight:700;letter-spacing:-.04em">Gracias.</div><div class="mono" style="font-size:26px;color:var(--menta)">¿Preguntas?</div></div>
+      </div>
+    </div>
+  </section>
+
+  <svg id="barrido" viewBox="0 0 1920 1080" preserveAspectRatio="none" aria-hidden="true">
+    <path class="relleno" pathLength="100" d="M-600 820 C 300 1000, 700 100, 1200 400 S 2000 700, 2600 160"/>
+    <path class="trazo" pathLength="100" d="M-600 820 C 300 1000, 700 100, 1200 400 S 2000 700, 2600 160"/>
+  </svg>
+</div>
+<script src="datos.js"></script>
+<script src="completar.js"></script>
+<script src="presentacion.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<svg width="500" height="420" viewBox="0 0 500 420">
+  <defs>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+  <style>.ap { font-size: 11px; fill: #1a1a1a; } .re { font-size: 11px; fill: #1f4e79; }</style>
+
+  <!-- Líneas al centro -->
+  <path class="linea" d="M160,70 L196,176" marker-start="url(#f)" marker-end="url(#f)"/>
+  <path class="linea" d="M340,70 L304,176" marker-start="url(#f)" marker-end="url(#f)"/>
+  <path class="linea" d="M160,340 L196,236" marker-start="url(#f)" marker-end="url(#f)"/>
+  <path class="linea" d="M340,340 L304,236" marker-start="url(#f)" marker-end="url(#f)"/>
+  <path class="linea" d="M120,206 L178,206" marker-start="url(#f)" marker-end="url(#f)"/>
+  <path class="linea" d="M380,206 L322,206" marker-start="url(#f)" marker-end="url(#f)"/>
+  <path class="linea-punteada" d="M250,96 L250,174" marker-end="url(#f)"/>
+
+  <!-- Centro -->
+  <rect class="caja-acento" x="180" y="176" width="140" height="60" rx="6"/>
+  <text class="titulo" x="250" y="202" text-anchor="middle">Puntual</text>
+  <text class="chico" x="250" y="220" text-anchor="middle">Personal + Campus</text>
+
+  <!-- Datos abiertos (arriba centro) -->
+  <rect class="caja-gris" x="185" y="40" width="130" height="56" rx="4"/>
+  <text class="titulo" x="250" y="58" text-anchor="middle">Datos abiertos</text>
+  <text class="ap" x="250" y="74" text-anchor="middle">OpenStreetMap</text>
+  <text class="ap" x="250" y="88" text-anchor="middle">Open-Meteo</text>
+
+  <!-- Estudiante -->
+  <rect class="caja" x="4" y="8" width="170" height="62" rx="4"/>
+  <text class="titulo" x="89" y="26" text-anchor="middle">Estudiante</text>
+  <text class="ap" x="12" y="44">Aporta: horario, viajes reales</text>
+  <text class="re" x="12" y="60">Recibe: salida, ruta, bajada</text>
+
+  <!-- Universidad -->
+  <rect class="caja" x="326" y="8" width="170" height="62" rx="4"/>
+  <text class="titulo" x="411" y="26" text-anchor="middle">Universidad (UPLA)</text>
+  <text class="ap" x="334" y="44">Aporta: horarios de entrada</text>
+  <text class="re" x="334" y="60">Recibe: escenarios Campus</text>
+
+  <!-- Personas con movilidad reducida -->
+  <rect class="caja" x="4" y="168" width="116" height="80" rx="4"/>
+  <text class="titulo" x="62" y="186" text-anchor="middle">Movilidad</text>
+  <text class="titulo" x="62" y="201" text-anchor="middle">reducida</text>
+  <text class="re" x="12" y="221">Recibe: ruta</text>
+  <text class="re" x="12" y="236">accesible</text>
+
+  <!-- PNP -->
+  <rect class="caja" x="380" y="168" width="116" height="80" rx="4"/>
+  <text class="titulo" x="438" y="190" text-anchor="middle">PNP tránsito</text>
+  <text class="ap" x="388" y="212">Aporta: siniestros</text>
+  <text class="re" x="388" y="228">Recibe: cruces</text>
+
+  <!-- Transportistas -->
+  <rect class="caja" x="4" y="340" width="170" height="62" rx="4"/>
+  <text class="titulo" x="89" y="358" text-anchor="middle">Transportistas</text>
+  <text class="ap" x="12" y="376">Aporta: rutas y paraderos</text>
+  <text class="re" x="12" y="392">Recibe: bajadas repartidas</text>
+
+  <!-- Municipalidad -->
+  <rect class="caja" x="326" y="340" width="170" height="62" rx="4"/>
+  <text class="titulo" x="411" y="358" text-anchor="middle">Municipalidad</text>
+  <text class="ap" x="334" y="376">Aporta: cierres y obras</text>
+  <text class="re" x="334" y="392">Recibe: puntos críticos</text>
+
+  <!-- Leyenda -->
+  <text class="ap" x="186" y="300">Negro: lo que aporta</text>
+  <text class="re" x="186" y="316">Azul: lo que recibe</text>
+</svg>
+</body></html>
