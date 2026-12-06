@@ -1,0 +1,40 @@
+name: puntual_bitacora
+description: "Puntual · Bitácora: viajes reales, aprendizaje y líneas de combi (CodeJAM, UPLA)"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_map: ^8.2.2
+  geolocator: ^14.1.2
+  latlong2: ^0.9.1
+  path_provider: ^2.1.6
+  share_plus: ^13.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/catalogo.json
+    - assets/mapa.json.gz
+  fonts:
+    - family: InstrumentSans
+      fonts:
+        - asset: assets/fuentes/InstrumentSans-Regular.ttf
+          weight: 400
+        - asset: assets/fuentes/InstrumentSans-Bold.ttf
+          weight: 700
+    - family: IBMPlexMono
+      fonts:
+        - asset: assets/fuentes/IBMPlexMono-Regular.ttf
+          weight: 400
+        - asset: assets/fuentes/IBMPlexMono-Bold.ttf
+          weight: 700
