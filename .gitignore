@@ -1,0 +1,20 @@
+node_modules/
+*.db
+*.db-journal
+dist/
+herramientas/distancias_ts.json
+
+datos/bitacora/
+datos/encuesta/
+.claude/settings.local.json
+
+traspaso/
+docs/diseno/
+docs/referencia/
+.claude/
+~$*
+*.tmp
+Thumbs.db
+
+# Guías de defensa individual (material interno de estudio)
+docs/defensa/

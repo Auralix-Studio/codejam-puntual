@@ -1,0 +1,30 @@
+{
+  "name": "puntual",
+  "version": "0.1.0",
+  "description": "Puntual: a qué hora salir para llegar a tiempo y seguro (equipo CodeJAM, UPLA)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/servidor/servidor.ts",
+    "construir": "vite build web",
+    "dev:web": "vite web",
+    "test": "vitest run",
+    "test:vigilar": "vitest",
+    "tipos": "tsc --noEmit && tsc --noEmit -p web",
+    "verificar-bd": "node --disable-warning=ExperimentalWarning bd/probar_sql.ts",
+    "medir": "node herramientas/medir_nucleo.ts",
+    "bitacora": "node --disable-warning=ExperimentalWarning herramientas/cargar_bitacora.ts",
+    "encuesta": "node --disable-warning=ExperimentalWarning herramientas/resumir_encuesta.ts",
+    "presentacion": "node --disable-warning=ExperimentalWarning presentacion/preparar_datos.ts",
+    "catalogo-app": "node --disable-warning=ExperimentalWarning herramientas/catalogo_app.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "vitest": "5.1.2"
+  }
+}
