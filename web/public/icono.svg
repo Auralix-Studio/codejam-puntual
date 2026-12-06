@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Ícono de la app: el logo sobre el fondo crema de las láminas, con margen para el recorte de Android. -->
+  <rect width="100" height="100" rx="22" fill="#F1EFE7"/>
+  <g transform="translate(14 12) scale(0.74)">
+    <path d="M6 96 L22 84 L18 74 L27 70" fill="none" stroke="#3FBF8A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="6" cy="96" r="4.5" fill="#0F1A16"/>
+    <circle cx="56" cy="44" r="36" fill="none" stroke="#0B6E4F" stroke-width="8"/>
+    <path d="M56 44 L56 20" stroke="#0F1A16" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M56 44 L73 53" stroke="#0F1A16" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="56" cy="44" r="6.5" fill="#3FBF8A"/>
+  </g>
+</svg>

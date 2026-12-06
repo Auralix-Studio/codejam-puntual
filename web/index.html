@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Puntual calcula a qué hora salir para llegar a clase a tiempo y por calles más seguras, sobre la red vial real de Huancayo. Equipo CodeJAM, III Hackathon UPLA." />
+    <title>Puntual · Sal a tiempo, llega seguro</title>
+    <link rel="icon" href="/icono.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b6e4f" />
+    <meta name="apple-mobile-web-app-title" content="Puntual" />
+    <link rel="stylesheet" href="./src/portada.css" />
+  </head>
+  <body>
+    <header class="barra-sup">
+      <a class="marca" href="/"><img src="/logo.svg" alt="" /><b>Puntual</b></a>
+      <nav class="menu" aria-label="Secciones">
+        <a href="#como">Cómo funciona</a>
+        <a href="#reto">El reto</a>
+        <a href="#campus">Campus</a>
+        <a href="#equipo">Equipo</a>
+      </nav>
+      <a class="boton verde chico" href="/app/">Abrir Puntual</a>
+    </header>
+
+    <main>
+      <!-- Portada: la red real del sector de fondo y un viaje de ejemplo calculado en vivo. -->
+      <section class="heroe">
+        <svg id="red" class="red" aria-hidden="true"></svg>
+        <div class="velo"></div>
+        <div class="heroe-texto">
+          <p class="rotulo">III Hackathon UPLA · <b>Track 1</b> · Movilidad segura en Huancayo</p>
+          <h1>Sal a tiempo.<br /><em>Llega seguro.</em></h1>
+          <p class="bajada">
+            Puntual te dice a qué hora salir de casa para llegar a clase antes de la hora de entrada, por qué calles ir y dónde
+            bajarte del taxi o la combi, sobre la red vial real de Huancayo.
+          </p>
+          <div class="acciones">
+            <a class="boton verde" href="/app/">Calcular mi salida</a>
+            <button class="boton borde" type="button" data-instalar hidden>Instalar la app</button>
+            <a class="boton borde" id="enlace-laminas" href="#" hidden>Ver las láminas</a>
+          </div>
+        </div>
+
+        <aside class="boleto" aria-live="polite">
+          <div class="boleto-cab">
+            <span class="ficha">En vivo</span>
+            <span class="rotulo">Ejemplo calculado ahora</span>
+          </div>
+          <p class="boleto-ruta"><span id="b-origen">Centro de Huancayo</span> <span class="flecha">→</span> <span id="b-destino">UPLA</span></p>
+          <div id="b-hora" class="boleto-hora"><span class="rotulo">Calculando…</span></div>
+          <dl class="boleto-datos">
+            <div><dt>Entrada</dt><dd id="b-entrada">7:00</dd></div>
+            <div><dt>Modo</dt><dd>Taxi</dd></div>
+            <div><dt>Viaje</dt><dd id="b-viaje">—</dd></div>
+          </dl>
+          <p class="boleto-pie">Ruta y tiempos del modelo sobre OpenStreetMap; con lluvia o una calle cerrada, la hora cambia.</p>
+        </aside>
+      </section>
+
+      <!-- Cómo funciona -->
+      <section id="como" class="seccion">
+        <p class="rotulo"><b>01</b> · Cómo funciona</p>
+        <h2>Tres datos tuyos, <em>una hora de salida.</em></h2>
+        <ol class="pasos">
+          <li>
+            <span class="num">1</span>
+            <h3>Dónde estás y a qué hora entras</h3>
+            <p>Tocas el mapa en tu punto de partida y eliges la universidad, la hora de entrada, cómo vas (taxi, auto, a pie o combi) y si llueve.</p>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <h3>La ruta, en la red real</h3>
+            <p>Dijkstra busca el camino más corto en dos grafos, el de vehículos y el peatonal, con el tráfico de la hora punta y las calles cerradas. También elige dónde conviene bajar.</p>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <h3>Un margen que aprende</h3>
+            <p>A la hora de entrada le resta el viaje multiplicado por un margen q (percentil 80 de tus viajes reales) y un colchón de 5 minutos. Si algo cambia, te avisa de salir antes.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Las cuatro dimensiones del reto -->
+      <section id="reto" class="seccion">
+        <p class="rotulo"><b>02</b> · El reto</p>
+        <h2>Las cuatro dimensiones <em>del Track 1.</em></h2>
+        <div class="tarjetas">
+          <article class="tarjeta"><span class="ficha">Rutas</span><h3>Eficientes</h3><p>Caminos mínimos con Dijkstra en vehículo, a pie y por las líneas de combi mapeadas por el equipo.</p></article>
+          <article class="tarjeta"><span class="ficha">Puntos críticos</span><h3>Dónde se traba</h3><p>Tramos que más se saturan con la llegada de estudiantes y calles cuyo cierre más perjudica.</p></article>
+          <article class="tarjeta"><span class="ficha">Congestión</span><h3>Horarios</h3><p>La hora de salida considera la hora punta y la lluvia; Campus compara horarios de entrada.</p></article>
+          <article class="tarjeta"><span class="ficha">Seguridad vial</span><h3>Ruta segura</h3><p>Perfil seguro y accesible, con el índice de exposición peatonal: cuánto cuesta en minutos ir por calles más seguras.</p></article>
+        </div>
+      </section>
+
+      <!-- Puntual Campus -->
+      <section id="campus" class="seccion oscura">
+        <div class="campus">
+          <div>
+            <p class="rotulo"><b>03</b> · Puntual Campus</p>
+            <h2>¿Y si no entramos <em>todos a las 7:00?</em></h2>
+            <p class="bajada">
+              Puntual Campus simula la llegada de los estudiantes a la UPLA con entrada única y con entrada escalonada (7:00, 7:15 y 7:30),
+              y compara los minutos perdidos en el tráfico y la exposición de los peatones en los cruces.
+            </p>
+            <a class="boton verde" href="/app/#campus">Ver la simulación en el mapa</a>
+          </div>
+          <div class="cifras" aria-live="polite">
+            <div class="cifra"><span id="c-minutos" class="valor">—</span><span class="rotulo">minutos-vehículo perdidos con el escalonado</span></div>
+            <div class="cifra"><span id="c-exposicion" class="valor">—</span><span class="rotulo">exposición en los cruces</span></div>
+            <p class="aviso-simulado"><span class="ficha">Simulado</span> <span id="c-nota">Población simulada con los supuestos del informe, no datos reales. La encuesta a estudiantes la reemplazará.</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Datos y privacidad -->
+      <section class="seccion">
+        <p class="rotulo"><b>04</b> · Datos</p>
+        <h2>Seguro también <em>para los datos.</em></h2>
+        <div class="tarjetas tres">
+          <article class="tarjeta"><span class="ficha">Privacidad</span><h3>Zona, no dirección</h3><p>La base guarda una celda de 250 m y dónde subiste y bajaste del vehículo, nunca tu casa. El recorrido GPS de la bitácora se queda en el teléfono.</p></article>
+          <article class="tarjeta"><span class="ficha">Ley N.° 29733</span><h3>Consentimiento y borrado</h3><p>Finalidad informada, alias y mínimo de datos; una consulta borra a un estudiante con sus clases y viajes.</p></article>
+          <article class="tarjeta"><span class="ficha">Validación</span><h3>Con viajes reales</h3><p>El equipo registra sus viajes con la app Puntual Bitácora para medir el error y el porcentaje de llegadas a tiempo.</p></article>
+        </div>
+      </section>
+
+      <!-- Equipo -->
+      <section id="equipo" class="seccion">
+        <p class="rotulo"><b>05</b> · Equipo CodeJAM</p>
+        <h2>Hecho en la UPLA, <em>para la UPLA.</em></h2>
+        <ul class="equipo">
+          <li><b>Villogas Gaspar</b>, Alessandro<span>Algoritmos y arquitectura</span></li>
+          <li><b>Cerrón Villar</b>, Maricielo Sarai<span>Datos y predicción</span></li>
+          <li><b>Vega Muñoz</b>, Jhonstyn<span>Interfaz, pruebas y ética</span></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <a class="marca" href="/"><img src="/logo.svg" alt="" /><b>Puntual</b></a>
+      <p>Proyecto académico del equipo CodeJAM · III Hackathon de Ingeniería de Sistemas, Universidad Peruana Los Andes, Huancayo.</p>
+      <p id="atribucion">Red vial © colaboradores de OpenStreetMap (ODbL).</p>
+    </footer>
+
+    <script type="module" src="./src/portada.ts"></script>
+  </body>
+</html>

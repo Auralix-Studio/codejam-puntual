@@ -1,0 +1,526 @@
+/* Estilos de la app de Puntual (web/app). Responsable: Jhonstyn Vega (interfaz).
+   La identidad (colores, tipografías, baldosas) está en marca.css, común con la portada. */
+@import "./marca.css";
+
+:root {
+  --mapa-fondo: #ebe8dd;
+  --via-principal: #a9b3aa;
+  --via-local: #cdd3c9;
+  --via-peatonal: #b6c7a4;
+  --ruta-vehiculo: var(--verde);
+  --ruta-pie: var(--azul);
+  --ruta-habitual: #7b8580;
+  --cerrada: var(--rojo);
+  --universidad: var(--morado);
+  --paradero: #e07b00;
+  --estacionamiento: #2c7fb8;
+  --bajada: var(--azul);
+  --origen: var(--tinta);
+  --sat-media: var(--ambar);
+  --sat-alta: var(--naranja);
+  --sat-critica: var(--rojo);
+  --barra-pie: var(--azul);
+  --barra-transbordo: var(--ambar);
+  --barra-vehiculo: var(--verde);
+  --aviso-fondo: #fbf0cc;
+  --error-fondo: #f8e1de;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mapa-fondo: #0e1814;
+    --via-principal: #4c5a53;
+    --via-local: #26322d;
+    --via-peatonal: #3b4d33;
+    --paradero: #ffa640;
+    --estacionamiento: #6bb6ec;
+    --aviso-fondo: #3a3016;
+    --error-fondo: #3b1c19;
+  }
+}
+
+html, body { height: 100%; }
+
+.app {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  height: 100vh;
+}
+
+/* ---------- Panel ---------- */
+
+.panel {
+  background: var(--papel);
+  border-right: 1.5px solid var(--linea-fuerte);
+  overflow-y: auto;
+  padding: 22px 24px 28px;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lema {
+  margin: 10px 0 18px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--tenue);
+}
+
+/* ---------- Pestañas ---------- */
+
+.pestanas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1.5px solid var(--tinta);
+  margin-bottom: 18px;
+}
+
+.pestanas button {
+  font: 700 12px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta);
+  background: transparent;
+  border: 0;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.pestanas button + button { border-left: 1.5px solid var(--tinta); }
+
+.pestanas button[aria-selected="true"] {
+  color: var(--papel);
+  background: var(--tinta);
+}
+
+/* ---------- Formulario ---------- */
+
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  padding: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.campo-ancho { grid-column: 1 / -1; }
+
+.etiqueta {
+  font: 400 11px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+
+select,
+input[type="time"] {
+  font: inherit;
+  color: inherit;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: 0;
+  padding: 8px 10px;
+  min-height: 42px;
+  width: 100%;
+}
+
+select:hover,
+input[type="time"]:hover { border-color: var(--tenue); }
+
+.origen {
+  border: 1px dashed var(--tenue);
+  padding: 8px 10px;
+  color: var(--tenue);
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  font: 400 13px var(--mono);
+}
+
+.selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
+.selector label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.selector input { accent-color: var(--verde); }
+
+.cerradas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 400 12px var(--mono);
+  color: var(--tenue);
+}
+
+.boton-texto {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font: inherit;
+  color: var(--verde);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Resultado ---------- */
+
+.resultado { margin-top: 22px; }
+.resultado:empty { display: none; }
+
+.salida {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.salida .texto {
+  font: 400 12px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+
+.detalle {
+  margin: 10px 0 16px;
+  color: var(--tenue);
+  font: 400 13px/1.5 var(--mono);
+}
+
+.caja-aviso,
+.caja-error {
+  border: 1.5px solid var(--ambar);
+  background: var(--aviso-fondo);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.caja-error {
+  border-color: var(--rojo);
+  background: var(--error-fondo);
+}
+
+.caja-aviso strong { display: block; }
+
+.barra {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  background: var(--linea);
+  gap: 2px;
+}
+
+.barra span { display: block; height: 100%; }
+
+.desglose {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 16px;
+  display: grid;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.desglose li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.desglose li > span:last-child { font: 400 13px var(--mono); }
+
+.desglose i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+}
+
+h2 {
+  font: 700 11px var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--verde);
+  margin: 20px 0 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--linea);
+}
+
+.calles { margin: 0; padding-left: 20px; }
+.calles li::marker { font: 400 12px var(--mono); color: var(--tenue); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--linea);
+}
+
+th {
+  font: 400 11px var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+
+td.numero,
+th.numero { text-align: right; }
+td.numero { font: 400 13px var(--mono); }
+
+tr.elegido td,
+li.elegido { font-weight: 700; }
+tr.elegido td:first-child { box-shadow: inset 3px 0 0 var(--verde); padding-left: 10px; }
+
+.nota {
+  font-size: 13px;
+  color: var(--tenue);
+  margin-top: 14px;
+}
+
+.cargando {
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+
+/* ---------- Mapa ---------- */
+
+.contenedor-mapa {
+  position: relative;
+  min-height: 0;
+  background: var(--mapa-fondo);
+}
+
+.mapa {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  /* Unidades del SVG (metros) por píxel de pantalla; lo actualiza el código al hacer zoom. */
+  --u: 10;
+}
+
+.mapa.arrastrando { cursor: grabbing; }
+.mapa.modo-cerrar { cursor: crosshair; }
+
+.mapa path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mapa .principal { stroke: var(--via-principal); stroke-width: 2.2px; }
+.mapa .local { stroke: var(--via-local); stroke-width: 1.1px; }
+.mapa .peatonal { stroke: var(--via-peatonal); stroke-width: 1px; stroke-dasharray: 3 2; }
+.mapa .cerrada { stroke: var(--cerrada); stroke-width: 4px; }
+.mapa .habitual { stroke: var(--ruta-habitual); stroke-width: 4px; stroke-dasharray: 6 5; }
+.mapa .vehiculo { stroke: var(--ruta-vehiculo); stroke-width: 5.5px; }
+.mapa .pie { stroke: var(--ruta-pie); stroke-width: 4px; stroke-dasharray: 1 6; }
+
+.mapa .sat-media,
+.mapa .sat-alta,
+.mapa .sat-critica { stroke-width: 4px; }
+.mapa .sat-media { stroke: var(--sat-media); }
+.mapa .sat-alta { stroke: var(--sat-alta); }
+.mapa .sat-critica { stroke: var(--sat-critica); stroke-width: 5px; }
+
+.mapa .resaltado {
+  stroke: var(--ruta-vehiculo);
+  stroke-width: 9px;
+  stroke-opacity: 0.55;
+}
+
+.mapa circle.cruce {
+  fill: var(--superficie);
+  stroke: var(--tinta);
+  r: calc(var(--u) * 6px);
+  stroke-width: 2.5px;
+}
+
+.mapa circle {
+  vector-effect: non-scaling-stroke;
+  stroke: var(--mapa-fondo);
+  stroke-width: 1.5px;
+}
+
+.mapa .universidad { fill: var(--universidad); r: calc(var(--u) * 6px); }
+.mapa .paradero { fill: var(--paradero); r: calc(var(--u) * 3.5px); }
+.mapa .estacionamiento { fill: var(--estacionamiento); r: calc(var(--u) * 3.5px); }
+.mapa .marca-origen { fill: var(--origen); r: calc(var(--u) * 7px); stroke-width: 3px; }
+.mapa .marca-bajada { fill: var(--bajada); r: calc(var(--u) * 6px); stroke-width: 3px; }
+.mapa .marca-destino { fill: var(--universidad); r: calc(var(--u) * 9px); stroke-width: 3px; }
+
+.mapa text {
+  font-family: var(--mono);
+  font-size: calc(var(--u) * 11px);
+  font-weight: 700;
+  fill: var(--tinta);
+  paint-order: stroke;
+  stroke: var(--mapa-fondo);
+  stroke-width: calc(var(--u) * 3px);
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.mapa.lejos .nombre-lugar { display: none; }
+
+.controles-mapa {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--tinta);
+  background: var(--superficie);
+}
+
+.controles-mapa button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  background: transparent;
+  color: var(--tinta);
+  font: 400 20px/1 var(--mono);
+  cursor: pointer;
+}
+
+.controles-mapa button + button { border-top: 1px solid var(--linea); }
+.controles-mapa button:hover { background: var(--papel); }
+
+.estado-mapa,
+.leyenda {
+  position: absolute;
+  background: var(--superficie);
+  border: 1.5px solid var(--tinta);
+  padding: 7px 11px;
+  font-size: 13px;
+}
+
+.estado-mapa {
+  top: 14px;
+  left: 14px;
+  width: fit-content;
+  max-width: calc(100% - 80px);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.leyenda {
+  left: 14px;
+  bottom: 30px;
+}
+
+.leyenda summary {
+  cursor: pointer;
+  font: 700 11px var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.leyenda ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.leyenda i {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-top: 3px solid;
+}
+
+.leyenda .l-principal { border-color: var(--via-principal); }
+.leyenda .l-local { border-color: var(--via-local); border-top-width: 2px; }
+.leyenda .l-peatonal { border-color: var(--via-peatonal); border-top-style: dashed; }
+.leyenda .l-vehiculo { border-color: var(--ruta-vehiculo); border-top-width: 5px; }
+.leyenda .l-pie { border-color: var(--ruta-pie); border-top-style: dotted; border-top-width: 4px; }
+.leyenda .l-habitual { border-color: var(--ruta-habitual); border-top-style: dashed; }
+.leyenda .l-cerrada { border-color: var(--cerrada); border-top-width: 4px; }
+
+.leyenda [class^="p-"] {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  margin: 0 14px 0 6px;
+}
+
+.leyenda .l-sat-media { border-color: var(--sat-media); border-top-width: 4px; }
+.leyenda .l-sat-alta { border-color: var(--sat-alta); border-top-width: 4px; }
+.leyenda .l-sat-critica { border-color: var(--sat-critica); border-top-width: 4px; }
+.leyenda .p-cruce { background: var(--superficie); box-shadow: inset 0 0 0 2px var(--tinta); }
+.leyenda .solo-campus { display: none; }
+.app.en-campus .leyenda .solo-campus { display: list-item; }
+.app.en-campus .leyenda .solo-viaje { display: none; }
+
+.leyenda .p-universidad { background: var(--universidad); }
+.leyenda .p-paradero { background: var(--paradero); }
+.leyenda .p-estacionamiento { background: var(--estacionamiento); }
+
+.atribucion {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  margin: 0;
+  font: 400 10.5px var(--mono);
+  color: var(--tenue);
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 800px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55vh auto;
+    height: auto;
+  }
+
+  .contenedor-mapa {
+    grid-row: 1;
+    height: 55vh;
+  }
+
+  .panel {
+    grid-row: 2;
+    border-right: 0;
+    border-top: 1.5px solid var(--linea-fuerte);
+    padding: 18px 16px 24px;
+    overflow: visible;
+  }
+
+  .formulario { padding: 12px; }
+  .leyenda { bottom: 24px; }
+}

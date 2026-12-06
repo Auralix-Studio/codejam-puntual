@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Puntual · Mi salida</title>
+    <link rel="icon" href="/icono.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b6e4f" />
+    <meta name="apple-mobile-web-app-title" content="Puntual" />
+    <link rel="stylesheet" href="../src/estilo.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="panel">
+        <header class="cabecera">
+          <a class="marca" href="/" title="Volver a la portada"><img src="/logo.svg" alt="" /><b>Puntual</b></a>
+          <span class="rotulo">Huancayo · <b>UPLA</b></span>
+        </header>
+        <p class="lema">A qué hora salir para llegar a clase a tiempo, y por calles más seguras.</p>
+
+        <nav class="pestanas" role="tablist">
+          <button type="button" role="tab" id="pestana-viaje" aria-selected="true" aria-controls="vista-viaje">Mi viaje</button>
+          <button type="button" role="tab" id="pestana-campus" aria-selected="false" aria-controls="vista-campus">Campus</button>
+        </nav>
+
+        <div id="vista-viaje" role="tabpanel" aria-labelledby="pestana-viaje">
+        <form id="formulario" class="formulario" autocomplete="off">
+          <div class="campo campo-ancho">
+            <span class="etiqueta">Origen</span>
+            <div class="origen">
+              <span id="origen-texto">Toca el mapa para elegir</span>
+            </div>
+          </div>
+
+          <label class="campo campo-ancho">
+            <span class="etiqueta">Destino</span>
+            <select id="destino" name="destino"></select>
+          </label>
+
+          <label class="campo">
+            <span class="etiqueta">Hora de entrada</span>
+            <input id="entrada" name="entrada" type="time" value="07:00" required />
+          </label>
+
+          <label class="campo">
+            <span class="etiqueta">Cómo vas</span>
+            <select id="modo" name="modo">
+              <option value="taxi">Taxi</option>
+              <option value="auto">Auto propio</option>
+              <option value="pie">A pie</option>
+            </select>
+          </label>
+
+          <label class="campo campo-ancho" id="campo-linea" hidden>
+            <span class="etiqueta">Línea de combi</span>
+            <select id="linea" name="linea"></select>
+          </label>
+
+          <label class="campo">
+            <span class="etiqueta">Prioridad</span>
+            <select id="perfil" name="perfil">
+              <option value="rapida">La más rápida</option>
+              <option value="equilibrada" selected>Equilibrada</option>
+              <option value="segura">La más segura</option>
+              <option value="accesible">Accesible (sin escaleras)</option>
+            </select>
+          </label>
+
+          <label class="campo">
+            <span class="etiqueta">Lluvia</span>
+            <select id="lluvia" name="lluvia">
+              <option value="sin">Sin lluvia</option>
+              <option value="ligera">Ligera</option>
+              <option value="intensa">Intensa</option>
+            </select>
+          </label>
+
+          <div class="campo campo-ancho">
+            <span class="etiqueta">Al tocar el mapa</span>
+            <div class="selector" role="radiogroup">
+              <label><input type="radio" name="clic" value="origen" checked /> Elijo el origen</label>
+              <label><input type="radio" name="clic" value="cerrar" /> Cierro o abro una calle</label>
+            </div>
+            <div class="cerradas">
+              <span id="cerradas-texto">Ninguna calle cerrada</span>
+              <button type="button" id="abrir-todas" class="boton-texto" hidden>Abrir todas</button>
+            </div>
+          </div>
+        </form>
+
+        <section id="resultado" class="resultado" aria-live="polite"></section>
+        </div>
+
+        <section id="vista-campus" class="resultado" role="tabpanel" aria-labelledby="pestana-campus" aria-live="polite" hidden></section>
+      </aside>
+
+      <main class="contenedor-mapa">
+        <svg id="mapa" class="mapa" role="img" aria-label="Mapa del área de estudio"></svg>
+        <div class="controles-mapa">
+          <button type="button" id="acercar" aria-label="Acercar">+</button>
+          <button type="button" id="alejar" aria-label="Alejar">&minus;</button>
+          <button type="button" id="encuadrar" aria-label="Ver la ruta completa">&#9633;</button>
+        </div>
+        <div id="estado-mapa" class="estado-mapa" hidden></div>
+        <details class="leyenda">
+          <summary>Leyenda</summary>
+          <ul>
+            <li><i class="l-principal"></i>Vía principal</li>
+            <li><i class="l-local"></i>Vía local</li>
+            <li><i class="l-peatonal"></i>Pasaje o vía peatonal</li>
+            <li class="solo-viaje"><i class="l-vehiculo"></i>Tramo en vehículo</li>
+            <li class="solo-viaje"><i class="l-pie"></i>Tramo a pie</li>
+            <li class="solo-viaje"><i class="l-habitual"></i>Ruta habitual (si cambió)</li>
+            <li class="solo-viaje"><i class="l-cerrada"></i>Calle cerrada</li>
+            <li class="solo-campus"><i class="l-sat-media"></i>Saturación 0.8 a 1</li>
+            <li class="solo-campus"><i class="l-sat-alta"></i>Saturación 1 a 1.5</li>
+            <li class="solo-campus"><i class="l-sat-critica"></i>Saturación mayor a 1.5</li>
+            <li class="solo-campus"><i class="p-cruce"></i>Cruce con más exposición</li>
+            <li><i class="p-universidad"></i>Universidad</li>
+            <li><i class="p-paradero"></i>Paradero</li>
+            <li><i class="p-estacionamiento"></i>Estacionamiento</li>
+          </ul>
+        </details>
+        <p id="atribucion" class="atribucion"></p>
+      </main>
+    </div>
+    <script type="module" src="../src/main.ts"></script>
+  </body>
+</html>
