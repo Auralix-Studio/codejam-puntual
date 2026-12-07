@@ -2,10 +2,11 @@
 
 **A qué hora salir para llegar a tiempo y seguro.** Proyecto del equipo **CodeJAM** para el III Hackathon de Ingeniería de Sistemas y Computación de la UPLA, Track 1 "Soluciones algorítmicas", reto "Movilidad Segura en Huancayo".
 
-Puntual tiene dos capas:
+Puntual calcula, para cada clase, la hora de salida más tardía que llega a tiempo, la ruta y el mejor punto para bajar del vehículo y seguir a pie. Es para el estudiante y para cualquier persona que viaje a la zona universitaria.
 
-- **Puntual Personal** calcula, para cada clase, la hora de salida más tardía que llega a tiempo, la ruta y el mejor punto para bajar del vehículo y seguir a pie.
-- **Puntual Campus** simula la llegada de muchos estudiantes y compara un horario de entrada único con uno escalonado.
+- **App Puntual** (Flutter, Android): parte de tu ubicación GPS, busca calles por nombre, toma la lluvia del pronóstico y muestra la salida, el recorrido y el tráfico estimado. Descarga: [Puntual.apk](https://github.com/Auralix-Studio/codejam-puntual/releases/latest/download/Puntual.apk).
+- **Servidor** (TypeScript): el algoritmo. Publicado en Azure en https://puntual.aurx.pro.
+- **Láminas**: https://laminas.aurx.pro (GitHub Pages).
 
 ## Equipo
 
@@ -37,15 +38,15 @@ src/nucleo/       Algoritmos (TypeScript puro, sin servidor ni interfaz)
   transbordo.ts   Mejor punto de bajada: taxi, auto, combi y a pie (ec. 3)
   prediccion.ts   Margen P80 y error absoluto medio (ec. 4 y 9)
   salida.ts       Hora de salida más tardía y aviso (ec. 5)
-  poblacion.ts    Zonas de 250 m y población simulada con semilla fija
-  campus.ts       Asignación incremental con BPR, exposición y puntos críticos (ec. 7 y 8)
-src/datos/        puntual.db: red, resultados de Campus y viajes; consultas Q1 a Q9
-  datos.ts        Base, red y resultados de Campus
+  poblacion.ts, campus.ts  Análisis colectivo (no forma parte de esta entrega)
+src/datos/        puntual.db: red, clases y viajes; consultas Q1 a Q3 y Q6 a Q9
+  datos.ts        Base y red
   bitacora.ts     Revisión y carga de los archivos de la app de bitácora
 src/servidor/     Servidor HTTP local (node:http, sin dependencias)
   servidor.ts     API y entrega de la página; muestra la dirección para el celular
   planificador.ts Validación de pedidos y respuesta de /api/plan
-  campus.ts       Respuesta de /api/campus (simula, guarda en puntual.db y consulta)
+  clima.ts        /api/clima: lluvia prevista para la hora de entrada (Open-Meteo)
+  trafico.ts      /api/trafico: tráfico estimado por el modelo (hora punta y lluvia)
   lineas.ts       Carga de líneas de combi desde datos/lineas_combi.json
 src/compartido/   Tipos de la API que comparten servidor y página
 web/              Interfaz web (Vite): portada (/) y app (/app/) con formulario, resultado y mapa SVG
@@ -78,7 +79,7 @@ Requiere Node.js 22.18 o superior, que ejecuta TypeScript directamente.
 npm install          # una sola vez: TypeScript, Vite y Vitest
 npm run construir    # genera la página web en web/dist
 npm start            # servidor local en http://localhost:3000
-npm test             # 101 pruebas: casos A, L, S, P, C1–C5, D3, I1–I3, V1–V5 y E1–E4 del informe
+npm test             # 108 pruebas: casos A, L, S, P, D, I, V y E del informe
 npm run tipos        # revisión de tipos (núcleo, servidor y página)
 npm run verificar-bd # esquema y consultas SQL con datos de ejemplo
 npm run medir        # tiempo y memoria en la red real
@@ -91,14 +92,13 @@ python herramientas/referencia_dijkstra.py   # compara con Dijkstra de referenci
 
 ### Demostración
 
-Con `npm start` la laptop sirve la portada en `/` (con un viaje de ejemplo calculado en vivo y la comparación de Campus) y la app en `/app/`; no hace falta internet. La web usa la misma identidad que las láminas (`web/src/marca.css`). Al iniciar, el servidor muestra la dirección para abrirla desde un celular conectado a la misma red Wi-Fi.
+Con `npm start` la laptop sirve la portada en `/` (con un viaje de ejemplo calculado en vivo) y la app en `/app/`; no hace falta internet. La web usa la misma identidad que las láminas (`web/src/marca.css`). Al iniciar, el servidor muestra la dirección para abrirla desde un celular conectado a la misma red Wi-Fi.
 
 Puntual se instala como app en el celular desde la web (PWA: `web/public/manifest.webmanifest` y `sw.js`), sin Play Store: en Android, botón «Instalar la app» de la portada; en iPhone, Compartir → Agregar a inicio. El navegador solo lo permite con HTTPS (por ejemplo, en `https://puntual.aurx.pro`) o en `localhost`, no por `http://IP`. El cálculo sigue necesitando al servidor; la app guarda en el celular solo las páginas e íconos, nunca datos de viajes.
 
 - Toca el mapa para elegir el origen; el destino, la hora de entrada, el modo, la prioridad y la lluvia se eligen en el formulario. Cada cambio recalcula al instante.
 - En "Cierro o abro una calle", un toque cierra el tramo más cercano y la ruta se recalcula sin él.
 - Si la lluvia o un cierre obligan a salir 5 minutos o más antes de lo habitual, aparece el aviso con la causa y la ruta habitual queda punteada en gris.
-- La pestaña **Campus** simula la llegada de 1500 estudiantes a la UPLA con entrada única y escalonada. La población es **simulada** con los supuestos del informe (no son datos reales). Muestra la comparación (Q5), la saturación en el mapa por franja, los tramos más saturados (Q4), los cruces con más exposición y los puntos críticos por cierre; un toque en una calle muestra su saturación. Los resultados se guardan en `datos/puntual.db`.
 - La interfaz ofrece taxi, auto y a pie. El transporte público (combi, colectivo, bus y mototaxi) es trabajo futuro: el código ya admite líneas en `datos/lineas_combi.json` (casos L1 y V3), pero falta mapearlas en campo.
 
 ### Bitácora de viajes

@@ -19,7 +19,6 @@
       <nav class="menu" aria-label="Secciones">
         <a href="#como">Cómo funciona</a>
         <a href="#reto">El reto</a>
-        <a href="#campus">Campus</a>
         <a href="#equipo">Equipo</a>
       </nav>
       <a class="boton verde chico" href="/app/">Abrir Puntual</a>
@@ -39,6 +38,7 @@
           </p>
           <div class="acciones">
             <a class="boton verde" href="/app/">Calcular mi salida</a>
+            <a class="boton borde" href="https://github.com/Auralix-Studio/codejam-puntual/releases/latest/download/Puntual.apk">Descargar la app (Android)</a>
             <button class="boton borde" type="button" data-instalar hidden>Instalar la app</button>
             <a class="boton borde" id="enlace-laminas" href="#" hidden>Ver las láminas</a>
           </div>
@@ -89,35 +89,15 @@
         <h2>Las cuatro dimensiones <em>del Track 1.</em></h2>
         <div class="tarjetas">
           <article class="tarjeta"><span class="ficha">Rutas</span><h3>Eficientes</h3><p>Caminos mínimos con Dijkstra en vehículo, a pie y por las líneas de combi mapeadas por el equipo.</p></article>
-          <article class="tarjeta"><span class="ficha">Puntos críticos</span><h3>Dónde se traba</h3><p>Tramos que más se saturan con la llegada de estudiantes y calles cuyo cierre más perjudica.</p></article>
-          <article class="tarjeta"><span class="ficha">Congestión</span><h3>Horarios</h3><p>La hora de salida considera la hora punta y la lluvia; Campus compara horarios de entrada.</p></article>
-          <article class="tarjeta"><span class="ficha">Seguridad vial</span><h3>Ruta segura</h3><p>Perfil seguro y accesible, con el índice de exposición peatonal: cuánto cuesta en minutos ir por calles más seguras.</p></article>
-        </div>
-      </section>
-
-      <!-- Puntual Campus -->
-      <section id="campus" class="seccion oscura">
-        <div class="campus">
-          <div>
-            <p class="rotulo"><b>03</b> · Puntual Campus</p>
-            <h2>¿Y si no entramos <em>todos a las 7:00?</em></h2>
-            <p class="bajada">
-              Puntual Campus simula la llegada de los estudiantes a la UPLA con entrada única y con entrada escalonada (7:00, 7:15 y 7:30),
-              y compara los minutos perdidos en el tráfico y la exposición de los peatones en los cruces.
-            </p>
-            <a class="boton verde" href="/app/#campus">Ver la simulación en el mapa</a>
-          </div>
-          <div class="cifras" aria-live="polite">
-            <div class="cifra"><span id="c-minutos" class="valor">—</span><span class="rotulo">minutos-vehículo perdidos con el escalonado</span></div>
-            <div class="cifra"><span id="c-exposicion" class="valor">—</span><span class="rotulo">exposición en los cruces</span></div>
-            <p class="aviso-simulado"><span class="ficha">Simulado</span> <span id="c-nota">Población simulada con los supuestos del informe, no datos reales. La encuesta a estudiantes la reemplazará.</span></p>
-          </div>
+          <article class="tarjeta"><span class="ficha">Puntos críticos</span><h3>Dónde se traba</h3><p>Avenidas que la hora punta vuelve lentas y cruces que los estudiantes señalan como peligrosos.</p></article>
+          <article class="tarjeta"><span class="ficha">Congestión</span><h3>Horarios</h3><p>La hora de salida considera la hora punta y la lluvia del pronóstico, y avisa cuándo salir antes.</p></article>
+          <article class="tarjeta"><span class="ficha">Seguridad vial</span><h3>Ruta segura</h3><p>Perfil seguro y accesible para el tramo a pie: cuánto cuesta en minutos ir por calles más seguras.</p></article>
         </div>
       </section>
 
       <!-- Datos y privacidad -->
       <section class="seccion">
-        <p class="rotulo"><b>04</b> · Datos</p>
+        <p class="rotulo"><b>03</b> · Datos</p>
         <h2>Seguro también <em>para los datos.</em></h2>
         <div class="tarjetas tres">
           <article class="tarjeta"><span class="ficha">Privacidad</span><h3>Zona, no dirección</h3><p>La base guarda una celda de 250 m y dónde subiste y bajaste del vehículo, nunca tu casa. El recorrido GPS de la bitácora se queda en el teléfono.</p></article>

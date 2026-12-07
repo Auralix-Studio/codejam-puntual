@@ -17,20 +17,15 @@ const CATALOGO = {
   calmell: { cita: "Bonifacio Caso y Carrasco Bendezú, 2019", ref: "Bonifacio Caso, F., y Carrasco Bendezú, A. C. (2019). *Estudio de impacto vial y propuesta de mitigación en la Av. Calmell del Solar, debido a la apertura del Hospital Regional El Carmen y sede del Poder Judicial – Huancayo* [Tesis de bachiller, Universidad Continental]. Repositorio Institucional Continental. https://hdl.handle.net/20.500.12394/7477" },
   dijkstra: { cita: "Dijkstra, 1959", ref: "Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. *Numerische Mathematik, 1*, 269–271." },
   cormen: { cita: "Cormen et al., 2009", ref: "Cormen, T. H., Leiserson, C. E., Rivest, R. L., y Stein, C. (2009). *Introduction to algorithms* (3.ª ed.). MIT Press." },
-  wardrop: { cita: "Wardrop, 1952", ref: "Wardrop, J. G. (1952). Some theoretical aspects of road traffic research. *Proceedings of the Institution of Civil Engineers, 1*(3), 325–378." },
-  bpr: { cita: "Bureau of Public Roads, 1964", ref: "Bureau of Public Roads. (1964). *Traffic assignment manual*. U.S. Department of Commerce." },
-  braess: { cita: "Braess, 1968", ref: "Braess, D. (1968). Über ein Paradoxon aus der Verkehrsplanung. *Unternehmensforschung, 12*, 258–268." },
-  roughgarden: { cita: "Roughgarden, 2005", ref: "Roughgarden, T. (2005). *Selfish routing and the price of anarchy*. MIT Press." },
   googlemaps: { cita: "Google, 2026", ref: "Google. (2026). *Discover helpful features in Google Maps*. Ayuda de Google Maps. Recuperado el 19 de noviembre de 2026, de https://support.google.com/maps/answer/6291839" },
   independencia: { cita: "Condor Buitron y Taipe Paucar, 2025", ref: "Condor Buitron, A., y Taipe Paucar, R. (2025). *Mejoramiento del tránsito vehicular y nivel de servicio en la Av. Independencia - carretera central margen derecha, tramo Av. Evitamiento e intersección con Av. Coronel Parra, Junín - 2024* [Tesis, Universidad Continental]. Repositorio Institucional Continental. https://hdl.handle.net/20.500.12394/17698" },
-  aljassmi: { cita: "Al Jassmi y Ochieng, 2015", ref: "Al Jassmi, A., y Ochieng, M. (2015). Quantifying the benefits of peak spreading as a sustainable solution to addressing traffic congestion within the Al Ain private school zone in Abu Dhabi, United Arab Emirates. En *Urban Transport XXI* (WIT Transactions on The Built Environment, Vol. 146, pp. 39–51). WIT Press. https://doi.org/10.2495/UT150041" },
-  he2022: { cita: "He et al., 2022", ref: "He, D., Liu, Y., Zhong, Q., y Wang, D. Z. W. (2022). On the morning commute problem in a Y-shaped network with individual and household travelers. *Transportation Science, 56*(4), 848–876. https://doi.org/10.1287/trsc.2021.1117" },
   osm: { cita: "OpenStreetMap contributors, 2026", ref: "OpenStreetMap contributors. (2026). *OpenStreetMap* [Base de datos, licencia ODbL]. Recuperado el 18 de noviembre de 2026, de https://www.openstreetmap.org" },
   sharir: { cita: "Sharir, 1981", ref: "Sharir, M. (1981). A strong-connectivity algorithm and its applications in data flow analysis. *Computers & Mathematics with Applications, 7*(1), 67–72." },
   ley29733: { cita: "Ley N.° 29733, 2011", ref: "Ley N.° 29733. Ley de Protección de Datos Personales. (2011, 3 de julio). *Diario Oficial El Peruano*." },
   hyndman: { cita: "Hyndman y Fan, 1996", ref: "Hyndman, R. J., y Fan, Y. (1996). Sample quantiles in statistical packages. *The American Statistician, 50*(4), 361–365." },
   sqlite: { cita: "Hipp, 2026", ref: "Hipp, D. R. (2026). *SQLite* (Versión 3.54.1) [Software]. https://sqlite.org" },
   nodejs: { cita: "OpenJS Foundation, 2026", ref: "OpenJS Foundation. (2026). *Node.js v22 documentation: SQLite*. Recuperado el 1 de diciembre de 2026, de https://nodejs.org/docs/latest-v22.x/api/sqlite.html" },
+  openmeteo: { cita: "Open-Meteo, 2026", ref: "Open-Meteo. (2026). *Open-Meteo: free weather API* [Software y datos, licencia CC BY 4.0]. Recuperado el 6 de diciembre de 2026, de https://open-meteo.com" },
   typescript: { cita: "Microsoft, 2026", ref: "Microsoft. (2026). *TypeScript documentation*. Recuperado el 1 de diciembre de 2026, de https://www.typescriptlang.org/docs/" },
 };
 f.usarCatalogo(CATALOGO);
@@ -43,7 +38,7 @@ const N = (texto, lista) => f.vineta(texto, { numerada: true, lista });
 // El orden de estas listas es el orden de aparición; el texto las cita con FIG() y TAB().
 const ORDEN_FIGURAS = ["mapa", "actores", "proceso", "flujo", "er", "arquitectura"];
 const ORDEN_TABLAS = [
-  "poblacion", "causas", "etica", "variables", "parametros", "eps", "consultas", "restricciones",
+  "encuesta", "causas", "etica", "variables", "parametros", "eps", "consultas", "restricciones",
   "componentes", "casos", "resultados", "roles", "plan", "previos", "declaracion",
   "matriz", "bitacora", "csv",
 ];
@@ -64,7 +59,7 @@ function tabla(id, ...args) {
 // ================================================================================
 // Encabezado (una columna)
 // ================================================================================
-const TITULO = "Puntual: hora de salida, transbordo óptimo y simulación colectiva de llegadas para una movilidad segura en Huancayo";
+const TITULO = "Puntual: hora de salida, transbordo óptimo y ruta segura para llegar a tiempo a la Ciudad Universitaria de la UPLA";
 const C_ = (texto, op = {}) =>
   new d.Paragraph({
     alignment: C,
@@ -93,14 +88,14 @@ const agregar = (...elementos) => elementos.flat().forEach((e) => cuerpo.push(e)
 
 agregar(
   f.seccion("Resumen", { nuevaPagina: true }),
-  P("Los estudiantes que viajan a la Ciudad Universitaria de la Universidad Peruana Los Andes (UPLA), en Huancayo, conocen su horario pero no saben a qué hora salir: el tiempo de viaje cambia con la hora punta, la lluvia y los desvíos, y la coincidencia de horarios de entrada concentra vehículos y peatones en los mismos tramos. Este trabajo presenta Puntual, una solución algorítmica con dos capas. Puntual Personal calcula la hora de salida más tardía que llega a tiempo con un margen del percentil 80 que se aprende de los viajes de cada estudiante, la ruta y el punto óptimo para bajar del vehículo y continuar a pie, mediante el algoritmo de Dijkstra sobre un grafo vehicular dirigido y un grafo peatonal construidos con datos de OpenStreetMap. Puntual Campus simula la llegada de N estudiantes con asignación incremental y la función de demora BPR para identificar puntos críticos y comparar un horario de entrada único con uno escalonado; con una población simulada de 1500 estudiantes, el escalonado reduce un 33 % los minutos-vehículo perdidos por congestión y un 20 % la exposición de los peatones en los cruces. Ambas capas están implementadas en TypeScript sobre Node.js, con un servidor local, una base de datos SQLite y una interfaz web que dibuja el mapa en SVG y funciona sin internet, y superan 101 pruebas automáticas.", { sinSangria: true }),
+  P("Los estudiantes que viajan a la Ciudad Universitaria de la Universidad Peruana Los Andes (UPLA), en Huancayo, conocen su horario pero no saben a qué hora salir: el tiempo de viaje cambia con la hora punta, la lluvia y los desvíos. En una encuesta a 27 estudiantes, 26 llegaron tarde al menos una vez en dos semanas y el 64 % de quienes viajan en vehículo baja antes de la puerta y camina el resto. Este trabajo presenta Puntual, una solución algorítmica para el estudiante y para cualquier persona que viaje a la zona universitaria. Calcula la hora de salida más tardía que llega a tiempo, con un margen del percentil 80 que se aprende de los viajes de cada persona, la ruta y el punto óptimo para bajar del vehículo y continuar a pie, mediante el algoritmo de Dijkstra sobre un grafo vehicular dirigido y un grafo peatonal construidos con datos de OpenStreetMap. Los tiempos dependen de la hora punta y de la lluvia, que se toma del pronóstico de Open-Meteo, y el tramo a pie puede priorizar la seguridad o la accesibilidad. Puntual está implementado en TypeScript sobre Node.js, con un servidor publicado en Azure, una base de datos SQLite y una app Flutter para Android que ubica al usuario con el GPS; supera 108 pruebas automáticas del servidor y 4 de la app.", { sinSangria: true }),
   new d.Paragraph({
     indent: { firstLine: f.SANGRIA },
     spacing: { before: 0, after: 0, line: f.DOBLE },
     children: [
       new d.TextRun({ text: "Palabras clave: ", font: FUENTE, size: T.cuerpo, italics: true }),
       new d.TextRun({
-        text: "algoritmo de Dijkstra, asignación de tráfico, Huancayo, movilidad urbana, predicción de tiempos de viaje, seguridad vial",
+        text: "algoritmo de Dijkstra, aplicación móvil, encuesta de movilidad, Huancayo, predicción de tiempos de viaje, seguridad vial",
         font: FUENTE,
         size: T.cuerpo,
       }),
@@ -115,20 +110,20 @@ agregar(
     "Huancayo concentra buena parte de los siniestros de tránsito de la región Junín. Entre enero y julio de 2025 se registraron 1632 accidentes de tránsito en la región, con 165 fallecidos y 1532 heridos, y el casco urbano de Huancayo concentró el 51 % de los casos, según el Consejo Regional de Seguridad Vial con datos de la Policía Nacional [@correo]. La ciudad formula su Plan de Movilidad Urbana Sostenible con apoyo del Ministerio de Transportes y Comunicaciones [@pmus], y estudios locales evalúan el impacto vial de nuevos equipamientos y el nivel de servicio de sus avenidas [@calmell]."
   ),
   P(
-    "En ese contexto, un estudiante puede conocer su horario y aun así llegar tarde: el tiempo de viaje cambia con la franja horaria, la lluvia, los desvíos y el modo de transporte. Cerca de una zona congestionada, bajar del vehículo antes y caminar puede ser más rápido que llegar hasta la puerta. Además, cuando muchos estudiantes entran a la misma hora, coinciden en los mismos tramos y cruces, lo que aumenta la congestión y la exposición de los peatones."
+    "En ese contexto, un estudiante puede conocer su horario y aun así llegar tarde: el tiempo de viaje cambia con la franja horaria, la lluvia, los desvíos y el modo de transporte. Cerca de una zona congestionada, bajar del vehículo antes y caminar puede ser más rápido que llegar hasta la puerta, pero ese tramo a pie obliga a cruzar avenidas con prisa."
   ),
   P(
-    "**Problema.** En los horarios de entrada a clases, los estudiantes que llegan a la zona universitaria de Huancayo no saben cuándo salir ni por dónde ir para llegar a tiempo y de forma segura, y la coincidencia de horarios concentra vehículos y peatones en los mismos puntos críticos."
+    "**Problema.** En los horarios de entrada a clases, los estudiantes que llegan a la zona universitaria de Huancayo no saben cuándo salir, dónde bajar ni por dónde caminar para llegar a tiempo y de forma segura."
   ),
   P(
-    "**Pregunta.** ¿Puede un algoritmo de caminos mínimos con costos dependientes de la hora, el clima y el riesgo recomendar horas de salida que lleguen a tiempo en al menos el 80 % de los casos, y cuantificar cuánto se reducen la congestión y la exposición peatonal al escalonar los horarios de entrada?"
+    "**Pregunta.** ¿Puede un algoritmo de caminos mínimos con costos dependientes de la hora, el clima y el riesgo recomendar horas de salida que lleguen a tiempo en al menos el 80 % de los casos, con un tramo a pie que reduzca la exposición del peatón?"
   ),
   P("Las contribuciones de este trabajo son:"),
   N("dos grafos (vehicular dirigido y peatonal) construidos con la red vial real del sector de estudio, con el modelo de transbordo listo para incorporar las líneas de transporte público (combi, colectivo, bus y mototaxi) cuando se mapeen;", "contribuciones"),
   N("el punto óptimo de transbordo, que en cada franja horaria decide dónde bajar del vehículo con una búsqueda vehicular y una peatonal;", "contribuciones"),
   N("la hora de salida con un margen del percentil 80, aprendido de los viajes de cada estudiante;", "contribuciones"),
-  N("Puntual Campus, que simula la llegada colectiva con un Dijkstra inverso de varios orígenes y la función BPR, compara horarios únicos frente a escalonados y ordena los puntos críticos por el efecto de cerrarlos;", "contribuciones"),
-  N("una implementación en TypeScript con 101 pruebas automáticas, un servidor local, una base de datos SQLite con los resultados de Campus y una interfaz web que funciona sin internet desde una laptop.", "contribuciones")
+  N("una encuesta a 27 estudiantes que caracteriza el problema y orienta los parámetros del modelo;", "contribuciones"),
+  N("una implementación en TypeScript con 108 pruebas automáticas, un servidor publicado en Azure, una base de datos SQLite y una app Flutter para Android con GPS, pronóstico de lluvia automático y tráfico estimado de hora punta.", "contribuciones")
 );
 
 // --- II. Antecedentes -----------------------------------------------------------------
@@ -138,25 +133,17 @@ agregar(
   P(
     "El algoritmo de Dijkstra calcula los caminos de costo mínimo desde un origen en un grafo con pesos no negativos [@dijkstra]. Con una cola de prioridad implementada como montículo binario, su costo es O((V + E) log V) [@cormen]."
   ),
-  f.subseccion("Asignación de tráfico y efecto colectivo"),
-  P(
-    "[@!wardrop] formuló el principio de que, en equilibrio, ningún conductor puede reducir su tiempo cambiando de ruta. La función de la Bureau of Public Roads (BPR) modela cómo el tiempo de un tramo crece con su volumen respecto de su capacidad [@bpr]. [@!braess] mostró que, cuando cada conductor elige solo por su beneficio, agregar una vía a la red puede aumentar el tiempo de todos, y la teoría del enrutamiento egoísta cuantifica esa pérdida como el precio de la anarquía [@roughgarden]. Puntual Campus parte de esta idea: si todos los estudiantes reciben la misma recomendación individual, coinciden en el mismo cuello de botella."
-  ),
   f.subseccion("Aplicaciones de navegación"),
   P(
-    "Google Maps permite planificar un viaje en auto o en transporte público indicando la hora de llegada [@googlemaps]. Sin embargo, estima el tiempo con datos agregados de todos sus usuarios: no aprenden el margen de puntualidad de una persona a partir de sus propios viajes, no evalúan bajar del vehículo en un punto intermedio y seguir a pie como alternativa al viaje hasta la puerta, y optimizan a cada usuario por separado, sin permitir que una institución evalúe el efecto de su propio horario de entrada."
+    "Google Maps permite planificar un viaje en auto o en transporte público indicando la hora de llegada [@googlemaps]. Sin embargo, estima el tiempo con datos agregados de todos sus usuarios: no aprenden el margen de puntualidad de una persona a partir de sus propios viajes, no evalúan bajar del vehículo en un punto intermedio y seguir a pie como alternativa al viaje hasta la puerta."
   ),
   f.subseccion("Estudios locales"),
   P(
-    "En Huancayo se han evaluado el impacto vial en la Av. Calmell del Solar [@calmell] y el nivel de servicio en la Av. Independencia [@independencia], con aforos y microsimulación de tramos concretos. El primero evalúa el efecto de la apertura de un hospital y una sede judicial y propone medidas de mitigación; el segundo mide el nivel de servicio de un corredor y propone mejoras de tránsito. Ninguno conecta los horarios de entrada de una universidad con la congestión que generan."
-  ),
-  f.subseccion("Horarios escalonados"),
-  P(
-    "Escalonar las entradas reparte la demanda en el tiempo. En Al Ain (Emiratos Árabes Unidos) se escalonaron 30 minutos las entradas de los colegios privados de una zona durante dos semanas y se midieron demoras en intersecciones, tiempos de viaje y volúmenes antes y durante la medida [@aljassmi]. Los modelos de la hora punta matutina muestran que escalonar los horarios de trabajo y de estudio puede mejorar el bienestar si la separación entre ellos se diseña bien, pero también puede ser perjudicial en algunos casos [@he2022]. Por eso conviene simular el efecto antes de decidir, que es lo que hace Puntual Campus."
+    "En Huancayo se han evaluado el impacto vial en la Av. Calmell del Solar [@calmell] y el nivel de servicio en la Av. Independencia [@independencia], con aforos y microsimulación de tramos concretos. El primero evalúa el efecto de la apertura de un hospital y una sede judicial y propone medidas de mitigación; el segundo mide el nivel de servicio de un corredor y propone mejoras de tránsito. Ninguno ofrece al estudiante una recomendación de cuándo salir ni dónde bajar."
   ),
   f.subseccion("Diferenciación"),
   P(
-    "Puntual combina tres elementos que no aparecen juntos en los antecedentes revisados: el cálculo hacia atrás desde la hora de entrada con un margen aprendido por persona, la elección del punto de transbordo entre la red vehicular y la red peatonal, y la simulación colectiva de un horario institucional sobre la red vial real."
+    "Puntual combina tres elementos que no aparecen juntos en los antecedentes revisados: el cálculo hacia atrás desde la hora de entrada con un margen aprendido por persona, la elección del punto de transbordo entre la red vehicular y la red peatonal, y un tramo a pie que se elige por su riesgo, con la hora punta y la lluvia del pronóstico aplicadas solas."
   )
 );
 
@@ -164,14 +151,14 @@ agregar(
 agregar(
   f.seccion("Objetivos"),
   P(
-    "**Objetivo general.** Desarrollar un algoritmo funcional que recomiende rutas, puntos de transbordo y horas de salida seguras a estudiantes de la UPLA, y que simule el efecto colectivo de los horarios de entrada sobre los puntos críticos de la zona universitaria."
+    "**Objetivo general.** Desarrollar un algoritmo funcional que recomiende rutas, puntos de transbordo y horas de salida seguras a los estudiantes de la UPLA y a cualquier persona que viaje a la zona universitaria."
   ),
   P("**Objetivos específicos.**", { sinSangria: true }),
   N("Modelar la red vial y peatonal del sector como dos grafos con datos de OpenStreetMap, preparados para agregar las líneas de transporte público.", "objetivos"),
   N("Implementar Dijkstra con costos que combinan tiempo, clima y riesgo vial.", "objetivos"),
   N("Calcular la hora de salida más tardía que llega a tiempo con un margen del percentil 80.", "objetivos"),
-  N("Identificar puntos críticos por carga de rutas y por simulación de cierre de tramos.", "objetivos"),
-  N("Simular la llegada de N estudiantes y comparar un horario único con uno escalonado.", "objetivos"),
+  N("Identificar los tramos críticos de la hora punta y los cruces que los estudiantes perciben como riesgosos.", "objetivos"),
+  N("Entregar la solución en una app móvil que use la ubicación del usuario y el pronóstico de lluvia.", "objetivos"),
   N("Validar el algoritmo con casos de prueba, una implementación de referencia, viajes reales del equipo y una encuesta a estudiantes.", "objetivos")
 );
 
@@ -185,27 +172,28 @@ agregar(
   figura("mapa", 500, 596, "Red vial del sector de estudio", "Generada con un script en TypeScript a partir de OpenStreetMap: vías principales (negro), vías locales (gris), pasajes peatonales (punteado), la UPLA como destino y otras universidades cercanas. Datos de OpenStreetMap contributors (2026), licencia ODbL."),
   f.subseccion("Población de estudio y datos"),
   P(
-    `Los datos de viajes reales provienen de la bitácora de viajes de los integrantes, registrada en el teléfono con la app Puntual Bitácora (Flutter, funciona sin internet), que graba con GPS el recorrido de la casa a la universidad y lo divide en tramos a pie, de espera y en vehículo, y de una encuesta anónima en Google Forms a estudiantes de la UPLA. La encuesta pregunta la zona de origen, el horario, el medio de transporte, la hora de salida y la duración del viaje, las tardanzas y su causa, el lugar de bajada y los cruces percibidos como inseguros; su instrumento y el texto de consentimiento se entregan como documento aparte. Hubo dos versiones: la primera, de 11 preguntas, y la segunda, de 36, que separa combi, bus, colectivo y mototaxi; se analizan por separado. Las respuestas se resumen solo en totales con \`npm run encuesta\`. Para la simulación, el colectivo y el mototaxi se cuentan con el taxi, porque cada unidad lleva a pocas personas y suma un vehículo en la puerta, y la moto con el auto. Hasta contar con la encuesta, Puntual Campus usa una población simulada cuyos parámetros son supuestos declarados, no mediciones (${TAB("poblacion")}). El resumen ya calcula con la encuesta la mezcla de modos y los horarios, que reemplazarán a los supuestos; el número de estudiantes por horario se solicita a la universidad, y la ocupación y el tráfico de fondo siguen siendo supuestos.`
+    `Los datos de viajes reales provienen de la bitácora de viajes de los integrantes, registrada en el teléfono con la app Puntual Bitácora (Flutter, funciona sin internet), que graba con GPS el recorrido de la casa a la universidad y lo divide en tramos a pie, de espera y en vehículo, y de una encuesta anónima en Google Forms a estudiantes de la UPLA. La encuesta, de 36 preguntas, pregunta la zona de origen, el horario, el medio de transporte, la hora de salida y la duración del viaje, las tardanzas y su causa, el lugar de bajada y los cruces percibidos como inseguros; su instrumento y el texto de consentimiento se entregan como documento aparte. Las respuestas se resumen solo en totales con \`npm run encuesta\`, y solo se cuentan quienes aceptaron participar y tienen clases presenciales. La ${TAB("encuesta")} reúne los resultados. Con 27 respuestas, la muestra es pequeña y no probabilística: describe el problema, no a toda la población universitaria.`
   ),
   tabla(
-    "poblacion",
-    "Supuestos de la población simulada (a reemplazar por la encuesta)",
-    ["Parámetro", "Valor supuesto"],
+    "encuesta",
+    "Resultados de la encuesta a estudiantes (27 respuestas válidas)",
+    ["Aspecto", "Resultado"],
     [
-      ["Estudiantes que entran a las 7:00", "1500"],
-      ["Mezcla de modos", "combi 45 %, taxi o colectivo 25 %, auto 10 %, a pie 20 %"],
-      ["Ocupación por vehículo", "taxi 1,5; auto 1,2. La combi no agrega vehículos: sus unidades ya circulan en el tráfico de fondo"],
-      ["Tráfico de fondo en hora punta", "70 % de la capacidad en vías principales; 40 % en locales"],
-      ["Orígenes", "zonas de 250 m del sector de estudio, elegidas al azar a más de 0,5 km del destino; quien va a pie, de una zona a menos de 2 km"],
-      ["Bajada en combi", "en el paradero de OpenStreetMap más cercano a pie al destino, mientras no haya líneas mapeadas"],
-      ["Semilla del azar", "2026: cada ejecución genera la misma población"],
-      ["Escenario escalonado", "un tercio a las 7:00, 7:15 y 7:30"],
+      ["Medio principal", "combi 41 %, colectivo 37 %, bus o coaster 11 %, a pie 7 %, taxi 4 %"],
+      ["Primera hora de entrada", "7:45 (30 %), 7:00 (19 %), 8:15 (15 %)"],
+      ["Duración del viaje", "mediana 40 min; percentil 80, 54 min; salida mediana a las 7:00"],
+      ["Tardanzas", "26 de 27 (96 %) llegaron tarde al menos una vez en dos semanas; causa: tráfico 41 %, el vehículo no pasaba o venía lleno 30 %, salieron tarde 26 %, lluvia 4 %"],
+      ["Anticipación al llegar", "56 % llega con 5 min o menos de anticipación, o tarde"],
+      ["Lluvia", "74 % tarda 5 min o más cuando llueve"],
+      ["Bajada", "64 % de quienes viajan en vehículo baja antes de la puerta; motivo principal: el vehículo no llega a la puerta"],
+      ["Riesgo de atropello", "22 % lo siente con frecuencia; cruce más citado: Av. San Carlos con Av. Calmell del Solar (3 menciones)"],
+      ["Uso de la app", "85 % la usaría (4 o 5 de 5); 56 % tiene internet móvil durante todo el viaje"],
     ],
-    [1900, 3121]
+    [1600, 3421]
   ),
   f.subseccion("Mapa de actores"),
   P(
-    `La ${FIG("actores")} muestra lo que cada actor aporta y lo que recibe. El estudiante es el usuario directo; la universidad, la municipalidad y la Policía Nacional usan la capa colectiva, porque pueden evaluar horarios, cierres y cruces antes de actuar.`
+    `La ${FIG("actores")} muestra lo que cada actor aporta y lo que recibe. El estudiante es el usuario directo; la municipalidad y la Policía Nacional aportan cierres y tramos riesgosos y reciben los cruces que los estudiantes señalan como peligrosos, y la universidad aporta los horarios de entrada.`
   ),
   figura("actores", 500, 420, "Mapa de actores de Puntual", "Lo que cada actor aporta (negro) y lo que recibe (azul). La línea punteada indica fuentes de datos abiertos."),
   f.subseccion("Análisis de causas"),
@@ -215,22 +203,22 @@ agregar(
     "Causas, efectos y respuesta de Puntual",
     ["Causa", "Efecto", "Respuesta"],
     [
-      ["Entradas concentradas a la misma hora", "Cuellos de botella y cruces saturados", "Campus compara horarios escalonados"],
-      ["Tiempo de viaje variable (hora, lluvia)", "Tardanzas imprevistas", "Margen P80 y factores de hora y clima"],
+      ["Salir por costumbre, con poco margen", "56 % llega con 5 min o menos, o tarde", "Hora de salida calculada hacia atrás desde la entrada"],
+      ["Tiempo de viaje variable (hora, lluvia)", "96 % llegó tarde al menos una vez", "Margen P80; hora punta y pronóstico de lluvia automáticos"],
       ["Desvíos y obras sin aviso", "Rutas habituales bloqueadas", "Calles cerradas y recálculo"],
-      ["Bajada en la puerta como costumbre", "Colas frente al campus", "Punto óptimo de transbordo"],
+      ["El vehículo no llega a la puerta", "64 % baja antes y camina sin plan", "Punto óptimo de transbordo y ruta a pie"],
       ["Cruces de avenidas con prisa", "Exposición de peatones", "Ruta segura e índice de exposición"],
     ],
     [1700, 1600, 1721]
   ),
   f.subseccion("Proceso actual y propuesto"),
   P(
-    `Hoy cada estudiante decide solo y por costumbre. Con Puntual la decisión usa la red real, el clima y los cierres; cada viaje registrado ajusta el margen de puntualidad, y los datos agregados permiten a la universidad evaluar horarios escalonados (${FIG("proceso")}).`
+    `Hoy cada estudiante decide solo y por costumbre. Con Puntual la decisión usa la red real, el clima y los cierres; cada viaje registrado ajusta el margen de puntualidad (${FIG("proceso")}).`
   ),
   figura("proceso", 500, 440, "Proceso actual y proceso propuesto con Puntual", "Incluye el ciclo de calibración del margen de puntualidad."),
   f.subseccion("Recursos, sostenibilidad y gobierno de datos"),
   P(
-    "Puntual no requiere licencias ni servidores en la nube: basta una laptop con Node.js, que es gratuito. Para sostenerse después del evento, cada dato tiene un responsable: el equipo mantiene la red y la revisa cada semestre; la municipalidad informa cierres y obras; la Policía Nacional o los reportes de los estudiantes marcan tramos riesgosos (evento_vial de tipo riesgo); y la dirección académica de la UPLA entrega los horarios de entrada por facultad. La adopción propuesta es un piloto con una facultad: se simula su horario actual frente a uno escalonado, se consulta a sus estudiantes y la universidad decide con esos resultados."
+    "Puntual no requiere licencias: el servidor corre en Azure Container Apps con el crédito de Azure for Students, o en una laptop con Node.js, y la app se instala como APK. Para sostenerse después del evento, cada dato tiene un responsable: el equipo mantiene la red y la revisa cada semestre; la municipalidad informa cierres y obras; la Policía Nacional o los reportes de los estudiantes marcan tramos riesgosos (evento_vial de tipo riesgo); y la dirección académica de la UPLA entrega los horarios de entrada por facultad. La adopción propuesta es un piloto con los estudiantes de una facultad: instalan la app, registran sus viajes con Puntual Bitácora y se mide si llegan a tiempo."
   ),
   f.subseccion("Ética, inclusión y privacidad"),
   P(`La ${TAB("etica")} resume los riesgos para las personas y las medidas que Puntual adopta.`),
@@ -243,12 +231,10 @@ agregar(
       ["Datos personales", "Incumplir la Ley N.° 29733", "Finalidad informada, consentimiento, mínimo de datos y derecho de cancelación [@ley29733]: la consulta B1 borra al estudiante con sus clases y viajes en cascada"],
       ["Consentimiento", "Uso de datos sin permiso", "Encuesta y bitácora voluntarias, con consentimiento informado (instrumento de la encuesta) y alias"],
       ["Inclusión", "Rutas con escaleras o sin pavimentar", "Perfil accesible que usa los atributos escaleras y superficie de cada tramo"],
-      ["Inclusión", "Equipos de gama baja o sin datos móviles", "Interfaz web servida desde la laptop por la red Wi-Fi local, sin internet"],
+      ["Privacidad", "Rastrear la ubicación del usuario", "El GPS solo fija el origen en el teléfono; el servidor recibe las coordenadas del pedido, responde y no las guarda"],
+      ["Inclusión", "Equipos sin datos móviles (44 % no los tiene en todo el viaje)", "La interfaz web también funciona desde la laptop por la red Wi-Fi local, sin internet"],
       ["Seguridad vial", "Enviar peatones por avenidas", "Ruta segura siempre disponible, con su costo en minutos"],
       ["Seguridad personal", "Salir de noche por pasajes solitarios", "Antes de las 6:00, el perfil seguro penaliza pasajes peatonales"],
-      ["Efecto colectivo", "Que todos bajen en la misma esquina", "Campus asigna por grupos: cuando un tramo se satura, los grupos siguientes eligen otra ruta u otro punto de bajada"],
-      ["Efecto no deseado", "Desplazar el tráfico a calles residenciales", "Campus mide también la saturación de las vías locales y la muestra en el mapa"],
-      ["Equidad", "El escalonado perjudica a quien trabaja o tiene otros horarios", "Se presenta como opción a consultar (pregunta 11 de la encuesta), no como imposición"],
       ["Sesgo", "Calibrar con pocos viajes", "Factores declarados como supuestos; resultados preliminares"],
     ],
     [1000, 1500, 2521]
@@ -273,29 +259,27 @@ agregar(
       ["q, B, H", "Margen, colchón y hora de entrada", "P80 o 1,15; 5 min; hh:mm"],
       ["f", "Frecuencia de una línea de combi", "min entre unidades"],
       ["C_{tr}", "Costo de transbordo en el punto de bajada p", "taxi 0,5 min (bajar); auto 3 min (estacionar); combi: caminar al paradero y esperar f/2"],
-      ["x_{e}, κ_{e}", "Volumen y capacidad del tramo", "vehículos cada 15 min"],
-      ["P_{k}, V_{k}", "Peatones y vehículos que pasan por el cruce k", "por franja de 15 min"],
     ],
     [850, 2300, 1871]
   ),
   tabla(
     "parametros",
     "Parámetros por tipo de vía",
-    ["Tipo de vía", "v (km/h)", "κ (veh/15 min por sentido)", "Riesgo peatonal r"],
+    ["Tipo de vía", "v (km/h)", "Riesgo peatonal r"],
     [
-      ["Troncal (trunk)", "40", "400", "1"],
-      ["Primaria", "35", "350", "1"],
-      ["Secundaria", "30", "250", "1"],
-      ["Terciaria", "30", "200", "0 (1 si toca avenida)"],
-      ["Residencial", "20", "100", "0 (1 si toca avenida)"],
-      ["Servicio", "15", "60", "0"],
-      ["Sin clasificar; calle de convivencia; trocha", "20; 10; 10", "100; 40; 30", "0 (1 si toca avenida); trocha 0"],
-      ["Pasaje o escalera", "4,8 (a pie)", "—", "0; 1 antes de las 6:00"],
+      ["Troncal (trunk)", "40", "1"],
+      ["Primaria", "35", "1"],
+      ["Secundaria", "30", "1"],
+      ["Terciaria", "30", "0 (1 si toca avenida)"],
+      ["Residencial", "20", "0 (1 si toca avenida)"],
+      ["Servicio", "15", "0"],
+      ["Sin clasificar; calle de convivencia; trocha", "20; 10; 10", "0 (1 si toca avenida); trocha 0"],
+      ["Pasaje o escalera", "4,8 (a pie)", "0; 1 antes de las 6:00"],
     ],
-    [1300, 900, 1100, 1721]
+    [1900, 1100, 2021]
   ),
   f.subseccion("Ecuaciones"),
-  P("Cualquier tramo reportado como peligroso (evento_vial de tipo riesgo, con datos de la Policía o de los estudiantes) tiene r = 2. La velocidad se convierte a metros por minuto: v [m/min] = v [km/h] × 1000/60. Un tipo de vía que no figura en la tabla usa 20 km/h. El factor de hora solo se aplica a los vehículos. El tiempo, en minutos, y el costo de recorrer el tramo e son", { sinSangria: true }),
+  P("Cualquier tramo reportado como peligroso (evento_vial de tipo riesgo, con datos de la Policía o de los estudiantes) tiene r = 2. La velocidad se convierte a metros por minuto: v [m/min] = v [km/h] × 1000/60. Un tipo de vía que no figura en la tabla usa 20 km/h. El factor de hora solo se aplica a los vehículos. La app elige F_{c} sola con el pronóstico de Open-Meteo para la hora de entrada [@openmeteo]: menos de 0,2 mm de lluvia en la hora, sin lluvia; hasta 2,5 mm, ligera; más, intensa. La persona puede cambiarlo. El tiempo, en minutos, y el costo de recorrer el tramo e son", { sinSangria: true }),
   f.ecuacion(1, [
     m.sub("t", "e"), m.r(" = "), m.frac([m.sub("L", "e")], [m.sub("v", "e")]), m.r("·"),
     m.sub("F", "h"), m.r("·"), m.sub("F", "c"), m.r("·"), m.sub("F", "m"),
@@ -315,15 +299,8 @@ agregar(
   f.ecuacion(5, [m.sup("s", "*"), m.r(" = max { s : s + q·T(s) + B ≤ H }")]),
   P("El riesgo de una ruta R pondera cada tramo riesgoso por el tiempo que se pasa en él:", { sinSangria: true }),
   f.ecuacion(6, [m.r("Riesgo(R) = "), m.sumaSub([m.sub("t", "e"), m.r("·"), m.sub("r", "e")], "e∈R")]),
-  P("En la capa Campus, el tiempo de cada tramo crece con su volumen, que suma el tráfico de fondo y el de los estudiantes, según la función BPR [@bpr]:", { sinSangria: true }),
-  f.ecuacion(7, [
-    m.sub("t", "e"), m.par([m.sub("x", "e")]), m.r(" = "), m.subsup("t", "e", "0"),
-    m.r("[1 + 0,15 "), m.supDe([m.par([m.frac([m.sub("x", "e")], [m.sub("κ", "e")])])], "4"), m.r("]"),
-  ]),
-  P("Como medida de exposición se propone un índice propio: el producto de los peatones y los vehículos que pasan por el cruce k en la misma franja. No es una medida de riesgo absoluta; sirve para comparar escenarios:", { sinSangria: true }),
-  f.ecuacion(8, [m.sub("E", "k"), m.r(" = "), m.sub("P", "k"), m.r("·"), m.sub("V", "k")]),
   P("La precisión se mide con el error absoluto medio (EAM) sobre n viajes de prueba:", { sinSangria: true }),
-  f.ecuacion(9, [
+  f.ecuacion(7, [
     m.r("EAM = "), m.frac([m.r("1")], [m.r("n")]),
     m.suma([m.r("|"), m.sub("T", "real,i"), m.r(" − "), m.sub("T", "pred,i"), m.r("|")], "i=1", "n"),
   ]),
@@ -335,9 +312,6 @@ agregar(
   f.subseccion("Ejemplo resuelto a mano"),
   P(
     "Sea una entrada a las 7:00, un viaje en taxi de T = 30 min con los factores de la franja ya aplicados, sin historial (q = 1,15) y B = 5 min. Entonces q·T + B = 34,5 + 5 = 39,5 min y la salida es a las **6:20**. Con lluvia ligera, el factor de clima F_{c} = 1,15 (que coincide en valor con q, pero es otro parámetro) eleva el viaje a T = 34,5 min; q·T + B = 39,7 + 5 = 44,7 min y la salida es a las **6:15**."
-  ),
-  P(
-    `En la capa Campus, sea una vía local de un sentido con t⁰ = 2 min, κ = 100 y un fondo del 40 %, es decir, 40 vehículos por franja (${TAB("poblacion")} y ${TAB("parametros")}). En el horario único recibe 60 vehículos de estudiantes en la franja de 7:00: x = 100 y t = 2 × (1 + 0,15 × 1⁴) = 2,30 min; en las franjas de 7:15 y 7:30 solo hay fondo: x = 40 y t = 2,008 min. En el escalonado cada franja recibe 20 vehículos: x = 60 y t = 2 × (1 + 0,15 × 0,6⁴) = 2,04 min. En la ventana de las tres franjas se pierden 100 × 0,30 + 2 × 40 × 0,008 = 30,6 minutos-vehículo con el horario único y 3 × 60 × 0,039 = 7,0 con el escalonado.`
   )
 );
 
@@ -345,21 +319,21 @@ agregar(
 agregar(
   f.seccion("Diseño algorítmico"),
   f.subseccion("Entradas, procesos y salidas"),
-  P(`La ${TAB("eps")} resume las entradas, los procesos y las salidas de cada capa.`, { despues: 40 }),
+  P(`La ${TAB("eps")} resume las entradas, los procesos y las salidas.`, { despues: 40 }),
   tabla(
     "eps",
     "Entradas, procesos y salidas",
-    ["", "Puntual Personal (implementado)", "Puntual Campus (implementado)"],
+    ["", "Puntual (implementado)"],
     [
-      ["Entradas", "Zona de origen, destino, hora de entrada, modo, línea de combi, perfil, lluvia, cierres", "Red, líneas de combi, población (encuesta o simulada), horarios de entrada"],
-      ["Proceso", "Dijkstra en dos grafos y por la línea, transbordo, P80, búsqueda de la salida", "Dijkstra inverso de varios orígenes, asignación incremental con BPR"],
-      ["Salidas", "Hora de salida, ruta, punto de bajada, aviso con su causa", "Tramos saturados, cruces de mayor exposición, comparación de escenarios, puntos críticos"],
+      ["Entradas", "Origen (GPS, búsqueda de calle o toque en el mapa), destino, hora de entrada, modo, perfil, lluvia (pronóstico automático o elegida) y cierres"],
+      ["Proceso", "Dijkstra en dos grafos, punto de transbordo, margen P80 y búsqueda de la salida por franjas"],
+      ["Salidas", "Hora de salida con cuenta regresiva, ruta, punto de bajada, recorrido paso a paso, tráfico estimado y aviso con su causa"],
     ],
-    [800, 2111, 2110]
+    [900, 4121]
   ),
   f.subseccion("Algoritmo de Dijkstra"),
   P(
-    "Puntual implementa Dijkstra en TypeScript con un montículo binario propio. La variante admite varios orígenes, cada uno con un costo inicial; equivale a agregar un nodo virtual unido a todos ellos y es la clave de la capa Campus (Algoritmo 1)."
+    "Puntual implementa Dijkstra en TypeScript con un montículo binario propio. La variante admite varios orígenes, cada uno con un costo inicial; equivale a agregar un nodo virtual unido a todos ellos (Algoritmo 1)."
   ),
   f.codigo("**Algoritmo 1.** Dijkstra con varios orígenes (pseudocódigo)", [
     "funcion dijkstra(ady, origenes, peso, cerrados)",
@@ -392,46 +366,13 @@ agregar(
     `La ${FIG("flujo")} resume el cálculo. La búsqueda recorre los minutos desde H hacia atrás hasta H − 120, y la primera salida que cumple (5) es la más tardía. Como los factores (1) y el riesgo de los pasajes cambian por franjas de 15 minutos, cada franja se calcula una sola vez y el resultado se guarda: una búsqueda peatonal desde el destino, que da el tiempo a pie desde todos los puntos de bajada a la vez porque caminar es simétrico, y una búsqueda vehicular desde el origen (o un recorrido de la línea de combi). En la ventana hay como máximo nueve franjas; la prueba en la red real lo comprueba. Si ninguna salida llega a tiempo o no existe ruta, Puntual lo informa. Al final repite el cálculo sin lluvia ni cierres para obtener la salida habitual; si la recomendada es 5 minutos o más temprana, muestra un aviso con la causa.`
   ),
   figura("flujo", 500, 800, "Diagrama de flujo del cálculo de la hora de salida", "Con resultados guardados por franja, caso sin solución y aviso."),
-  f.subseccion("Puntual Campus"),
-  P(
-    "Esta capa está implementada en `campus.ts` y probada (casos C1 a C5). Todos los estudiantes van al mismo destino U, así que no hace falta un Dijkstra por estudiante. Sobre el grafo vehicular invertido se lanza una sola búsqueda cuyos orígenes son los puntos de bajada, cada uno con costo inicial C_{tr}(p) + C_{pie}(p, U); el resultado da, para cada nodo, el mejor costo hasta U y el punto de bajada que conviene. Los estudiantes que van a pie siguen el árbol de la búsqueda peatonal desde U. Los de combi viajan en unidades que circulan de todos modos con su frecuencia, ya incluidas en el tráfico de fondo, así que no agregan vehículos: solo agregan peatones desde su paradero de bajada. La congestión depende del sentido de circulación, así que cada sentido de un tramo lleva su propio volumen y su propio tiempo. La asignación se hace en K = 4 grupos: después de cada grupo se actualiza el tiempo de los tramos con (7), así que los grupos siguientes evitan lo ya saturado (Algoritmo 2). La asignación incremental aproxima el equilibrio de Wardrop [@wardrop], sin garantizarlo."
-  ),
-  f.codigo("**Algoritmo 2.** Asignación incremental de Puntual Campus", [
-    "funcion simular_campus(red, poblacion, K)",
-    "    volumen = fondo(red)                 // tráfico de fondo",
-    "    [t_pie, arbol_pie] = dijkstra(peatonal, {U: 0}, ...)",
-    "    para grupo en dividir(poblacion, K)",
-    "        t = bpr(t0, volumen, capacidad)  // ec. (7)",
-    "        origenes = {}",
-    "        para p en puntos_de_bajada",
-    "            origenes[p] = c_tr(p) + t_pie[p]",
-    "        fin",
-    "        [costo, sig] = dijkstra(invertida(red), origenes, t, cerrados)",
-    "        para alumno en grupo",
-    "            si alumno.modo == \"pie\"",
-    "                sumar_peatones(arbol_pie, alumno.zona)",
-    "            sino si alumno.modo == \"combi\"",
-    "                sumar_peatones(arbol_pie, paradero_bajada(alumno))",
-    "            sino",
-    "                camino = seguir(sig, alumno.zona)",
-    "                sumar_vehiculos(volumen, camino, alumno.modo)",
-    "                sumar_peatones(arbol_pie, bajada(camino))",
-    "            fin",
-    "        fin",
-    "    fin",
-    "    retornar metricas(volumen, peatones)  // (7) y (8)",
-    "fin",
-  ]),
-  P(
-    "Los dos escenarios se simulan en la misma ventana de tres franjas (7:00, 7:15 y 7:30), cada una con su tráfico de fondo; en el horario único todos los estudiantes llegan en la primera franja y las otras dos solo tienen fondo. Se supone que cada estudiante ocupa la red en la franja de 15 minutos anterior a su entrada; un viaje más largo se solapa con la franja previa, y esa simplificación se declara. Se comparan los minutos-vehículo perdidos por congestión, Σ x·(t − t⁰) sobre todos los tramos, con Q5; los tramos saturados, con Q4; y la exposición total (8). Los resultados de cada escenario se guardan en `puntual.db`. Un cruce es un nodo donde se unen tres o más tramos peatonales."
-  ),
   f.subseccion("Puntos críticos"),
   P(
-    "La carga de un tramo es el número de estudiantes cuyo camino lo usa, y su saturación, el cociente x/κ del sentido más cargado. Un tramo es crítico por carga si muchas rutas pasan por él con demora alta (Q4), y por cierre si su bloqueo aumenta mucho el tiempo de viaje. Con los tiempos finales de la franja de 7:00 se traza la ruta de cada estudiante en taxi o auto y se toman los diez tramos más usados, uno por calle: si no, los diez serían cuadras seguidas de la misma avenida, y dos tramos que llevan exactamente a los mismos estudiantes cuentan como uno. Para cada candidato se repite la búsqueda inversa con el tramo cerrado y los tiempos ya congestionados fijos (una simplificación declarada) y se suman los minutos de más de todos los estudiantes. El ranking ordena por ese total, que equivale a ordenar por el aumento del tiempo medio; también se informa el aumento medio de quienes pasaban por el tramo y cuántos quedan sin ruta."
+    "Puntual identifica dos tipos de puntos críticos. Los primeros son los tramos de hora punta: el modelo multiplica por F_{h} el tiempo de las avenidas, y la app las pinta en el mapa según la hora de salida (verde, ámbar o rojo, rotulado como tráfico estimado, no medido). Los segundos son los cruces que los estudiantes perciben como riesgosos (pregunta 29 de la encuesta); el más citado es el de la Av. San Carlos con la Av. Calmell del Solar. Un cruce así puede registrarse como evento_vial de tipo riesgo, con r = 2, para que la ruta segura lo evite en el tramo a pie."
   ),
   f.subseccion("Organización del código"),
   P(
-    "El programa se divide en módulos de TypeScript (archivos .ts) con una responsabilidad cada uno. Implementados: el núcleo en `src/nucleo` (`red`, `grafo`, `monticulo`, `dijkstra`, `costos`, `contexto`, `transbordo`, `salida`, `horas`, `poblacion` y `campus`, que incluye los puntos críticos) y el servidor en `src/servidor` (Alessandro Villogas); `prediccion`, el modelo de datos en `bd/` y `src/datos`, que guarda la red y los resultados de Campus en puntual.db y ejecuta Q4 y Q5, y la carga de la bitácora (`src/datos/bitacora.ts`, `npm run bitacora`) con los archivos que exporta la app móvil `bitacora_app` (Maricielo Cerrón); la interfaz web en `web/` y las pruebas en `pruebas/` (Jhonstyn Vega). Los algoritmos no dependen del servidor ni de la interfaz, así que se prueban por separado. Cada archivo indica en su encabezado su responsable y la ecuación que aplica."
+    "El programa se divide en módulos de TypeScript (archivos .ts) con una responsabilidad cada uno. Implementados: el núcleo en `src/nucleo` (`red`, `grafo`, `monticulo`, `dijkstra`, `costos`, `contexto`, `transbordo`, `salida`, `horas`) y el servidor en `src/servidor`, con el pronóstico de lluvia (`clima`) y el tráfico estimado (`trafico`) (Alessandro Villogas); `prediccion`, el modelo de datos en `bd/` y `src/datos`, que guarda la red y los viajes en puntual.db, y la carga de la bitácora (`src/datos/bitacora.ts`, `npm run bitacora`) con los archivos que exporta la app móvil `bitacora_app` (Maricielo Cerrón); la app Flutter `puntual_app`, la interfaz web en `web/` y las pruebas en `pruebas/` (Jhonstyn Vega). Los algoritmos no dependen del servidor ni de la interfaz, así que se prueban por separado. Cada archivo indica en su encabezado su responsable y la ecuación que aplica."
   )
 );
 
@@ -450,29 +391,28 @@ agregar(
   V("Representar las líneas de combi con su recorrido ordenado, sus paraderos (solo en linea_parada) y su frecuencia."),
   V("Guardar clases, viajes reales y sus estimaciones para aprender el margen, sin guardar direcciones."),
   V("Registrar cierres y tramos riesgosos con su intervalo de tiempo."),
-  V("Guardar los escenarios simulados, sus franjas y los resultados por tramo y por cruce."),
   f.subseccion("Modelo lógico"),
   P(
-    `La ${FIG("er")} muestra las 15 entidades y sus relaciones. Todas tienen clave primaria; \`linea_parada\`, \`escenario_franja\` y las tablas de resultados usan claves compuestas, de modo que cada franja del escenario escalonado se guarda por separado y cada tramo de un viaje grabado con GPS (\`viaje_tramo\`) se identifica por el viaje y su orden. Las claves foráneas impiden, por ejemplo, registrar un viaje de una clase inexistente, y las restricciones CHECK validan dominios como la lluvia, el perfil, el formato de las horas o que la llegada sea posterior a la salida, y un disparador impide que las fracciones de un escenario sumen más de 1. El esquema completo está en el repositorio, en \`bd/esquema.sql\`.`
+    `La ${FIG("er")} muestra las 15 entidades y sus relaciones. Todas tienen clave primaria; \`linea_parada\` y \`viaje_tramo\` usan claves compuestas, de modo que cada tramo de un viaje grabado con GPS se identifica por el viaje y su orden. El esquema conserva además las tablas de escenarios de un análisis colectivo que no forma parte de esta entrega. Las claves foráneas impiden, por ejemplo, registrar un viaje de una clase inexistente, y las restricciones CHECK validan dominios como la lluvia, el perfil, el formato de las horas o que la llegada sea posterior a la salida. El esquema completo está en el repositorio, en \`bd/esquema.sql\`.`
   ),
   figura("er", 510, 700, "Modelo entidad-relación de Puntual", "Dos barras: uno y solo uno; barra y círculo: cero o uno; tridente: muchos. Entre nodo y tramo hay dos relaciones (origen y destino)."),
   f.subseccion("Implementación"),
   P(
     "La base de datos es SQLite [@sqlite], que se usa con el módulo `node:sqlite` incluido en Node.js [@nodejs]: el motor oficial viene dentro del entorno de ejecución, sin servidor de base de datos ni dependencias externas, y la base completa es un solo archivo, `puntual.db`. El esquema activa las claves foráneas con `PRAGMA foreign_keys = ON`, y los valores se pasan siempre como parámetros, nunca concatenados en el SQL, lo que evita la inyección SQL (Listado 1)."
   ),
-  f.codigo("**Listado 1.** Uso de SQLite en src/datos/datos.ts (resumido): esquema, inserción con parámetros y consulta Q5", [
+  f.codigo("**Listado 1.** Uso de SQLite en src/datos/bitacora.ts (resumido): esquema, inserción con parámetros y consulta Q2", [
     "import { DatabaseSync } from \"node:sqlite\";",
     "const bd = new DatabaseSync(\"puntual.db\");",
     "bd.exec(leer(\"esquema.sql\"));",
-    "const fila = bd.prepare(`INSERT INTO resultado_tramo",
-    "  (escenario_id, franja, tramo_id, volumen,",
-    "  saturacion, minutos, minutos_libre)",
-    "  VALUES (?, ?, ?, ?, ?, ?, ?)`);",
-    "fila.run(id, \"07:00\", t, volumen, sat, min, libre);",
-    "const filas = bd.prepare(consultaSql(\"Q5\")).all();",
+    "const fila = bd.prepare(`INSERT INTO viaje",
+    "  (clase_id, fecha, salida, llegada, modo, ...,",
+    "  min_estimado, min_basico, min_real)",
+    "  VALUES (?, ?, ?, ?, ?, ..., ?, ?, ?)`);",
+    "fila.run(clase, \"2026-11-20\", \"06:22\", \"06:58\", ...);",
+    "const filas = bd.prepare(consultaSql(\"Q2\")).all(param);",
   ]),
   f.subseccion("Consultas"),
-  P("Las consultas están en `bd/consultas.sql` y producen la información de la solución (" + TAB("consultas") + "). En Q2, un viaje cuenta como a tiempo con Puntual si el estudiante, al salir a la hora recomendada H − (q·T_{est} + B), habría llegado antes de H. El Listado 2 muestra dos de ellas."),
+  P("Las consultas están en `bd/consultas.sql` y producen la información de la solución (" + TAB("consultas") + "). En Q2, un viaje cuenta como a tiempo con Puntual si el estudiante, al salir a la hora recomendada H − (q·T_{est} + B), habría llegado antes de H. Las consultas Q4 y Q5 del archivo corresponden al análisis colectivo y no se usan en esta entrega. El Listado 2 muestra dos de ellas."),
   tabla(
     "consultas",
     "Consultas SQL de Puntual",
@@ -481,8 +421,6 @@ agregar(
       ["Q1", "Razones tiempo real / estimado de un estudiante, en orden temporal", "prediccion.ts (percentil 80)"],
       ["Q2", "Porcentaje de llegadas a tiempo con Puntual, con el cálculo básico y con la hora habitual", "Validación"],
       ["Q3", "Tiempo real promedio según la lluvia", "Calibración del factor F_{c}"],
-      ["Q4", "Diez tramos más saturados de un escenario y franja", "Campus, mapa de saturación"],
-      ["Q5", "Minutos-vehículo perdidos y exposición total por escenario", "Campus, comparación de horarios"],
       ["Q6", "Calles cerradas en una fecha y hora", "Plan de salida"],
       ["Q7", "Paraderos de una línea en orden de recorrido", "Transbordo en combi (trabajo futuro)"],
       ["Q8", "Minutos y metros promedio por tipo de tramo (a pie, espera, vehículo)", "Bitácora con GPS"],
@@ -491,10 +429,10 @@ agregar(
     ],
     [500, 2900, 1621]
   ),
-  f.codigo("**Listado 2.** Consultas Q1 y Q5 (bd/consultas.sql)", ["-- Q1", ...consulta("Q1"), "", "-- Q5", ...consulta("Q5")]),
+  f.codigo("**Listado 2.** Consultas Q1 y Q2 (bd/consultas.sql)", ["-- Q1", ...consulta("Q1"), "", "-- Q2", ...consulta("Q2")]),
   f.subseccion("Verificación del esquema"),
   P(
-    `El esquema y las consultas se ejecutaron con \`node:sqlite\` (script \`bd/probar_sql.ts\`) sobre una base en memoria con datos de ejemplo cuyos resultados se calcularon antes a mano. Q1 devolvió las razones 1,100 y 1,175 (33/30 y 47/40); Q2, 100 %, 0 % y 50 %; Q5, 996 y 815 minutos-vehículo para el escenario único y el escalonado; Q8, con un viaje de cuatro tramos, 6,5 min y 450 m en promedio a pie, 3 min de espera y 17 min en combi; Q9, el nodo donde bajó y el que recomendaba Puntual; y B1 borró en cascada la clase, los dos viajes y sus cuatro tramos. Todos coinciden con lo esperado. La ${TAB("restricciones")} muestra que el motor rechaza las filas inválidas.`
+    `El esquema y las consultas se ejecutaron con \`node:sqlite\` (script \`bd/probar_sql.ts\`) sobre una base en memoria con datos de ejemplo cuyos resultados se calcularon antes a mano. Q1 devolvió las razones 1,100 y 1,175 (33/30 y 47/40); Q2, 100 %, 0 % y 50 %; Q8, con un viaje de cuatro tramos, 6,5 min y 450 m en promedio a pie, 3 min de espera y 17 min en combi; Q9, el nodo donde bajó y el que recomendaba Puntual; y B1 borró en cascada la clase, los dos viajes y sus cuatro tramos. Todos coinciden con lo esperado. La ${TAB("restricciones")} muestra que el motor rechaza las filas inválidas.`
   ),
   tabla(
     "restricciones",
@@ -506,11 +444,9 @@ agregar(
       ["Llegada anterior a la salida", "CHECK llegada > salida", "Rechazada"],
       ["Estudiante en combi sin línea", "CHECK modo y línea", "Rechazada"],
       ["Perfil desconocido", "CHECK dominio", "Rechazada"],
-      ["Resultado de una franja inexistente", "FOREIGN KEY compuesta", "Rechazada"],
       ["Hora de entrada \"29:59\"", "CHECK 00:00 a 23:59", "Rechazada"],
       ["Viaje en combi sin línea", "CHECK modo y línea", "Rechazada"],
       ["Cierre con fecha \"20/11/2026\"", "CHECK formato de fecha", "Rechazada"],
-      ["Fracciones que suman más de 1", "Disparador", "Rechazada"],
       ["Paradero en la tabla lugar", "CHECK dominio", "Rechazada"],
       ["Tramo en vehículo sin tipo de vehículo", "CHECK tipo y vehículo", "Rechazada"],
     ],
@@ -522,11 +458,11 @@ agregar(
 agregar(
   f.seccion("Arquitectura e infraestructura"),
   P(
-    `Puntual es una aplicación cliente-servidor que se ejecuta en una sola laptop con Windows (${FIG("arquitectura")}). Un servidor local escrito en TypeScript sobre Node.js 22, solo con el módulo \`node:http\`, carga la red, ejecuta los algoritmos del núcleo y expone una API HTTP local: \`GET /api/mapa\` entrega la red para dibujarla, \`POST /api/plan\` valida el pedido y devuelve la hora de salida, la ruta, el punto de bajada, el aviso y la comparación entre perfiles, y \`GET /api/campus\` simula los escenarios, los guarda en \`puntual.db\` con \`node:sqlite\` y devuelve la comparación (Q5), los tramos saturados (Q4), los cruces con más exposición y los puntos críticos. La interfaz es una aplicación web en TypeScript, construida con Vite, que dibuja el mapa en SVG y que el mismo servidor entrega. Se abre en el navegador de la laptop o, conectado a la misma red Wi-Fi, en el celular del estudiante, con la dirección que el servidor muestra al iniciar; ninguno de los dos necesita internet. Los viajes reales llegan desde la app Puntual Bitácora como archivos JSON que \`npm run bitacora\` revisa y guarda en \`puntual.db\`. La lluvia se elige en la interfaz; la carga del horario de la universidad está en desarrollo y lleva un asterisco en la figura.`
+    `Puntual es una aplicación cliente-servidor (${FIG("arquitectura")}). El servidor, escrito en TypeScript sobre Node.js 22 solo con el módulo \`node:http\`, carga la red, ejecuta los algoritmos del núcleo y expone una API HTTP: \`GET /api/mapa\` entrega la red para dibujarla; \`POST /api/plan\` valida el pedido y devuelve la hora de salida, la ruta, el punto de bajada, el aviso y la comparación entre perfiles; \`GET /api/clima\` consulta el pronóstico de lluvia de Open-Meteo para la hora de entrada, y \`GET /api/trafico\`, el tráfico que estima el modelo a la hora de salida. El servidor se publica en Azure Container Apps como imagen Docker, con HTTPS en puntual.aurx.pro; la misma versión corre en una laptop con \`npm start\` para trabajar sin internet. El cliente principal es la app Flutter Puntual para Android: ubica al usuario con el GPS, busca calles por nombre, guarda la casa en el teléfono y muestra el mapa de OpenStreetMap con la ruta, la cuenta regresiva y el recorrido paso a paso. El servidor también entrega una interfaz web en TypeScript (Vite), útil desde la laptop. Los viajes reales llegan desde la app Puntual Bitácora como archivos JSON que \`npm run bitacora\` revisa y guarda en \`puntual.db\`. La carga del horario de la universidad está en desarrollo y lleva un asterisco en la figura.`
   ),
-  figura("arquitectura", 500, 560, "Arquitectura e infraestructura de Puntual", "Componentes físicos (laptop, router Wi-Fi, celular y proyector), lógicos (Node.js, servidor, núcleo, interfaz web y base de datos) y servicios externos opcionales."),
+  figura("arquitectura", 500, 560, "Arquitectura e infraestructura de Puntual", "Componentes físicos (celular, laptop y proyector), lógicos (app Flutter, servidor en Azure, núcleo y base de datos) y servicios externos."),
   P(
-    `La ${TAB("componentes")} lista los componentes. Una laptop de 8 GB basta para la red del sector (6645 nodos y 9668 tramos): medido con \`npm run medir\` en una laptop del equipo, leer y preparar la red toma unos 35 ms, tres búsquedas de Dijkstra sobre toda la red unos 9 ms, dos planes de salida completos unos 41 ms, y el proceso ocupa unos 79 MB de memoria. Para Campus, preparar la red y las 546 zonas toma unos 0,3 s, cada escenario de 1500 estudiantes entre 50 y 65 ms y los diez cierres de los puntos críticos unos 50 ms; la primera respuesta de \`/api/campus\`, que además escribe en la base, tarda menos de un segundo. Se guarda una copia de puntual.db en el repositorio de datos del equipo después de cada sesión de registro.`,
+    `La ${TAB("componentes")} lista los componentes. Una laptop de 8 GB basta para la red del sector (6645 nodos y 9668 tramos): medido con \`npm run medir\` en una laptop del equipo, leer y preparar la red toma unos 35 ms, tres búsquedas de Dijkstra sobre toda la red unos 9 ms, dos planes de salida completos unos 41 ms, y el proceso ocupa unos 79 MB de memoria. En Azure, el servidor corre con 0,5 vCPU y 1 GB de memoria. Se guarda una copia de puntual.db en el repositorio de datos del equipo después de cada sesión de registro.`,
     { despues: 40 }
   ),
   tabla(
@@ -534,21 +470,23 @@ agregar(
     "Componentes de la solución",
     ["Componente", "Tipo", "Función"],
     [
-      ["Laptop del equipo", "Físico", "Ejecuta el servidor y guarda los datos"],
+      ["Celular Android del usuario", "Físico", "Ejecuta la app Puntual; GPS e internet móvil"],
+      ["Laptop del equipo", "Físico", "Desarrollo, servidor local sin internet y carga de la bitácora"],
       ["Proyector", "Físico", "Demostración ante el jurado"],
-      ["Celular del estudiante", "Físico", "Abre la interfaz por la red Wi-Fi local (opcional)"],
-      ["Router o punto de acceso Wi-Fi", "Físico", "Red local entre la laptop y el celular"],
       ["Node.js 22 LTS", "Lógico", "Ejecuta TypeScript; incluye SQLite (node:sqlite)"],
-      ["Servidor Puntual", "Lógico", "API HTTP local (/api/mapa, /api/plan y /api/campus) que expone los cálculos y entrega la interfaz"],
+      ["Azure Container Apps", "Externo", "Aloja el servidor (imagen Docker) con HTTPS en puntual.aurx.pro"],
+      ["Servidor Puntual", "Lógico", "API HTTP (/api/mapa, /api/plan, /api/clima y /api/trafico) que expone los cálculos y entrega la interfaz web"],
+      ["App Puntual (Flutter, Android)", "Lógico", "Interfaz principal: GPS, buscador de calles, mapa, hora de salida y recorrido"],
       ["Núcleo Puntual", "Lógico", "Módulos .ts con los algoritmos"],
-      ["Interfaz web", "Lógico", "Mapa SVG, formularios y resultados en el navegador"],
-      ["puntual.db", "Datos", "Base de datos SQLite (15 tablas): red, resultados de Campus y viajes de la bitácora"],
-      ["red.json y archivos de la bitácora (JSON); horario.csv (en desarrollo)", "Datos", "Entradas del programa (la población simulada se genera con semilla fija)"],
-      ["Internet (Wi-Fi o datos móviles)", "Externo", "Acceso opcional al repositorio"],
+      ["Interfaz web", "Lógico", "Mapa SVG y resultados en el navegador de la laptop"],
+      ["puntual.db", "Datos", "Base de datos SQLite (15 tablas): red, clases y viajes de la bitácora"],
+      ["red.json y archivos de la bitácora (JSON); horario.csv (en desarrollo)", "Datos", "Entradas del programa"],
+      ["Internet (datos móviles o Wi-Fi)", "Externo", "Conecta la app con el servidor"],
+      ["Open-Meteo", "Externo", "Pronóstico de lluvia por hora (gratuito, sin clave)"],
       ["Repositorio Git", "Externo", "Código, commits por módulo con coautores y README"],
       ["App Puntual Bitácora (Flutter, Android)", "Lógico", "Graba el recorrido con GPS (también con la pantalla apagada), detecta tramos a pie, de espera y en vehículo, y registra aprendizaje y líneas de combi sin internet; exporta un JSON"],
       ["Google Forms", "Externo", "Encuesta anónima con consentimiento"],
-      ["OpenStreetMap", "Externo", "Fuente de red.json (descarga previa)"],
+      ["OpenStreetMap", "Externo", "Fuente de red.json y teselas del mapa de la app"],
     ],
     [2000, 800, 2221]
   )
@@ -558,7 +496,7 @@ agregar(
 agregar(
   f.seccion("Plan de pruebas y validación"),
   f.subseccion("Casos de prueba"),
-  P(`Las pruebas se escriben en TypeScript con Vitest y se ejecutan con un solo comando, \`npm test\`: 101 pruebas en ocho archivos, todas correctas; la app de bitácora suma 7 pruebas con \`flutter test\`, con recorridos sintéticos, que comprueban la detección de tramos. La tabla registra el resultado de cada caso (${TAB("casos")}); los casos A2, A6, S1 e I1 usan la red real del sector.`, { despues: 40 }),
+  P(`Las pruebas se escriben en TypeScript con Vitest y se ejecutan con un solo comando, \`npm test\`: 108 pruebas en ocho archivos, todas correctas; la app de bitácora suma 7 pruebas con \`flutter test\`, con recorridos sintéticos, que comprueban la detección de tramos, y la app Puntual, 4. La tabla registra el resultado de cada caso (${TAB("casos")}); los casos A2, A6, S1 e I1 usan la red real del sector.`, { despues: 40 }),
   tabla(
     "casos",
     "Casos de prueba",
@@ -577,22 +515,18 @@ agregar(
       ["P2", "Igual con lluvia ligera", "Salida 6:15", "Correcto"],
       ["P3", "10 viajes más lentos", "q sube y la salida se adelanta", "Correcto"],
       ["P4", "Menos de 10 viajes", "q = 1,15", "Correcto"],
-      ["C1", "Grafo en embudo", "El cuello tiene la mayor carga; cerrarlo deja a todos sin ruta; con una alternativa, parte del tránsito se desvía", "Correcto"],
-      ["C2", "Volumen igual a la capacidad", "BPR da 1,15 × t⁰", "Correcto"],
-      ["C3", "Conservación de la asignación", "Cada estudiante se asigna una vez (suma = N)", "Correcto"],
-      ["C4", "Dijkstra inverso", "Igual a N búsquedas individuales", "Correcto"],
-      ["C5", "Escenarios de H1 (población simulada)", "El escalonado pierde menos minutos y expone menos", "Correcto"],
       ["I1", "Plan por la API en la red real", "Salida antes de H; un cierre obliga a otra ruta; aviso con sus causas", "Correcto"],
       ["I2", "13 pedidos inválidos a la API", "Respuesta 400 con mensaje en español", "Correcto"],
-      ["I3", "GET /api/campus", "Compara escenarios y marca la población como simulada", "Correcto"],
+      ["I3", "Pronóstico de lluvia (Open-Meteo)", "Clasifica sin, ligera e intensa; busca la próxima hora de entrada en hora de Lima", "Correcto"],
+      ["I4", "Tráfico estimado", "En hora punta, avenidas × 1,6 y calles × 1,25; fuera de ella, flujo libre", "Correcto"],
       ["D1", "Consultas con datos de ejemplo", "Valores calculados a mano", "Correcto (ver Verificación del esquema)"],
       ["D2", "Filas inválidas", "SQLite las rechaza", `Correcto (${TAB("restricciones")})`],
-      ["D3", "Resultados de Campus en puntual.db", "Q5 da los mismos minutos perdidos que la simulación; Q4 ordena", "Correcto"],
       ["V1", "Archivo de la app con errores (sin consentimiento, hora o clase inválida, combi sin línea)", "Se rechaza antes de tocar la base, con la causa", "Correcto"],
       ["V2", "Cargar viajes en puntual.db", "Guarda minutos reales, estimados y básicos; cargar dos veces no duplica", "Correcto"],
       ["V3", "Línea de combi mapeada con la app", "Se traza en la red y permite cargar viajes en combi", "Correcto"],
       ["V4", "Métricas de la validación", "EAM, porcentaje e intervalo de Wilson iguales al cálculo a mano", "Correcto"],
       ["V5", "Viaje grabado con GPS (a pie, espera, colectivo, a pie)", "Guarda los tramos con sus nodos de subida y bajada, sin la casa; los tramos inválidos se rechazan y B1 los borra", "Correcto"],
+      ["F1–F4", "App Puntual: pedido, lectura del plan, horas y buscador de calles", "Formato de la API; «av giral» encuentra Av. Giráldez", "Correcto"],
       ["E1–E4", "Resumen de la encuesta, versiones 1 y 2 (CSV inventado)", "Solo cuenta a quienes aceptaron y están en alcance; totales iguales al cálculo a mano; sin porcentajes con menos de 5 respuestas", "Correcto"],
       ["U1", "Persona externa usa la interfaz", "Obtiene su salida sin ayuda", "[[pendiente]]"],
     ],
@@ -600,10 +534,10 @@ agregar(
   ),
   f.subseccion("Validación con datos reales"),
   P(
-    "Los integrantes registran cada viaje real en la app Puntual Bitácora: tocan «Salgo ahora» al salir y «Llegué» al llegar; mientras tanto la app graba el recorrido con GPS cada 2 s y, al llegar, propone los tramos (a pie, espera y vehículo) según la velocidad, que el integrante confirma o corrige indicando el vehículo (combi, colectivo, taxi, auto o moto), la línea y dónde bajó; también anota lluvia e incidentes. Al importar el archivo con `npm run bitacora`, Puntual calcula para cada viaje su estimación y la del cálculo básico (distancia entre velocidad fija). La validación es temporal: el margen q se calibra con el 70 % de viajes más antiguos y se prueba con el 30 % más reciente; los factores de hora y clima no se ajustan con los viajes de prueba. Se reportan el EAM (9), el porcentaje de llegadas antes de la hora de entrada (Q2; objetivo: 80 % o más) y la mediana de minutos sobrantes, frente a dos referencias: el cálculo básico y lo que realmente ocurrió con la hora habitual de salida. Con menos de 10 viajes por persona se usa q = 1,15; como referencia también se calcula un q por modo con los viajes de los tres integrantes."
+    "Los integrantes registran cada viaje real en la app Puntual Bitácora: tocan «Salgo ahora» al salir y «Llegué» al llegar; mientras tanto la app graba el recorrido con GPS cada 2 s y, al llegar, propone los tramos (a pie, espera y vehículo) según la velocidad, que el integrante confirma o corrige indicando el vehículo (combi, colectivo, taxi, auto o moto), la línea y dónde bajó; también anota lluvia e incidentes. Al importar el archivo con `npm run bitacora`, Puntual calcula para cada viaje su estimación y la del cálculo básico (distancia entre velocidad fija). La validación es temporal: el margen q se calibra con el 70 % de viajes más antiguos y se prueba con el 30 % más reciente; los factores de hora y clima no se ajustan con los viajes de prueba. Se reportan el EAM (7), el porcentaje de llegadas antes de la hora de entrada (Q2; objetivo: 80 % o más) y la mediana de minutos sobrantes, frente a dos referencias: el cálculo básico y lo que realmente ocurrió con la hora habitual de salida. Con menos de 10 viajes por persona se usa q = 1,15; como referencia también se calcula un q por modo con los viajes de los tres integrantes."
   ),
   P(
-    "Con pocos viajes de prueba la incertidumbre es alta: con diez viajes, 8 a tiempo es compatible con una puntualidad real entre 49 % y 94 % (intervalo de Wilson al 95 %). Por eso los resultados se presentan como evidencia preliminar, con su intervalo. Para Campus se evalúa la hipótesis H1: en la misma ventana, el escenario escalonado pierde menos minutos-vehículo que el único (Q5). Hasta tener la encuesta, se evalúa con la población simulada."
+    "Con pocos viajes de prueba la incertidumbre es alta: con diez viajes, 8 a tiempo es compatible con una puntualidad real entre 49 % y 94 % (intervalo de Wilson al 95 %). Por eso los resultados se presentan como evidencia preliminar, con su intervalo."
   ),
   f.subseccion("Resultados"),
   P(`La ${TAB("resultados")} reúne las métricas de la validación.`, { despues: 40 }),
@@ -623,7 +557,7 @@ agregar(
     "**Evidencia preliminar.** El esquema y las consultas ya se verificaron con datos de ejemplo (ver Modelo de datos). El Dijkstra en TypeScript se comparó con una implementación de referencia en Python (heapq) sobre la red real: desde tres orígenes alcanzó 5982 nodos y las distancias coincidieron en todos, con diferencia 0; además coincidió con Bellman-Ford en 100 pares de un grafo aleatorio de 300 nodos (A2). Como ejemplo de salida del modelo, que no es una medición: para un viaje en taxi del centro de Huancayo a la UPLA con entrada a las 7:00, sin historial y sin lluvia, Puntual recomienda salir a las 6:40 con un viaje estimado de 12,2 min; con lluvia intensa, a las 6:36."
   ),
   P(
-    `**Resultado de Campus con la población simulada.** Los valores salen del modelo con los supuestos de la ${TAB("poblacion")}, no de mediciones. En la ventana de 7:00 a 7:30, con 1500 estudiantes, el horario único pierde 7571 minutos-vehículo por congestión y el escalonado 5083, un 33 % menos (Q5); la exposición total de los cruces baja de 9,70 a 7,75 millones, un 20 % menos. Con el horario único, la Av. Universitaria y la Av. Las Flores llegan a una saturación de 2,30 y 2,18 en la franja de 7:00; con el escalonado, ningún tramo pasa de 1,06. H1 se cumple con esta población; su confirmación con datos reales depende de la encuesta.`
+    `**Lo que aporta la encuesta.** Las respuestas confirman los supuestos de partida: el tiempo de viaje varía (mediana de 40 min y percentil 80 de 54 min), la lluvia lo alarga (74 % tarda 5 min o más) y bajar antes de la puerta es la norma (64 %). Esa variabilidad es la razón para aprender el margen q de los viajes de cada persona en lugar de usar un valor fijo. También muestran el límite principal: el 89 % usa combi, colectivo o bus, que Puntual aún no modela (${TAB("encuesta")}).`
   )
 );
 
@@ -637,9 +571,9 @@ agregar(
     "Responsabilidades del equipo",
     ["Integrante", "Módulos y tareas", "Sustenta"],
     [
-      ["Alessandro Villogas Gaspar (líder, U01025B)", "grafo, dijkstra, transbordo, salida, campus, criticos y servidor; integración", "CES01, CES03"],
+      ["Alessandro Villogas Gaspar (líder, U01025B)", "grafo, dijkstra, transbordo, salida y servidor (clima y tráfico estimado); despliegue en Azure; integración", "CES01, CES03"],
       ["Maricielo Sarai Cerrón Villar (U03322B)", "datos (esquema, consultas, carga de la bitácora), prediccion y app Puntual Bitácora; actores y protección de datos", "CES02, CG05, CG04"],
-      ["Jhonstyn Vega Muñoz (U01024A)", "modelo matemático (ecuaciones, ejemplo a mano, P80, BPR y métricas); interfaz (web y mapa SVG) y pruebas; encuesta y causas", "CE01, CES04"],
+      ["Jhonstyn Vega Muñoz (U01024A)", "modelo matemático (ecuaciones, ejemplo a mano, P80 y métricas); interfaz (app Flutter Puntual y web) y pruebas; encuesta y causas", "CE01, CES04"],
       ["Los tres", "Informe, bitácora de aprendizaje, presentación, defensa", "CG01, CG02, CG03, CES05"],
     ],
     [1500, 2521, 1000]
@@ -653,15 +587,15 @@ agregar(
     [
       ["19–25 nov.", "Diseño, fuentes, aprendizaje de TypeScript, encuesta, inicio de la bitácora de viajes", "Diseño y datos iniciales"],
       ["26 nov.–2 dic.", "Grafos, Dijkstra, transbordo, hora de salida, base de datos, interfaz", "Puntual Personal"],
-      ["3–5 dic.", "Campus, puntos críticos, pruebas, métricas con la bitácora y la encuesta", "Campus y validación"],
-      ["6 dic.", "Informe final, README, declaraciones, ensayo de la defensa", "Entregables"],
+      ["3–5 dic.", "Pruebas, métricas con la bitácora, resumen de la encuesta, app Flutter Puntual", "App y validación"],
+      ["6 dic.", "Despliegue en Azure, pronóstico de lluvia, informe final, README, ensayo de la defensa", "Entregables"],
       ["7 dic.", "Demostración y defensa individual", "Presentación"],
     ],
     [950, 2850, 1221]
   ),
   f.subseccion("Aprendizaje, bitácora y reflexión"),
   P(
-    "Cada integrante registra en la bitácora (Apéndice B) qué necesitó aprender, la fuente que usó, qué hizo y cómo resolvió cada dificultad, y figura en los commits de su módulo, como autor o coautor, en el repositorio [[URL del repositorio pendiente]]. Al cierre, cada uno escribe qué aprendió, qué cambió en la solución por ese aprendizaje y qué mejoraría. [[Completar con la reflexión de cada integrante.]]"
+    "Cada integrante registra en la bitácora (Apéndice B) qué necesitó aprender, la fuente que usó, qué hizo y cómo resolvió cada dificultad, y figura en los commits de su módulo, como autor o coautor, en el repositorio https://github.com/Auralix-Studio/codejam-puntual. Al cierre, cada uno escribe qué aprendió, qué cambió en la solución por ese aprendizaje y qué mejoraría. [[Completar con la reflexión de cada integrante.]]"
   )
 );
 
@@ -692,6 +626,9 @@ agregar(
       ["Vite y Vitest", "Construcción de la interfaz web y pruebas automatizadas", "MIT"],
       ["OpenStreetMap [@osm]", "Red vial del sector", "ODbL; atribución en el mapa y la interfaz"],
       ["Flutter y Dart, con geolocator, path_provider y share_plus", "App Puntual Bitácora (Android)", "BSD-3 y MIT"],
+      ["Flutter con flutter_map, latlong2, http, shared_preferences y geolocator", "App Puntual (Android)", "BSD-3 y MIT"],
+      ["Open-Meteo [@openmeteo]", "Pronóstico de lluvia por hora", "CC BY 4.0; atribución en la app"],
+      ["Azure Container Apps (Azure for Students) y GitHub Pages", "Publicar el servidor y las láminas", "Servicios en la nube; sin datos personales"],
       ["Biblioteca docx (npm)", "Generar el informe y el documento de la encuesta", "MIT"],
       ["Fuentes Instrument Sans e IBM Plex Mono", "Láminas e interfaz web", "SIL Open Font License"],
       ["Google Forms y Apps Script", "Crear y aplicar la encuesta", "Servicio de Google; datos con consentimiento"],
@@ -703,28 +640,26 @@ agregar(
     ],
     [1400, 2121, 1500]
   ),
-  P("Se usó Claude (Anthropic), vía Claude Code, como herramienta de apoyo para generar código, láminas, la interfaz web y borradores de documentación. El problema, el diseño del modelo, las decisiones, los datos de campo y la verificación son del equipo; cada integrante revisó, probó y puede explicar su parte. No se entregaron a la inteligencia artificial datos de la encuesta ni de la bitácora.")
+  P("Se usó Claude (Anthropic), vía Claude Code, como herramienta de apoyo para generar código, láminas, la interfaz web y borradores de documentación. El problema, el diseño del modelo, las decisiones, los datos de campo y la verificación son del equipo; cada integrante revisó, probó y puede explicar su parte. Con autorización del equipo, la inteligencia artificial procesó el archivo de respuestas de la encuesta para obtener los totales y porcentajes que se reportan; no recibió los archivos de la bitácora.")
 );
 
 // --- XII. Limitaciones ---------------------------------------------------------------------------
 agregar(
   f.seccion("Limitaciones"),
-  N("Los factores de hora, lluvia y capacidad, y el tráfico de fondo, son supuestos hasta calibrarlos.", "limites"),
-  N("Hasta tener la encuesta, la población de Campus es simulada; sus resultados comparan escenarios, no predicen el tráfico de un día.", "limites"),
+  N("Los factores de hora y lluvia y las velocidades por tipo de vía son supuestos hasta calibrarlos.", "limites"),
   N("La bitácora tiene pocos viajes de tres personas; la validación es preliminar.", "limites"),
-  N("El tiempo del viaje se evalúa con los factores de la franja de salida, y la asignación incremental no garantiza el equilibrio de Wardrop.", "limites"),
-  N("Cada estudiante ocupa la red solo en la franja anterior a su entrada; se ignora el solape de viajes largos entre franjas.", "limites"),
+  N("El tiempo del viaje se evalúa con los factores de la franja de salida.", "limites"),
+  N("La encuesta tiene 27 respuestas y no es una muestra probabilística.", "limites"),
   N("Los atributos de escaleras y superficie de OpenStreetMap están incompletos en Huancayo.", "limites"),
-  N("Se cubre un sector de Huancayo; no hay tráfico en tiempo real.", "limites"),
-  N("Los puntos críticos por cierre usan los tiempos ya congestionados fijos: no repiten la asignación con el tramo cerrado.", "limites"),
-  N("La lluvia se indica a mano y la interfaz ofrece taxi, auto y a pie: el transporte público no está modelado.", "limites")
+  N("Se cubre un sector de Huancayo; el tráfico es estimado por el modelo, no medido en tiempo real.", "limites"),
+  N("La app ofrece taxi, auto y a pie: el transporte público, que usa el 89 % de los encuestados, no está modelado.", "limites")
 );
 
 // --- Trabajo futuro ----------------------------------------------------------------------------------
 agregar(
   f.subseccion("Trabajo futuro"),
   P(
-    "El paso siguiente es mapear el transporte público de Huancayo: las líneas de combi, colectivo y bus, y las zonas de mototaxi. El esquema (linea, linea_parada), la validación de la app y el transbordo ya los admiten (casos L1 y V3); falta el trabajo de campo. La encuesta pregunta cómo reconocen los estudiantes la unidad que toman (número, empresa, letrero o color) y dónde suben y bajan, lo que indica qué líneas mapear primero. También quedan el pronóstico de lluvia automático y la carga del horario real de la universidad."
+    "El paso siguiente es mapear el transporte público de Huancayo: las líneas de combi, colectivo y bus, y las zonas de mototaxi. El esquema (linea, linea_parada), la validación de la app y el transbordo ya los admiten (casos L1 y V3); falta el trabajo de campo. La encuesta pregunta cómo reconocen los estudiantes la unidad que toman (número, empresa, letrero o color) y dónde suben y bajan, lo que indica qué líneas mapear primero. También quedan la carga del horario real de la universidad y el tráfico en tiempo real con un proveedor externo."
   )
 );
 
@@ -732,7 +667,7 @@ agregar(
 agregar(
   f.seccion("Conclusiones"),
   P(
-    "Puntual responde las cuatro dimensiones del reto: rutas eficientes con Dijkstra en dos grafos, puntos críticos por carga y por cierre, congestión y horarios mediante la hora de salida con un margen aprendido, y seguridad vial con la ruta segura y el índice de exposición peatonal. Puntual Personal ya funciona sobre la red real del sector: calcula la salida, la ruta y el punto de bajada, recalcula ante lluvia y cierres y avisa la causa cuando hay que salir antes. Su aporte diferencial es pasar de la decisión individual a la colectiva: el mismo algoritmo que recomienda a un estudiante cuándo salir permite a la universidad comparar, antes de decidir, un horario único con uno escalonado. Con la población simulada, Puntual Campus estima que escalonar reduce un 33 % los minutos-vehículo perdidos y un 20 % la exposición en los cruces, e identifica las calles cuyo cierre más afectaría la llegada. Las dos capas superan 101 pruebas automáticas. El Apéndice A relaciona cada competencia de la rúbrica con su evidencia. [[Completar con los resultados de la validación con la bitácora.]]"
+    "Puntual responde las cuatro dimensiones del reto: rutas eficientes con Dijkstra en dos grafos, puntos críticos en los tramos de hora punta y en los cruces que señalan los estudiantes, congestión y horarios mediante la hora de salida con un margen aprendido, y seguridad vial con la ruta segura para el tramo a pie. Funciona sobre la red real del sector y se usa desde una app Android conectada a un servidor publicado: parte de la ubicación del usuario, toma la lluvia del pronóstico, calcula la salida, la ruta y el punto de bajada, y avisa la causa cuando hay que salir antes. La encuesta muestra que el problema es real (26 de 27 estudiantes llegaron tarde al menos una vez en dos semanas) y que el 85 % usaría una app así, y señala el siguiente paso: incorporar el transporte público, que usa el 89 %. La solución supera 108 pruebas automáticas del servidor y 4 de la app. El Apéndice A relaciona cada competencia de la rúbrica con su evidencia. [[Completar con los resultados de la validación con la bitácora.]]"
   )
 );
 
@@ -755,13 +690,13 @@ apendice(
       ["CG02 Investigación universitaria", "Problema delimitado, fuentes confiables, síntesis", "Formulación, pregunta, fuentes locales, encuesta", "Introducción, Antecedentes, Población de estudio y datos; instrumento de la encuesta", "Los tres"],
       ["CG03 Comunicación integral", "Ideas ordenadas, vocabulario técnico, recursos visuales", "Informe, presentación, demostración y defensa", "Todo el informe; presentación", "Los tres"],
       ["CG04 Ciudadanía y desarrollo", "Actores, inclusión, privacidad, riesgos y medidas", `Mapa de actores, zonas en lugar de direcciones, perfil accesible, ${TAB("etica")}`, "Contexto, actores y ética", "Maricielo"],
-      ["CG05 Manejo de información", "Datos organizados, consultas, reportes y visualizaciones", "Bitácora con GPS, encuesta, Q1–Q9, mapas y gráficos SVG", "Modelo de datos; Plan de pruebas", "Maricielo"],
-      ["CE01 Matemática", "Variables, restricciones, fórmulas, verificación", "Ecuaciones (1)–(9), ejemplo resuelto a mano, métricas", "Modelo matemático", "Jhonstyn"],
-      ["CES01 Desarrollo de software", "Entradas, procesos, salidas; código funcional y legible; pruebas", `Algoritmos 1–2, ${FIG("flujo")}, código en TypeScript con servidor e interfaz, ${TAB("casos")}`, "Diseño algorítmico; Plan de pruebas", "Alessandro"],
-      ["CES02 Datos y analítica", "Entidades, claves, implementación, consultas útiles", `Modelo E-R, esquema SQL, SQLite embebido, Q1–Q9, ${TAB("restricciones")}`, "Modelo de datos; bd/esquema.sql", "Maricielo"],
+      ["CG05 Manejo de información", "Datos organizados, consultas, reportes y visualizaciones", "Bitácora con GPS, encuesta con 27 respuestas, Q1–Q3 y Q6–Q9, mapas", "Modelo de datos; Plan de pruebas", "Maricielo"],
+      ["CE01 Matemática", "Variables, restricciones, fórmulas, verificación", "Ecuaciones (1)–(7), ejemplo resuelto a mano, métricas", "Modelo matemático", "Jhonstyn"],
+      ["CES01 Desarrollo de software", "Entradas, procesos, salidas; código funcional y legible; pruebas", `Algoritmo 1, ${FIG("flujo")}, servidor en TypeScript, app Flutter, ${TAB("casos")}`, "Diseño algorítmico; Plan de pruebas", "Alessandro"],
+      ["CES02 Datos y analítica", "Entidades, claves, implementación, consultas útiles", `Modelo E-R, esquema SQL, SQLite embebido, consultas, ${TAB("restricciones")}`, "Modelo de datos; bd/esquema.sql", "Maricielo"],
       ["CES03 Infraestructura", "Componentes físicos y lógicos y diagrama coherente", `${FIG("arquitectura")} y ${TAB("componentes")}`, "Arquitectura e infraestructura", "Alessandro"],
-      ["CES04 Gestión de TI", "Actores, procesos, análisis sistémico, alternativa", `${FIG("actores")}, ${FIG("proceso")}, ${TAB("causas")}, horario escalonado`, "Contexto, actores y ética", "Jhonstyn"],
-      ["CES05 Innovación", "Problema, antecedentes, objetivos, diferenciación", "Paradoja individual-colectiva, Puntual Campus y resultado de H1 con población simulada", "Introducción, Antecedentes, Objetivos", "Los tres"],
+      ["CES04 Gestión de TI", "Actores, procesos, análisis sistémico, alternativa", `${FIG("actores")}, ${FIG("proceso")}, ${TAB("causas")}, ${TAB("encuesta")}`, "Contexto, actores y ética", "Jhonstyn"],
+      ["CES05 Innovación", "Problema, antecedentes, objetivos, diferenciación", "Margen aprendido por persona, punto de transbordo, lluvia y hora punta automáticos, app publicada", "Introducción, Antecedentes, Objetivos", "Los tres"],
     ],
     [1700, 2300, 3182, 1500, 1600]
   )

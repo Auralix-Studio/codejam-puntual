@@ -1,8 +1,8 @@
 // Portada de Puntual: dibuja la red vial real de fondo, calcula en vivo un viaje de ejemplo
-// (centro de Huancayo → UPLA en taxi, entrada 7:00) y muestra la comparación de Campus.
+// (centro de Huancayo → UPLA en taxi, entrada 7:00).
 // Ningún número está escrito a mano: todos vienen de la API. Responsable: Jhonstyn Vega (interfaz).
-import type { Mapa, RespuestaCampus, RespuestaPlan } from "../../src/compartido/api.ts";
-import { pedirCampus, pedirMapa, pedirPlan } from "./api.ts";
+import type { Mapa, RespuestaPlan } from "../../src/compartido/api.ts";
+import { pedirMapa, pedirPlan } from "./api.ts";
 import { baldosas } from "./baldosas.ts";
 import { prepararInstalacion } from "./instalar.ts";
 
@@ -92,21 +92,6 @@ const mostrarBoleto = (plan: RespuestaPlan): void => {
   porId("b-viaje").textContent = `${numero(v.minutos.total)} min`;
 };
 
-const mostrarCampus = (r: RespuestaCampus): void => {
-  if (!r.ok) return;
-  const unico = r.escenarios.find((e) => e.nombre === "unico");
-  const escalonado = r.escenarios.find((e) => e.nombre === "escalonado");
-  if (!unico || !escalonado) return;
-  const cambio = (a: number, b: number): string => {
-    const x = Math.round((100 * (b - a)) / a);
-    return `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x)} %`;
-  };
-  porId("c-minutos").textContent = cambio(unico.minutosPerdidos, escalonado.minutosPerdidos);
-  porId("c-exposicion").textContent = cambio(unico.exposicion, escalonado.exposicion);
-  porId("c-nota").textContent =
-    `${numero(r.poblacion.estudiantes)} estudiantes simulados con los supuestos del informe, no datos reales. ` +
-    "La encuesta a estudiantes los reemplazará.";
-};
 
 const iniciar = async (): Promise<void> => {
   let mapa: Mapa;
@@ -125,15 +110,6 @@ const iniciar = async (): Promise<void> => {
     porId("b-hora").textContent = "No se pudo calcular el ejemplo.";
   }
   dibujarRed(mapa, plan);
-
-  // Campus simula al pedirlo: se carga cuando la sección está por verse.
-  const seccion = porId("campus");
-  const observador = new IntersectionObserver((entradas) => {
-    if (!entradas.some((e) => e.isIntersecting)) return;
-    observador.disconnect();
-    pedirCampus().then(mostrarCampus, () => undefined);
-  }, { rootMargin: "300px" });
-  observador.observe(seccion);
 };
 
 void iniciar();

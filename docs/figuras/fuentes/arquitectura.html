@@ -8,85 +8,71 @@
     </marker>
   </defs>
 
-  <!-- Laptop del equipo -->
-  <rect class="caja-punteada" x="8" y="8" width="484" height="326" rx="6"/>
-  <text class="titulo" x="20" y="28">Laptop del equipo (componente físico)</text>
+  <!-- Nube: Azure -->
+  <rect class="caja-punteada" x="8" y="8" width="484" height="178" rx="6"/>
+  <text class="titulo" x="20" y="28">Azure Container Apps (nube)</text>
   <text class="chico" x="476" y="28" text-anchor="end">* en desarrollo</text>
-  <text class="chico" x="20" y="44">Windows 10/11 x64, 8 GB de RAM; ejecuta el servidor y guarda los datos</text>
+  <text class="chico" x="20" y="44">imagen Docker; HTTPS en puntual.aurx.pro; 0,5 vCPU y 1 GB</text>
 
-  <rect class="caja-gris" x="24" y="58" width="140" height="128" rx="4"/>
-  <text class="titulo" x="94" y="76" text-anchor="middle">Entradas</text>
-  <text class="mono" x="32" y="96">red.json</text>
-  <text class="mono" x="32" y="116">horario.csv*</text>
-  <text class="mono" x="32" y="136">bitacora/*.json</text>
-  <text class="mono" x="32" y="156">poblacion simulada</text>
+  <rect class="caja-acento" x="24" y="54" width="452" height="122" rx="6"/>
+  <text class="titulo" x="250" y="72" text-anchor="middle">Node.js 22 LTS · TypeScript</text>
+  <rect class="caja" x="36" y="80" width="428" height="40" rx="4"/>
+  <text class="texto" x="250" y="96" text-anchor="middle">Servidor Puntual: API HTTP</text>
+  <text class="mono" x="250" y="112" text-anchor="middle">/api/mapa  /api/plan  /api/clima  /api/trafico</text>
+  <rect class="caja" x="36" y="126" width="300" height="42" rx="4"/>
+  <text class="titulo" x="186" y="142" text-anchor="middle">Núcleo (módulos .ts)</text>
+  <text class="mono" x="186" y="159" text-anchor="middle">grafo  dijkstra  transbordo  salida  costos</text>
+  <rect class="caja-gris" x="348" y="126" width="116" height="42" rx="4"/>
+  <text class="mono" x="406" y="143" text-anchor="middle">red.json</text>
+  <text class="chico" x="406" y="159" text-anchor="middle">6645 nodos</text>
+  <path class="linea" d="M186,120 L186,124" marker-end="url(#f)"/>
 
-  <rect class="caja-acento" x="176" y="58" width="300" height="196" rx="6"/>
-  <text class="titulo" x="326" y="76" text-anchor="middle">Node.js 22 LTS · TypeScript</text>
+  <!-- Celular -->
+  <rect class="caja-punteada" x="8" y="210" width="484" height="112" rx="6"/>
+  <text class="titulo" x="20" y="230">Celular Android (físico)</text>
+  <rect class="caja" x="24" y="240" width="220" height="74" rx="4"/>
+  <text class="titulo" x="134" y="258" text-anchor="middle">App Puntual (Flutter)</text>
+  <text class="chico" x="134" y="275" text-anchor="middle">GPS, buscador de calles, mapa OSM,</text>
+  <text class="chico" x="134" y="290" text-anchor="middle">hora de salida, recorrido, tráfico</text>
+  <text class="chico" x="134" y="305" text-anchor="middle">estimado y lluvia automática</text>
+  <rect class="caja" x="256" y="240" width="220" height="74" rx="4"/>
+  <text class="titulo" x="366" y="258" text-anchor="middle">App Puntual Bitácora</text>
+  <text class="chico" x="366" y="275" text-anchor="middle">graba viajes reales con GPS,</text>
+  <text class="chico" x="366" y="290" text-anchor="middle">detecta tramos, sin internet;</text>
+  <text class="chico" x="366" y="305" text-anchor="middle">exporta un archivo JSON</text>
+  <path class="linea" d="M210,238 L210,178" marker-start="url(#f)" marker-end="url(#f)"/>
+  <text class="etiqueta" x="216" y="200">HTTPS (JSON)</text>
 
-  <rect class="caja" x="188" y="86" width="276" height="44" rx="4"/>
-  <text class="texto" x="326" y="104" text-anchor="middle">Servidor Puntual: API HTTP local</text>
-  <text class="mono" x="326" y="121" text-anchor="middle">/api/mapa  /api/plan  /api/campus</text>
-
-  <rect class="caja" x="188" y="138" width="276" height="62" rx="4"/>
-  <text class="titulo" x="326" y="154" text-anchor="middle">Núcleo (módulos .ts)</text>
-  <text class="mono" x="326" y="172" text-anchor="middle">grafo  dijkstra  transbordo  salida</text>
-  <text class="mono" x="326" y="189" text-anchor="middle">prediccion  poblacion  campus  datos</text>
-  <path class="linea" d="M326,130 L326,136" marker-end="url(#f)"/>
-
-  <rect class="caja" x="188" y="208" width="130" height="38" rx="4"/>
-  <text class="texto" x="253" y="224" text-anchor="middle">node:sqlite</text>
-  <text class="chico" x="253" y="239" text-anchor="middle">SQLite incluido</text>
-  <rect class="caja" x="334" y="208" width="130" height="38" rx="4"/>
-  <text class="texto" x="399" y="224" text-anchor="middle">fetch (HTTPS)*</text>
-  <text class="chico" x="399" y="239" text-anchor="middle">lluvia, opcional</text>
-  <path class="linea" d="M253,200 L253,206" marker-end="url(#f)"/>
-  <path class="linea" d="M399,200 L399,206" marker-end="url(#f)"/>
-
-  <path class="linea" d="M164,108 L186,108" marker-end="url(#f)"/>
-
-  <rect class="caja-gris" x="24" y="200" width="140" height="54" rx="4"/>
-  <text class="titulo" x="94" y="218" text-anchor="middle">puntual.db</text>
-  <text class="chico" x="94" y="234" text-anchor="middle">archivo SQLite</text>
-  <text class="chico" x="94" y="248" text-anchor="middle">15 tablas con claves</text>
-  <path class="linea" d="M166,227 L186,227" marker-start="url(#f)" marker-end="url(#f)"/>
-
-  <rect class="caja" x="24" y="270" width="200" height="56" rx="4"/>
-  <text class="titulo" x="124" y="288" text-anchor="middle">Navegador de la laptop</text>
-  <text class="chico" x="124" y="304" text-anchor="middle">interfaz web (Vite): mapa SVG,</text>
-  <text class="chico" x="124" y="318" text-anchor="middle">formularios y resultados</text>
-  <path class="linea" d="M226,290 L300,290 L300,256" marker-start="url(#f)" marker-end="url(#f)"/>
-  <text class="etiqueta" x="252" y="284" text-anchor="middle">HTTP</text>
-
-  <rect class="caja" x="340" y="270" width="136" height="56" rx="4"/>
-  <text class="titulo" x="408" y="290" text-anchor="middle">Proyector</text>
-  <text class="chico" x="408" y="308" text-anchor="middle">HDMI; demostración</text>
-  <path class="linea" d="M226,316 L338,316" marker-end="url(#f)"/>
-
-  <!-- Red local -->
-  <rect class="caja" x="24" y="362" width="200" height="44" rx="4"/>
-  <text class="titulo" x="124" y="380" text-anchor="middle">Router Wi-Fi</text>
-  <text class="chico" x="124" y="397" text-anchor="middle">red local; no requiere internet</text>
-  <path class="linea" d="M124,337 L124,359" marker-start="url(#f)" marker-end="url(#f)"/>
-
-  <rect class="caja" x="276" y="362" width="200" height="44" rx="4"/>
-  <text class="titulo" x="376" y="380" text-anchor="middle">Celular del estudiante</text>
-  <text class="chico" x="376" y="397" text-anchor="middle">navegador web y app Bitácora</text>
-  <path class="linea" d="M227,384 L273,384" marker-start="url(#f)" marker-end="url(#f)"/>
+  <!-- Laptop -->
+  <rect class="caja-punteada" x="8" y="334" width="484" height="100" rx="6"/>
+  <text class="titulo" x="476" y="354" text-anchor="end">Laptop del equipo (físico)</text>
+  <rect class="caja" x="24" y="364" width="168" height="62" rx="4"/>
+  <text class="texto" x="108" y="382" text-anchor="middle">npm run bitacora</text>
+  <text class="chico" x="108" y="398" text-anchor="middle">valida los viajes y los</text>
+  <text class="chico" x="108" y="412" text-anchor="middle">guarda; horario.csv*</text>
+  <rect class="caja-gris" x="204" y="364" width="130" height="62" rx="4"/>
+  <text class="titulo" x="269" y="382" text-anchor="middle">puntual.db</text>
+  <text class="chico" x="269" y="398" text-anchor="middle">SQLite (node:sqlite)</text>
+  <text class="chico" x="269" y="412" text-anchor="middle">15 tablas con claves</text>
+  <rect class="caja" x="346" y="364" width="130" height="62" rx="4"/>
+  <text class="texto" x="411" y="382" text-anchor="middle">npm start</text>
+  <text class="chico" x="411" y="398" text-anchor="middle">servidor local sin</text>
+  <text class="chico" x="411" y="412" text-anchor="middle">internet; proyector</text>
+  <path class="linea" d="M192,395 L202,395" marker-end="url(#f)"/>
+  <path class="linea" d="M366,316 L366,338 L180,338 L180,362" marker-end="url(#f)"/>
+  <text class="etiqueta" x="300" y="333">archivo JSON</text>
 
   <!-- Servicios externos -->
-  <rect class="caja-punteada" x="8" y="420" width="484" height="132" rx="6"/>
-  <text class="titulo" x="20" y="440">Servicios externos (por internet; opcionales)</text>
-  <rect class="caja" x="24" y="452" width="216" height="44" rx="4"/>
-  <text class="chico" x="132" y="470" text-anchor="middle">OpenStreetMap: red vial</text>
-  <text class="chico" x="132" y="486" text-anchor="middle">(descarga previa a red.json)</text>
-  <rect class="caja" x="260" y="452" width="216" height="44" rx="4"/>
-  <text class="chico" x="368" y="470" text-anchor="middle">Pronóstico de lluvia*</text>
-  <text class="chico" x="368" y="486" text-anchor="middle">(trabajo futuro)</text>
-  <rect class="caja" x="24" y="504" width="216" height="38" rx="4"/>
-  <text class="chico" x="132" y="527" text-anchor="middle">Repositorio Git: código y README</text>
-  <rect class="caja" x="260" y="504" width="216" height="38" rx="4"/>
-  <text class="chico" x="368" y="527" text-anchor="middle">Google Forms: encuesta</text>
-
+  <rect class="caja-punteada" x="8" y="446" width="484" height="106" rx="6"/>
+  <text class="titulo" x="20" y="466">Servicios externos (por internet)</text>
+  <rect class="caja" x="24" y="476" width="216" height="32" rx="4"/>
+  <text class="chico" x="132" y="496" text-anchor="middle">OpenStreetMap: red vial y teselas</text>
+  <rect class="caja" x="260" y="476" width="216" height="32" rx="4"/>
+  <text class="chico" x="368" y="496" text-anchor="middle">Open-Meteo: pronóstico de lluvia</text>
+  <rect class="caja" x="24" y="514" width="216" height="32" rx="4"/>
+  <text class="chico" x="132" y="534" text-anchor="middle">GitHub: código y láminas (Pages)</text>
+  <rect class="caja" x="260" y="514" width="216" height="32" rx="4"/>
+  <text class="chico" x="368" y="534" text-anchor="middle">Google Forms: encuesta</text>
+  <path class="linea-punteada" d="M484,100 L496,100 L496,492 L478,492" marker-end="url(#f)"/>
 </svg>
 </body></html>

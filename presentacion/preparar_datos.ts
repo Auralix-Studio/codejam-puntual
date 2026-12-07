@@ -1,16 +1,15 @@
-// Genera presentacion/datos.js: la red real, un viaje de ejemplo y los resultados de Campus, tal como
+// Genera presentacion/datos.js: la red real, un viaje de ejemplo y el resumen de la encuesta, tal como
 // los calcula Puntual. Así las láminas nunca muestran un número escrito a mano que el modelo no dé.
 // Ejecutar desde la raíz:   npm run presentacion
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { RespuestaCampus, RespuestaPlan } from "../src/compartido/api.ts";
+import type { RespuestaPlan } from "../src/compartido/api.ts";
 import { resumirEncuesta, type ResumenEncuesta } from "../src/datos/encuesta.ts";
 import { prepararRed } from "../src/nucleo/contexto.ts";
 import { VIAS_PRINCIPALES } from "../src/nucleo/parametros.ts";
 import { leerRed } from "../src/nucleo/red.ts";
-import { crearCampus } from "../src/servidor/campus.ts";
 import { crearServicio, responderPlan } from "../src/servidor/planificador.ts";
 
 const RAIZ = path.resolve(import.meta.dirname, "..");
@@ -82,19 +81,6 @@ const seco = plan("sin");
 const lluvia = plan("intensa");
 const v = seco.recomendada;
 
-const campus = crearCampus(servicio, ":memory:")();
-if (!campus.ok) throw new Error(campus.mensaje);
-
-/** Saturación de una franja en tres trazos, por nivel (los mismos cortes que la página). */
-const niveles = (pares: [number, number][]) => ({
-  media: trazo(pares.filter(([, s]) => s > 0 && s <= 1).map(([t]) => t)),
-  alta: trazo(pares.filter(([, s]) => s > 1 && s <= 1.5).map(([t]) => t)),
-  critica: trazo(pares.filter(([, s]) => s > 1.5).map(([t]) => t)),
-});
-const escenario = (nombre: string) => campus.escenarios.find((e) => e.nombre === nombre)!;
-const unico = escenario("unico");
-const escalonado = escenario("escalonado");
-const maxSat = (e: typeof unico): number => Math.max(...e.franjas.flatMap((f) => f.saturados.map((t) => t.saturacion)));
 const upla = red.lugares.find((l) => l.tipo === "universidad" && l.nombre === UPLA)!;
 
 const datos = {
@@ -127,29 +113,6 @@ const datos = {
   pruebas: contarPruebas(),
   // Medido en la laptop del equipo con npm run medir (los mismos valores del informe).
   medidas: { preparar: 35, planes: 41, memoria: 79 },
-  campus: {
-    reduccionMinutos: Math.round((1 - escalonado.minutosPerdidos / unico.minutosPerdidos) * 100),
-    reduccionExposicion: Math.round((1 - escalonado.exposicion / unico.exposicion) * 100),
-    poblacion: campus.poblacion,
-    unico: { minutos: unico.minutosPerdidos, exposicion: unico.exposicion, exposicionM: unico.exposicion / 1e6, saturacionMaxima: maxSat(unico), mapa: niveles(unico.franjas[0]!.mapa) },
-    escalonado: {
-      minutos: escalonado.minutosPerdidos,
-      exposicion: escalonado.exposicion,
-      exposicionM: escalonado.exposicion / 1e6,
-      saturacionMaxima: maxSat(escalonado),
-      mapa: niveles(escalonado.franjas[0]!.mapa),
-    },
-    saturados: unico.franjas[0]!.saturados.slice(0, 3).map((t) => ({ nombre: t.nombre, saturacion: t.saturacion })),
-    criticos: campus.criticos.slice(0, 5).map((c) => ({
-      nombre: c.nombre,
-      usuarios: c.usuarios,
-      minutosTotales: c.minutosTotales,
-      aumento: c.aumentoPorAfectado,
-      trazo: trazo([c.tramo]),
-      centro: punto({ lat: red.nodos[red.tramos[c.tramo]!.u]![0], lon: red.nodos[red.tramos[c.tramo]!.u]![1] }),
-    })),
-    milisegundos: campus.milisegundos,
-  },
 };
 
 // Encuesta: solo totales y porcentajes (nunca respuestas individuales). Sin el CSV, la lámina dice «en curso».
@@ -165,7 +128,7 @@ const encuesta = !resumen
   ? { hay: false, suficiente: false, validas: 0 }
   : !resumen.suficiente
     ? { hay: true, suficiente: false, validas: resumen.validas }
-    : { hay: true, ...resumen, distritos: resumen.distritos.slice(0, 4), entradas: resumen.entradas.slice(0, 3) };
+    : { hay: true, ...resumen, modosCampus: undefined, distritos: resumen.distritos.slice(0, 4), entradas: resumen.entradas.slice(0, 3) };
 
 const salida = path.join(import.meta.dirname, "datos.js");
 fs.writeFileSync(
@@ -175,5 +138,3 @@ fs.writeFileSync(
 );
 console.log(`datos.js: ${(fs.statSync(salida).size / 1024).toFixed(0)} KB`);
 console.log("viaje", v.salida, v.llegadaEstimada, v.directo ? "directo" : "con bajada", v.minutos, "lluvia", lluvia.recomendada.salida);
-console.log("H1", unico.minutosPerdidos, escalonado.minutosPerdidos, unico.exposicion, escalonado.exposicion, maxSat(unico), maxSat(escalonado));
-console.log("criticos", datos.campus.criticos.map((c) => `${c.nombre} ${c.minutosTotales}`).join("; "));

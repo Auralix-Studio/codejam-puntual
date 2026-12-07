@@ -47,7 +47,7 @@
     if (!E.suficiente) {
       const cuantas = E.hay ? `${E.validas} respuestas válidas por ahora: con menos de 5 no se muestran porcentajes.` : 'Los resultados se muestran aquí al cerrar la encuesta.';
       caja.innerHTML = `<div class="tarjeta ent" style="--d:500;grid-column:1/-1"><span class="ficha">EN CURSO</span><h3>Encuesta anónima en Google Forms</h3>
-        <p>Cómo llegan los estudiantes, a qué hora entran y salen, si llegan tarde y si aceptarían un horario escalonado. ${cuantas}</p></div>`;
+        <p>Cómo llegan los estudiantes, a qué hora entran y salen, si llegan tarde y qué cruces sienten peligrosos. ${cuantas}</p></div>`;
       return;
     }
     const max = Math.max(...E.modos.map((m) => m.pct), 1);

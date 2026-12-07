@@ -363,9 +363,7 @@ const iniciar = async (): Promise<void> => {
   actualizarOrigen(e);
   actualizarCerradas(e);
   e.vista.mostrarMarcas({ origen: e.origen });
-  // La portada enlaza a /app/#campus para abrir directamente la comparación de horarios.
-  if (location.hash === "#campus") cambiarPestana(e, true);
-  else await calcular(e);
+  await calcular(e);
 };
 
 void iniciar();
