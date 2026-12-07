@@ -1,13 +1,39 @@
-// Genera el informe IEEE de Puntual (CodeJAM) en Word.
+// Genera el informe de Puntual (CodeJAM) en Word, con normas APA 7 (trabajo de estudiante).
 // Ejecutar desde la carpeta docs:
 //   NODE_PATH="$APPDATA/npm/node_modules" node herramientas/generar_informe.cjs
 const fs = require("fs");
 const path = require("path");
-const f = require("./formato_ieee.cjs");
+const f = require("./formato_apa.cjs");
 const { d, T, FUENTE, TEXTO, m } = f;
 
 const RAIZ = path.resolve(__dirname, "..");
-const SALIDA = path.join(RAIZ, "CodeJAM_Puntual_Informe_IEEE.docx");
+const SALIDA = process.env.SALIDA_INFORME ?? path.join(RAIZ, "CodeJAM_Puntual_Informe_APA.docx");
+
+// --- Referencias APA 7: cita en el texto (Autor, año) y entrada de la lista ----------------
+// En el texto: [@clave] → (Autor, año); [@!clave] → Autor (año).
+const CATALOGO = {
+  correo: { cita: "Rojas Ferrer, 2025", ref: "Rojas Ferrer, G. (2025, 23 de octubre). Unos 1632 accidentes cobran 165 vidas en Junín en los primeros siete meses del año. *Diario Correo*. https://diariocorreo.pe/edicion/huancayo/unos-1632-accidentes-cobran-165-vidas-en-junin-en-los-primeros-siete-meses-del-ano-noticia/" },
+  pmus: { cita: "Perú Construye, 2026", ref: "Perú Construye. (2026, 14 de mayo). *Huancayo avanza en la construcción de su modelo de movilidad urbana sostenible con apoyo del MTC*. https://peruconstruye.net/2026/05/14/huancayo-construccion-movilidad-urbana-sostenible-mtc/" },
+  calmell: { cita: "Bonifacio Caso y Carrasco Bendezú, 2019", ref: "Bonifacio Caso, F., y Carrasco Bendezú, A. C. (2019). *Estudio de impacto vial y propuesta de mitigación en la Av. Calmell del Solar, debido a la apertura del Hospital Regional El Carmen y sede del Poder Judicial – Huancayo* [Tesis de bachiller, Universidad Continental]. Repositorio Institucional Continental. https://hdl.handle.net/20.500.12394/7477" },
+  dijkstra: { cita: "Dijkstra, 1959", ref: "Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. *Numerische Mathematik, 1*, 269–271." },
+  cormen: { cita: "Cormen et al., 2009", ref: "Cormen, T. H., Leiserson, C. E., Rivest, R. L., y Stein, C. (2009). *Introduction to algorithms* (3.ª ed.). MIT Press." },
+  wardrop: { cita: "Wardrop, 1952", ref: "Wardrop, J. G. (1952). Some theoretical aspects of road traffic research. *Proceedings of the Institution of Civil Engineers, 1*(3), 325–378." },
+  bpr: { cita: "Bureau of Public Roads, 1964", ref: "Bureau of Public Roads. (1964). *Traffic assignment manual*. U.S. Department of Commerce." },
+  braess: { cita: "Braess, 1968", ref: "Braess, D. (1968). Über ein Paradoxon aus der Verkehrsplanung. *Unternehmensforschung, 12*, 258–268." },
+  roughgarden: { cita: "Roughgarden, 2005", ref: "Roughgarden, T. (2005). *Selfish routing and the price of anarchy*. MIT Press." },
+  googlemaps: { cita: "Google, 2026", ref: "Google. (2026). *Discover helpful features in Google Maps*. Ayuda de Google Maps. Recuperado el 19 de noviembre de 2026, de https://support.google.com/maps/answer/6291839" },
+  independencia: { cita: "Condor Buitron y Taipe Paucar, 2025", ref: "Condor Buitron, A., y Taipe Paucar, R. (2025). *Mejoramiento del tránsito vehicular y nivel de servicio en la Av. Independencia - carretera central margen derecha, tramo Av. Evitamiento e intersección con Av. Coronel Parra, Junín - 2024* [Tesis, Universidad Continental]. Repositorio Institucional Continental. https://hdl.handle.net/20.500.12394/17698" },
+  aljassmi: { cita: "Al Jassmi y Ochieng, 2015", ref: "Al Jassmi, A., y Ochieng, M. (2015). Quantifying the benefits of peak spreading as a sustainable solution to addressing traffic congestion within the Al Ain private school zone in Abu Dhabi, United Arab Emirates. En *Urban Transport XXI* (WIT Transactions on The Built Environment, Vol. 146, pp. 39–51). WIT Press. https://doi.org/10.2495/UT150041" },
+  he2022: { cita: "He et al., 2022", ref: "He, D., Liu, Y., Zhong, Q., y Wang, D. Z. W. (2022). On the morning commute problem in a Y-shaped network with individual and household travelers. *Transportation Science, 56*(4), 848–876. https://doi.org/10.1287/trsc.2021.1117" },
+  osm: { cita: "OpenStreetMap contributors, 2026", ref: "OpenStreetMap contributors. (2026). *OpenStreetMap* [Base de datos, licencia ODbL]. Recuperado el 18 de noviembre de 2026, de https://www.openstreetmap.org" },
+  sharir: { cita: "Sharir, 1981", ref: "Sharir, M. (1981). A strong-connectivity algorithm and its applications in data flow analysis. *Computers & Mathematics with Applications, 7*(1), 67–72." },
+  ley29733: { cita: "Ley N.° 29733, 2011", ref: "Ley N.° 29733. Ley de Protección de Datos Personales. (2011, 3 de julio). *Diario Oficial El Peruano*." },
+  hyndman: { cita: "Hyndman y Fan, 1996", ref: "Hyndman, R. J., y Fan, Y. (1996). Sample quantiles in statistical packages. *The American Statistician, 50*(4), 361–365." },
+  sqlite: { cita: "Hipp, 2026", ref: "Hipp, D. R. (2026). *SQLite* (Versión 3.54.1) [Software]. https://sqlite.org" },
+  nodejs: { cita: "OpenJS Foundation, 2026", ref: "OpenJS Foundation. (2026). *Node.js v22 documentation: SQLite*. Recuperado el 1 de diciembre de 2026, de https://nodejs.org/docs/latest-v22.x/api/sqlite.html" },
+  typescript: { cita: "Microsoft, 2026", ref: "Microsoft. (2026). *TypeScript documentation*. Recuperado el 1 de diciembre de 2026, de https://www.typescriptlang.org/docs/" },
+};
+f.usarCatalogo(CATALOGO);
 const C = d.AlignmentType.CENTER;
 const P = (texto, op) => f.parrafo(texto, op);
 const V = (texto) => f.vineta(texto);
@@ -17,18 +43,17 @@ const N = (texto, lista) => f.vineta(texto, { numerada: true, lista });
 // El orden de estas listas es el orden de aparición; el texto las cita con FIG() y TAB().
 const ORDEN_FIGURAS = ["mapa", "actores", "proceso", "flujo", "er", "arquitectura"];
 const ORDEN_TABLAS = [
-  "poblacion", "causas", "etica", "variables", "parametros", "eps", "restricciones",
+  "poblacion", "causas", "etica", "variables", "parametros", "eps", "consultas", "restricciones",
   "componentes", "casos", "resultados", "roles", "plan", "previos", "declaracion",
-  "matriz", "bitacora", "csv", "defensa",
+  "matriz", "bitacora", "csv",
 ];
-const ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI", "XVII", "XVIII", "XIX", "XX"];
-const FIG = (id) => `Fig. ${ORDEN_FIGURAS.indexOf(id) + 1}`;
-const TAB = (id) => `Tabla ${ROMANOS[ORDEN_TABLAS.indexOf(id)]}`;
+const FIG = (id) => `Figura ${ORDEN_FIGURAS.indexOf(id) + 1}`;
+const TAB = (id) => `Tabla ${ORDEN_TABLAS.indexOf(id) + 1}`;
 
 let figurasPuestas = 0;
-function figura(id, anchoCss, altoCss, leyenda) {
+function figura(id, anchoCss, altoCss, titulo, nota) {
   if (ORDEN_FIGURAS[figurasPuestas++] !== id) throw new Error(`Figura fuera de orden: ${id}`);
-  return f.figura(path.join(RAIZ, "figuras", `${id}.png`), anchoCss, altoCss, leyenda);
+  return f.figura(path.join(RAIZ, "figuras", `${id}.png`), anchoCss, altoCss, titulo, nota);
 }
 let tablasPuestas = 0;
 function tabla(id, ...args) {
@@ -39,83 +64,45 @@ function tabla(id, ...args) {
 // ================================================================================
 // Encabezado (una columna)
 // ================================================================================
+const TITULO = "Puntual: hora de salida, transbordo óptimo y simulación colectiva de llegadas para una movilidad segura en Huancayo";
+const C_ = (texto, op = {}) =>
+  new d.Paragraph({
+    alignment: C,
+    spacing: { before: op.antes ?? 0, after: 0, line: f.DOBLE },
+    children: [new d.TextRun({ text: texto, font: FUENTE, size: T.cuerpo, bold: op.negrita })],
+  });
+
+// ================================================================================
+// Portada APA 7 (trabajo de estudiante): título en negrita, autores, institución, curso y fecha
+// ================================================================================
 const encabezado = [
-  new d.Paragraph({
-    alignment: C,
-    spacing: { before: 0, after: 200 },
-    children: [
-      new d.TextRun({
-        text: "Puntual: hora de salida, transbordo óptimo y simulación colectiva de llegadas para una movilidad segura en Huancayo",
-        font: FUENTE,
-        size: T.titulo,
-      }),
-    ],
-  }),
-  new d.Paragraph({
-    alignment: C,
-    spacing: { after: 40 },
-    children: [
-      new d.TextRun({
-        text: "Alessandro Villogas Gaspar (U01025B),  Maricielo Sarai Cerrón Villar (U03322B),  Jhonstyn Vega Muñoz (U01024A)",
-        font: FUENTE,
-        size: T.autor,
-      }),
-    ],
-  }),
-  new d.Paragraph({
-    alignment: C,
-    spacing: { after: 20 },
-    children: [
-      new d.TextRun({
-        text: "Escuela Profesional de Ingeniería de Sistemas y Computación, Universidad Peruana Los Andes, Huancayo, Perú",
-        font: FUENTE,
-        size: T.cuerpo,
-        italics: true,
-      }),
-    ],
-  }),
-  new d.Paragraph({
-    alignment: C,
-    spacing: { after: 280 },
-    children: [
-      new d.TextRun({
-        text: "Equipo CodeJAM  ·  III Hackathon en Ingeniería de Sistemas y Computación 2026  ·  Track 1: Soluciones algorítmicas",
-        font: FUENTE,
-        size: T.cuerpo,
-      }),
-    ],
-  }),
+  C_(TITULO, { negrita: true, antes: 2400 }),
+  C_(""),
+  C_("Alessandro Villogas Gaspar (U01025B), Maricielo Sarai Cerrón Villar (U03322B) y Jhonstyn Vega Muñoz (U01024A)"),
+  C_("Escuela Profesional de Ingeniería de Sistemas y Computación, Universidad Peruana Los Andes"),
+  C_("III Hackathon en Ingeniería de Sistemas y Computación 2026, Track 1: Soluciones algorítmicas"),
+  C_("Equipo CodeJAM"),
+  C_("7 de diciembre de 2026"),
 ];
 
 // ================================================================================
-// Cuerpo (dos columnas)
+// Cuerpo
 // ================================================================================
 const cuerpo = [];
 const agregar = (...elementos) => elementos.flat().forEach((e) => cuerpo.push(e));
 
 agregar(
+  f.seccion("Resumen", { nuevaPagina: true }),
+  P("Los estudiantes que viajan a la Ciudad Universitaria de la Universidad Peruana Los Andes (UPLA), en Huancayo, conocen su horario pero no saben a qué hora salir: el tiempo de viaje cambia con la hora punta, la lluvia y los desvíos, y la coincidencia de horarios de entrada concentra vehículos y peatones en los mismos tramos. Este trabajo presenta Puntual, una solución algorítmica con dos capas. Puntual Personal calcula la hora de salida más tardía que llega a tiempo con un margen del percentil 80 que se aprende de los viajes de cada estudiante, la ruta y el punto óptimo para bajar del vehículo y continuar a pie, mediante el algoritmo de Dijkstra sobre un grafo vehicular dirigido y un grafo peatonal construidos con datos de OpenStreetMap. Puntual Campus simula la llegada de N estudiantes con asignación incremental y la función de demora BPR para identificar puntos críticos y comparar un horario de entrada único con uno escalonado; con una población simulada de 1500 estudiantes, el escalonado reduce un 33 % los minutos-vehículo perdidos por congestión y un 20 % la exposición de los peatones en los cruces. Ambas capas están implementadas en TypeScript sobre Node.js, con un servidor local, una base de datos SQLite y una interfaz web que dibuja el mapa en SVG y funciona sin internet, y superan 101 pruebas automáticas.", { sinSangria: true }),
   new d.Paragraph({
-    alignment: d.AlignmentType.JUSTIFIED,
-    spacing: { after: 100 },
+    indent: { firstLine: f.SANGRIA },
+    spacing: { before: 0, after: 0, line: f.DOBLE },
     children: [
-      new d.TextRun({ text: "Resumen", font: FUENTE, size: T.resumen, bold: true, italics: true }),
-      new d.TextRun({ text: "—", font: FUENTE, size: T.resumen, bold: true }),
-      ...f.runs(
-        "Los estudiantes que viajan a la Ciudad Universitaria de la Universidad Peruana Los Andes (UPLA), en Huancayo, conocen su horario pero no saben a qué hora salir: el tiempo de viaje cambia con la hora punta, la lluvia y los desvíos, y la coincidencia de horarios de entrada concentra vehículos y peatones en los mismos tramos. Este trabajo presenta Puntual, una solución algorítmica con dos capas. Puntual Personal calcula la hora de salida más tardía que llega a tiempo con un margen del percentil 80 que se aprende de los viajes de cada estudiante, la ruta y el punto óptimo para bajar del vehículo y continuar a pie, mediante el algoritmo de Dijkstra sobre un grafo vehicular dirigido y un grafo peatonal construidos con datos de OpenStreetMap y, en combi, sobre el recorrido de cada línea. Puntual Campus simula la llegada de N estudiantes con asignación incremental y la función de demora BPR para identificar puntos críticos y comparar un horario de entrada único con uno escalonado; con una población simulada de 1500 estudiantes, el escalonado reduce un 33 % los minutos-vehículo perdidos por congestión y un 20 % la exposición de los peatones en los cruces. Ambas capas están implementadas en TypeScript sobre Node.js, con un servidor local, una base de datos SQLite y una interfaz web que dibuja el mapa en SVG y funciona sin internet, y superan 101 pruebas automáticas.",
-        { size: T.resumen, bold: true }
-      ),
-    ],
-  }),
-  new d.Paragraph({
-    alignment: d.AlignmentType.JUSTIFIED,
-    spacing: { after: 160 },
-    children: [
-      new d.TextRun({ text: "Palabras clave", font: FUENTE, size: T.resumen, bold: true, italics: true }),
+      new d.TextRun({ text: "Palabras clave: ", font: FUENTE, size: T.cuerpo, italics: true }),
       new d.TextRun({
-        text: "—algoritmo de Dijkstra, asignación de tráfico, Huancayo, movilidad urbana, predicción de tiempos de viaje, seguridad vial.",
+        text: "algoritmo de Dijkstra, asignación de tráfico, Huancayo, movilidad urbana, predicción de tiempos de viaje, seguridad vial",
         font: FUENTE,
-        size: T.resumen,
-        bold: true,
+        size: T.cuerpo,
       }),
     ],
   })
@@ -123,7 +110,7 @@ agregar(
 
 // --- I. Introducción -----------------------------------------------------------------
 agregar(
-  f.seccion("Introducción"),
+  f.seccion(TITULO, { nuevaPagina: true }),
   P(
     "Huancayo concentra buena parte de los siniestros de tránsito de la región Junín. Entre enero y julio de 2025 se registraron 1632 accidentes de tránsito en la región, con 165 fallecidos y 1532 heridos, y el casco urbano de Huancayo concentró el 51 % de los casos, según el Consejo Regional de Seguridad Vial con datos de la Policía Nacional [@correo]. La ciudad formula su Plan de Movilidad Urbana Sostenible con apoyo del Ministerio de Transportes y Comunicaciones [@pmus], y estudios locales evalúan el impacto vial de nuevos equipamientos y el nivel de servicio de sus avenidas [@calmell]."
   ),
@@ -153,7 +140,7 @@ agregar(
   ),
   f.subseccion("Asignación de tráfico y efecto colectivo"),
   P(
-    "Wardrop formuló el principio de que, en equilibrio, ningún conductor puede reducir su tiempo cambiando de ruta [@wardrop]. La función de la Bureau of Public Roads (BPR) modela cómo el tiempo de un tramo crece con su volumen respecto de su capacidad [@bpr]. Braess mostró que, cuando cada conductor elige solo por su beneficio, agregar una vía a la red puede aumentar el tiempo de todos [@braess], y la teoría del enrutamiento egoísta cuantifica esa pérdida como el precio de la anarquía [@roughgarden]. Puntual Campus parte de esta idea: si todos los estudiantes reciben la misma recomendación individual, coinciden en el mismo cuello de botella."
+    "[@!wardrop] formuló el principio de que, en equilibrio, ningún conductor puede reducir su tiempo cambiando de ruta. La función de la Bureau of Public Roads (BPR) modela cómo el tiempo de un tramo crece con su volumen respecto de su capacidad [@bpr]. [@!braess] mostró que, cuando cada conductor elige solo por su beneficio, agregar una vía a la red puede aumentar el tiempo de todos, y la teoría del enrutamiento egoísta cuantifica esa pérdida como el precio de la anarquía [@roughgarden]. Puntual Campus parte de esta idea: si todos los estudiantes reciben la misma recomendación individual, coinciden en el mismo cuello de botella."
   ),
   f.subseccion("Aplicaciones de navegación"),
   P(
@@ -193,9 +180,9 @@ agregar(
   f.seccion("Contexto, actores y ética"),
   f.subseccion("Área de estudio"),
   P(
-    `El sector abarca unos 9,6 km de oeste a este por 8,0 km de norte a sur, entre el centro de Huancayo y la Ciudad Universitaria de la UPLA (${FIG("mapa")}). La red vial se descargó de OpenStreetMap [@osm] y se simplificó en 6645 nodos y 9668 tramos, cortando cada calle en sus intersecciones. Para ubicar a un usuario en el grafo vehicular solo se usan nodos de su componente fuertemente conexa más grande (algoritmo de Kosaraju-Sharir [@sharir]), de modo que nadie quede en una calle de un solo sentido sin salida. Las escaleras se toman de la etiqueta highway=steps y la superficie, de surface; los tramos sin ese dato se suponen pavimentados. Los paraderos y estacionamientos que sí registra OpenStreetMap se usan como puntos de bajada posibles del taxi, y los estacionamientos, del auto; en la base de datos los paraderos se guardan solo por línea de combi (linea_parada). OpenStreetMap no registra las rutas de combi del sector, por lo que el equipo mapea en campo una o dos líneas reales, con sus paraderos y su frecuencia medida: en campo, la app Puntual Bitácora registra con el GPS los puntos de paso y los paraderos, y el servidor completa el recorrido con el camino vehicular más corto entre ellos y ubica cada paradero en el nodo más cercano del recorrido. La herramienta de mapeo está implementada y probada; mientras no haya líneas reales cargadas, la interfaz no ofrece la combi.`
+    `El sector abarca unos 9,6 km de oeste a este por 8,0 km de norte a sur, entre el centro de Huancayo y la Ciudad Universitaria de la UPLA (${FIG("mapa")}). La red vial se descargó de OpenStreetMap [@osm] y se simplificó en 6645 nodos y 9668 tramos, cortando cada calle en sus intersecciones. Para ubicar a un usuario en el grafo vehicular solo se usan nodos de su componente fuertemente conexa más grande (algoritmo de Kosaraju-Sharir [@sharir]), de modo que nadie quede en una calle de un solo sentido sin salida. Las escaleras se toman de la etiqueta highway=steps y la superficie, de surface; los tramos sin ese dato se suponen pavimentados. Los paraderos y estacionamientos que sí registra OpenStreetMap se usan como puntos de bajada posibles del taxi, y los estacionamientos, del auto; en la base de datos los paraderos se guardan solo por línea de combi (linea_parada). OpenStreetMap no registra las rutas de combi del sector. La herramienta para mapearlas está implementada y probada: en campo, la app Puntual Bitácora registra con el GPS los puntos de paso y los paraderos, y el servidor completa el recorrido con el camino vehicular más corto entre ellos y ubica cada paradero en el nodo más cercano. El mapeo en campo de las líneas queda como trabajo futuro; mientras no haya líneas cargadas, la interfaz no ofrece la combi.`
   ),
-  figura("mapa", 500, 596, "Red vial del sector de estudio, generada con un script en TypeScript a partir de OpenStreetMap: vías principales (negro), vías locales (gris), pasajes peatonales (punteado), la UPLA como destino y otras universidades cercanas."),
+  figura("mapa", 500, 596, "Red vial del sector de estudio", "Generada con un script en TypeScript a partir de OpenStreetMap: vías principales (negro), vías locales (gris), pasajes peatonales (punteado), la UPLA como destino y otras universidades cercanas. Datos de OpenStreetMap contributors (2026), licencia ODbL."),
   f.subseccion("Población de estudio y datos"),
   P(
     `Los datos de viajes reales provienen de la bitácora de viajes de los integrantes, registrada en el teléfono con la app Puntual Bitácora (Flutter, funciona sin internet), que graba con GPS el recorrido de la casa a la universidad y lo divide en tramos a pie, de espera y en vehículo, y de una encuesta anónima en Google Forms a estudiantes de la UPLA. La encuesta pregunta la zona de origen, el horario, el medio de transporte, la hora de salida y la duración del viaje, las tardanzas y su causa, el lugar de bajada y los cruces percibidos como inseguros; su instrumento y el texto de consentimiento se entregan como documento aparte. Hubo dos versiones: la primera, de 11 preguntas, y la segunda, de 36, que separa combi, bus, colectivo y mototaxi; se analizan por separado. Las respuestas se resumen solo en totales con \`npm run encuesta\`. Para la simulación, el colectivo y el mototaxi se cuentan con el taxi, porque cada unidad lleva a pocas personas y suma un vehículo en la puerta, y la moto con el auto. Hasta contar con la encuesta, Puntual Campus usa una población simulada cuyos parámetros son supuestos declarados, no mediciones (${TAB("poblacion")}). El resumen ya calcula con la encuesta la mezcla de modos y los horarios, que reemplazarán a los supuestos; el número de estudiantes por horario se solicita a la universidad, y la ocupación y el tráfico de fondo siguen siendo supuestos.`
@@ -220,7 +207,7 @@ agregar(
   P(
     `La ${FIG("actores")} muestra lo que cada actor aporta y lo que recibe. El estudiante es el usuario directo; la universidad, la municipalidad y la Policía Nacional usan la capa colectiva, porque pueden evaluar horarios, cierres y cruces antes de actuar.`
   ),
-  figura("actores", 500, 420, "Mapa de actores de Puntual: lo que cada actor aporta (negro) y lo que recibe (azul). La línea punteada indica fuentes de datos abiertos."),
+  figura("actores", 500, 420, "Mapa de actores de Puntual", "Lo que cada actor aporta (negro) y lo que recibe (azul). La línea punteada indica fuentes de datos abiertos."),
   f.subseccion("Análisis de causas"),
   P(`La ${TAB("causas")} resume las causas del problema, sus efectos y cómo responde Puntual a cada una.`),
   tabla(
@@ -240,7 +227,7 @@ agregar(
   P(
     `Hoy cada estudiante decide solo y por costumbre. Con Puntual la decisión usa la red real, el clima y los cierres; cada viaje registrado ajusta el margen de puntualidad, y los datos agregados permiten a la universidad evaluar horarios escalonados (${FIG("proceso")}).`
   ),
-  figura("proceso", 500, 440, "Proceso actual y proceso propuesto con Puntual, con el ciclo de calibración del margen."),
+  figura("proceso", 500, 440, "Proceso actual y proceso propuesto con Puntual", "Incluye el ciclo de calibración del margen de puntualidad."),
   f.subseccion("Recursos, sostenibilidad y gobierno de datos"),
   P(
     "Puntual no requiere licencias ni servidores en la nube: basta una laptop con Node.js, que es gratuito. Para sostenerse después del evento, cada dato tiene un responsable: el equipo mantiene la red y la revisa cada semestre; la municipalidad informa cierres y obras; la Policía Nacional o los reportes de los estudiantes marcan tramos riesgosos (evento_vial de tipo riesgo); y la dirección académica de la UPLA entrega los horarios de entrada por facultad. La adopción propuesta es un piloto con una facultad: se simula su horario actual frente a uno escalonado, se consulta a sus estudiantes y la universidad decide con esos resultados."
@@ -404,7 +391,7 @@ agregar(
   P(
     `La ${FIG("flujo")} resume el cálculo. La búsqueda recorre los minutos desde H hacia atrás hasta H − 120, y la primera salida que cumple (5) es la más tardía. Como los factores (1) y el riesgo de los pasajes cambian por franjas de 15 minutos, cada franja se calcula una sola vez y el resultado se guarda: una búsqueda peatonal desde el destino, que da el tiempo a pie desde todos los puntos de bajada a la vez porque caminar es simétrico, y una búsqueda vehicular desde el origen (o un recorrido de la línea de combi). En la ventana hay como máximo nueve franjas; la prueba en la red real lo comprueba. Si ninguna salida llega a tiempo o no existe ruta, Puntual lo informa. Al final repite el cálculo sin lluvia ni cierres para obtener la salida habitual; si la recomendada es 5 minutos o más temprana, muestra un aviso con la causa.`
   ),
-  figura("flujo", 500, 800, "Diagrama de flujo del cálculo de la hora de salida, con resultados guardados por franja, caso sin solución y aviso."),
+  figura("flujo", 500, 800, "Diagrama de flujo del cálculo de la hora de salida", "Con resultados guardados por franja, caso sin solución y aviso."),
   f.subseccion("Puntual Campus"),
   P(
     "Esta capa está implementada en `campus.ts` y probada (casos C1 a C5). Todos los estudiantes van al mismo destino U, así que no hace falta un Dijkstra por estudiante. Sobre el grafo vehicular invertido se lanza una sola búsqueda cuyos orígenes son los puntos de bajada, cada uno con costo inicial C_{tr}(p) + C_{pie}(p, U); el resultado da, para cada nodo, el mejor costo hasta U y el punto de bajada que conviene. Los estudiantes que van a pie siguen el árbol de la búsqueda peatonal desde U. Los de combi viajan en unidades que circulan de todos modos con su frecuencia, ya incluidas en el tráfico de fondo, así que no agregan vehículos: solo agregan peatones desde su paradero de bajada. La congestión depende del sentido de circulación, así que cada sentido de un tramo lleva su propio volumen y su propio tiempo. La asignación se hace en K = 4 grupos: después de cada grupo se actualiza el tiempo de los tramos con (7), así que los grupos siguientes evitan lo ya saturado (Algoritmo 2). La asignación incremental aproxima el equilibrio de Wardrop [@wardrop], sin garantizarlo."
@@ -449,7 +436,13 @@ agregar(
 );
 
 // --- VII. Modelo de datos ----------------------------------------------------------------------
-const consultas = fs.readFileSync(path.join(RAIZ, "..", "bd", "consultas.sql"), "utf8").replace(/\r/g, "").trim().split("\n");
+const sqlConsultas = fs.readFileSync(path.join(RAIZ, "..", "bd", "consultas.sql"), "utf8").replace(/\r/g, "");
+// Extrae una consulta del archivo (el bloque que empieza con «-- Qn.»), sin sus comentarios.
+const consulta = (id) => {
+  const bloque = sqlConsultas.split(/\n\s*\n/).find((b) => b.startsWith("-- " + id + "."));
+  if (!bloque) throw new Error("No está la consulta " + id);
+  return bloque.split("\n").filter((l) => !l.startsWith("--"));
+};
 agregar(
   f.seccion("Modelo de datos"),
   f.subseccion("Requerimientos"),
@@ -460,9 +453,9 @@ agregar(
   V("Guardar los escenarios simulados, sus franjas y los resultados por tramo y por cruce."),
   f.subseccion("Modelo lógico"),
   P(
-    `La ${FIG("er")} muestra las 15 entidades y sus relaciones. Todas tienen clave primaria; \`linea_parada\`, \`escenario_franja\` y las tablas de resultados usan claves compuestas, de modo que cada franja del escenario escalonado se guarda por separado y cada tramo de un viaje grabado con GPS (\`viaje_tramo\`) se identifica por el viaje y su orden. Las claves foráneas impiden, por ejemplo, registrar un viaje de una clase inexistente, y las restricciones CHECK validan dominios como la lluvia, el perfil, el formato de las horas o que la llegada sea posterior a la salida, y un disparador impide que las fracciones de un escenario sumen más de 1. El esquema completo está en el Apéndice C.`
+    `La ${FIG("er")} muestra las 15 entidades y sus relaciones. Todas tienen clave primaria; \`linea_parada\`, \`escenario_franja\` y las tablas de resultados usan claves compuestas, de modo que cada franja del escenario escalonado se guarda por separado y cada tramo de un viaje grabado con GPS (\`viaje_tramo\`) se identifica por el viaje y su orden. Las claves foráneas impiden, por ejemplo, registrar un viaje de una clase inexistente, y las restricciones CHECK validan dominios como la lluvia, el perfil, el formato de las horas o que la llegada sea posterior a la salida, y un disparador impide que las fracciones de un escenario sumen más de 1. El esquema completo está en el repositorio, en \`bd/esquema.sql\`.`
   ),
-  figura("er", 510, 700, "Modelo entidad-relación de Puntual. Dos barras: uno y solo uno; barra y círculo: cero o uno; tridente: muchos. Entre nodo y tramo hay dos relaciones (origen y destino)."),
+  figura("er", 510, 700, "Modelo entidad-relación de Puntual", "Dos barras: uno y solo uno; barra y círculo: cero o uno; tridente: muchos. Entre nodo y tramo hay dos relaciones (origen y destino)."),
   f.subseccion("Implementación"),
   P(
     "La base de datos es SQLite [@sqlite], que se usa con el módulo `node:sqlite` incluido en Node.js [@nodejs]: el motor oficial viene dentro del entorno de ejecución, sin servidor de base de datos ni dependencias externas, y la base completa es un solo archivo, `puntual.db`. El esquema activa las claves foráneas con `PRAGMA foreign_keys = ON`, y los valores se pasan siempre como parámetros, nunca concatenados en el SQL, lo que evita la inyección SQL (Listado 1)."
@@ -479,8 +472,26 @@ agregar(
     "const filas = bd.prepare(consultaSql(\"Q5\")).all();",
   ]),
   f.subseccion("Consultas"),
-  P("El Listado 2 contiene las consultas que producen la información de la solución: las razones de un estudiante con las que prediccion.ts calcula su percentil 80 (Q1); la puntualidad en el conjunto de prueba, donde un viaje cuenta como a tiempo con Puntual si el estudiante, al salir a la hora recomendada H − (q·T_{est} + B), habría llegado antes de H (Q2); el efecto de la lluvia (Q3); los tramos saturados (Q4); la comparación de escenarios (Q5); los cierres activos (Q6); los paraderos de una línea (Q7); el tiempo promedio por tipo de tramo de los viajes grabados con GPS, a pie, esperando y en cada vehículo (Q8); el punto donde el estudiante bajó realmente frente al que recomendaba Puntual (Q9); y el borrado de los datos de un estudiante (B1).", { despues: 40 }),
-  f.codigo("**Listado 2.** consultas.sql", consultas, { tam: 13 }),
+  P("Las consultas están en `bd/consultas.sql` y producen la información de la solución (" + TAB("consultas") + "). En Q2, un viaje cuenta como a tiempo con Puntual si el estudiante, al salir a la hora recomendada H − (q·T_{est} + B), habría llegado antes de H. El Listado 2 muestra dos de ellas."),
+  tabla(
+    "consultas",
+    "Consultas SQL de Puntual",
+    ["ID", "Qué responde", "Quién la usa"],
+    [
+      ["Q1", "Razones tiempo real / estimado de un estudiante, en orden temporal", "prediccion.ts (percentil 80)"],
+      ["Q2", "Porcentaje de llegadas a tiempo con Puntual, con el cálculo básico y con la hora habitual", "Validación"],
+      ["Q3", "Tiempo real promedio según la lluvia", "Calibración del factor F_{c}"],
+      ["Q4", "Diez tramos más saturados de un escenario y franja", "Campus, mapa de saturación"],
+      ["Q5", "Minutos-vehículo perdidos y exposición total por escenario", "Campus, comparación de horarios"],
+      ["Q6", "Calles cerradas en una fecha y hora", "Plan de salida"],
+      ["Q7", "Paraderos de una línea en orden de recorrido", "Transbordo en combi (trabajo futuro)"],
+      ["Q8", "Minutos y metros promedio por tipo de tramo (a pie, espera, vehículo)", "Bitácora con GPS"],
+      ["Q9", "Dónde bajó el estudiante frente a dónde recomendaba Puntual", "Validación del transbordo"],
+      ["B1", "Borra a un estudiante con sus clases y viajes (en cascada)", "Derecho de cancelación (Ley 29733)"],
+    ],
+    [500, 2900, 1621]
+  ),
+  f.codigo("**Listado 2.** Consultas Q1 y Q5 (bd/consultas.sql)", ["-- Q1", ...consulta("Q1"), "", "-- Q5", ...consulta("Q5")]),
   f.subseccion("Verificación del esquema"),
   P(
     `El esquema y las consultas se ejecutaron con \`node:sqlite\` (script \`bd/probar_sql.ts\`) sobre una base en memoria con datos de ejemplo cuyos resultados se calcularon antes a mano. Q1 devolvió las razones 1,100 y 1,175 (33/30 y 47/40); Q2, 100 %, 0 % y 50 %; Q5, 996 y 815 minutos-vehículo para el escenario único y el escalonado; Q8, con un viaje de cuatro tramos, 6,5 min y 450 m en promedio a pie, 3 min de espera y 17 min en combi; Q9, el nodo donde bajó y el que recomendaba Puntual; y B1 borró en cascada la clase, los dos viajes y sus cuatro tramos. Todos coinciden con lo esperado. La ${TAB("restricciones")} muestra que el motor rechaza las filas inválidas.`
@@ -513,7 +524,7 @@ agregar(
   P(
     `Puntual es una aplicación cliente-servidor que se ejecuta en una sola laptop con Windows (${FIG("arquitectura")}). Un servidor local escrito en TypeScript sobre Node.js 22, solo con el módulo \`node:http\`, carga la red, ejecuta los algoritmos del núcleo y expone una API HTTP local: \`GET /api/mapa\` entrega la red para dibujarla, \`POST /api/plan\` valida el pedido y devuelve la hora de salida, la ruta, el punto de bajada, el aviso y la comparación entre perfiles, y \`GET /api/campus\` simula los escenarios, los guarda en \`puntual.db\` con \`node:sqlite\` y devuelve la comparación (Q5), los tramos saturados (Q4), los cruces con más exposición y los puntos críticos. La interfaz es una aplicación web en TypeScript, construida con Vite, que dibuja el mapa en SVG y que el mismo servidor entrega. Se abre en el navegador de la laptop o, conectado a la misma red Wi-Fi, en el celular del estudiante, con la dirección que el servidor muestra al iniciar; ninguno de los dos necesita internet. Los viajes reales llegan desde la app Puntual Bitácora como archivos JSON que \`npm run bitacora\` revisa y guarda en \`puntual.db\`. La lluvia se elige en la interfaz; la carga del horario de la universidad está en desarrollo y lleva un asterisco en la figura.`
   ),
-  figura("arquitectura", 500, 560, "Arquitectura e infraestructura de Puntual: componentes físicos (laptop, router Wi-Fi, celular y proyector), lógicos (Node.js, servidor, núcleo, interfaz web y base de datos) y servicios externos opcionales."),
+  figura("arquitectura", 500, 560, "Arquitectura e infraestructura de Puntual", "Componentes físicos (laptop, router Wi-Fi, celular y proyector), lógicos (Node.js, servidor, núcleo, interfaz web y base de datos) y servicios externos opcionales."),
   P(
     `La ${TAB("componentes")} lista los componentes. Una laptop de 8 GB basta para la red del sector (6645 nodos y 9668 tramos): medido con \`npm run medir\` en una laptop del equipo, leer y preparar la red toma unos 35 ms, tres búsquedas de Dijkstra sobre toda la red unos 9 ms, dos planes de salida completos unos 41 ms, y el proceso ocupa unos 79 MB de memoria. Para Campus, preparar la red y las 546 zonas toma unos 0,3 s, cada escenario de 1500 estudiantes entre 50 y 65 ms y los diez cierres de los puntos críticos unos 50 ms; la primera respuesta de \`/api/campus\`, que además escribe en la base, tarda menos de un segundo. Se guarda una copia de puntual.db en el repositorio de datos del equipo después de cada sesión de registro.`,
     { despues: 40 }
@@ -534,7 +545,7 @@ agregar(
       ["puntual.db", "Datos", "Base de datos SQLite (15 tablas): red, resultados de Campus y viajes de la bitácora"],
       ["red.json y archivos de la bitácora (JSON); horario.csv (en desarrollo)", "Datos", "Entradas del programa (la población simulada se genera con semilla fija)"],
       ["Internet (Wi-Fi o datos móviles)", "Externo", "Acceso opcional al repositorio"],
-      ["Repositorio Git", "Externo", "Código, commits por autor y README"],
+      ["Repositorio Git", "Externo", "Código, commits por módulo con coautores y README"],
       ["App Puntual Bitácora (Flutter, Android)", "Lógico", "Graba el recorrido con GPS (también con la pantalla apagada), detecta tramos a pie, de espera y en vehículo, y registra aprendizaje y líneas de combi sin internet; exporta un JSON"],
       ["Google Forms", "Externo", "Encuesta anónima con consentimiento"],
       ["OpenStreetMap", "Externo", "Fuente de red.json (descarga previa)"],
@@ -574,7 +585,7 @@ agregar(
       ["I1", "Plan por la API en la red real", "Salida antes de H; un cierre obliga a otra ruta; aviso con sus causas", "Correcto"],
       ["I2", "13 pedidos inválidos a la API", "Respuesta 400 con mensaje en español", "Correcto"],
       ["I3", "GET /api/campus", "Compara escenarios y marca la población como simulada", "Correcto"],
-      ["D1", "Consultas con datos de ejemplo", "Valores calculados a mano", "Correcto (Sec. VII-E)"],
+      ["D1", "Consultas con datos de ejemplo", "Valores calculados a mano", "Correcto (ver Verificación del esquema)"],
       ["D2", "Filas inválidas", "SQLite las rechaza", `Correcto (${TAB("restricciones")})`],
       ["D3", "Resultados de Campus en puntual.db", "Q5 da los mismos minutos perdidos que la simulación; Q4 ordena", "Correcto"],
       ["V1", "Archivo de la app con errores (sin consentimiento, hora o clase inválida, combi sin línea)", "Se rechaza antes de tocar la base, con la causa", "Correcto"],
@@ -609,7 +620,7 @@ agregar(
     [1700, 1100, 1121, 1100]
   ),
   P(
-    "**Evidencia preliminar.** El esquema y las consultas ya se verificaron con datos de ejemplo (Sec. VII). El Dijkstra en TypeScript se comparó con una implementación de referencia en Python (heapq) sobre la red real: desde tres orígenes alcanzó 5982 nodos y las distancias coincidieron en todos, con diferencia 0; además coincidió con Bellman-Ford en 100 pares de un grafo aleatorio de 300 nodos (A2). Como ejemplo de salida del modelo, que no es una medición: para un viaje en taxi del centro de Huancayo a la UPLA con entrada a las 7:00, sin historial y sin lluvia, Puntual recomienda salir a las 6:40 con un viaje estimado de 12,2 min; con lluvia intensa, a las 6:36."
+    "**Evidencia preliminar.** El esquema y las consultas ya se verificaron con datos de ejemplo (ver Modelo de datos). El Dijkstra en TypeScript se comparó con una implementación de referencia en Python (heapq) sobre la red real: desde tres orígenes alcanzó 5982 nodos y las distancias coincidieron en todos, con diferencia 0; además coincidió con Bellman-Ford en 100 pares de un grafo aleatorio de 300 nodos (A2). Como ejemplo de salida del modelo, que no es una medición: para un viaje en taxi del centro de Huancayo a la UPLA con entrada a las 7:00, sin historial y sin lluvia, Puntual recomienda salir a las 6:40 con un viaje estimado de 12,2 min; con lluvia intensa, a las 6:36."
   ),
   P(
     `**Resultado de Campus con la población simulada.** Los valores salen del modelo con los supuestos de la ${TAB("poblacion")}, no de mediciones. En la ventana de 7:00 a 7:30, con 1500 estudiantes, el horario único pierde 7571 minutos-vehículo por congestión y el escalonado 5083, un 33 % menos (Q5); la exposición total de los cruces baja de 9,70 a 7,75 millones, un 20 % menos. Con el horario único, la Av. Universitaria y la Av. Las Flores llegan a una saturación de 2,30 y 2,18 en la franja de 7:00; con el escalonado, ningún tramo pasa de 1,06. H1 se cumple con esta población; su confirmación con datos reales depende de la encuesta.`
@@ -725,30 +736,6 @@ agregar(
   )
 );
 
-// --- Referencias (numeradas por orden de primera cita) ---
-const CATALOGO = {
-  correo: "G. Rojas Ferrer, “Unos 1632 accidentes cobran 165 vidas en Junín en los primeros siete meses del año,” *Diario Correo*, Huancayo, Perú, act. 23 oct. 2025. [En línea]. Disponible: https://diariocorreo.pe/edicion/huancayo/unos-1632-accidentes-cobran-165-vidas-en-junin-en-los-primeros-siete-meses-del-ano-noticia/. Accedido: 19 nov. 2026.",
-  pmus: "Perú Construye, “Huancayo avanza en la construcción de su modelo de movilidad urbana sostenible con apoyo del MTC,” 14 may. 2026. [En línea]. Disponible: https://peruconstruye.net/2026/05/14/huancayo-construccion-movilidad-urbana-sostenible-mtc/. Accedido: 19 nov. 2026.",
-  calmell: "F. Bonifacio Caso y A. C. Carrasco Bendezú, “Estudio de impacto vial y propuesta de mitigación en la Av. Calmell del Solar, debido a la apertura del Hospital Regional El Carmen y sede del Poder Judicial – Huancayo,” tesis de bachiller, Universidad Continental, Huancayo, Perú, 2019. [En línea]. Disponible: https://hdl.handle.net/20.500.12394/7477. Accedido: 19 nov. 2026.",
-  dijkstra: "E. W. Dijkstra, “A note on two problems in connexion with graphs,” *Numerische Mathematik*, vol. 1, pp. 269–271, 1959.",
-  cormen: "T. H. Cormen, C. E. Leiserson, R. L. Rivest y C. Stein, *Introduction to Algorithms*, 3.ª ed. Cambridge, MA, EE. UU.: MIT Press, 2009.",
-  wardrop: "J. G. Wardrop, “Some theoretical aspects of road traffic research,” *Proc. Inst. Civil Engineers*, vol. 1, no. 3, pp. 325–378, 1952.",
-  bpr: "Bureau of Public Roads, *Traffic Assignment Manual*. Washington, DC, EE. UU.: U.S. Department of Commerce, 1964.",
-  braess: "D. Braess, “Über ein Paradoxon aus der Verkehrsplanung,” *Unternehmensforschung*, vol. 12, pp. 258–268, 1968.",
-  roughgarden: "T. Roughgarden, *Selfish Routing and the Price of Anarchy*. Cambridge, MA, EE. UU.: MIT Press, 2005.",
-  googlemaps: "Google, “Discover helpful features in Google Maps,” Ayuda de Google Maps, 2026. [En línea]. Disponible: https://support.google.com/maps/answer/6291839. Accedido: 19 nov. 2026.",
-  independencia: "A. Condor Buitron y R. Taipe Paucar, “Mejoramiento del tránsito vehicular y nivel de servicio en la Av. Independencia - carretera central margen derecha, tramo Av. Evitamiento e intersección con Av. Coronel Parra, Junín - 2024,” tesis, Universidad Continental, Huancayo, Perú, 2025. [En línea]. Disponible: https://hdl.handle.net/20.500.12394/17698. Accedido: 19 nov. 2026.",
-  aljassmi: "A. Al Jassmi y M. Ochieng, “Quantifying the benefits of peak spreading as a sustainable solution to addressing traffic congestion within the Al Ain private school zone in Abu Dhabi, United Arab Emirates,” en *Urban Transport XXI*, WIT Trans. Built Environ., vol. 146, pp. 39–51, 2015, doi: 10.2495/UT150041.",
-  he2022: "D. He, Y. Liu, Q. Zhong y D. Z. W. Wang, “On the morning commute problem in a Y-shaped network with individual and household travelers,” *Transportation Science*, vol. 56, no. 4, pp. 848–876, 2022, doi: 10.1287/trsc.2021.1117.",
-  osm: "OpenStreetMap contributors, “OpenStreetMap,” 2026. [En línea]. Disponible: https://www.openstreetmap.org. Datos bajo licencia ODbL. Accedido: 18 nov. 2026.",
-  sharir: "M. Sharir, “A strong-connectivity algorithm and its applications in data flow analysis,” *Computers & Mathematics with Applications*, vol. 7, no. 1, pp. 67–72, 1981.",
-  ley29733: "Congreso de la República del Perú, “Ley N.° 29733, Ley de Protección de Datos Personales,” *Diario Oficial El Peruano*, Lima, Perú, 3 jul. 2011.",
-  hyndman: "R. J. Hyndman y Y. Fan, “Sample quantiles in statistical packages,” *The American Statistician*, vol. 50, no. 4, pp. 361–365, 1996.",
-  sqlite: "D. R. Hipp et al., “SQLite,” versión 3.54.1, 2026. [En línea]. Disponible: https://sqlite.org. Accedido: 19 nov. 2026.",
-  nodejs: "OpenJS Foundation, “Node.js v22 documentation: SQLite,” 2026. [En línea]. Disponible: https://nodejs.org/docs/latest-v22.x/api/sqlite.html. Accedido: 1 dic. 2026.",
-  typescript: "Microsoft, “TypeScript documentation,” 2026. [En línea]. Disponible: https://www.typescriptlang.org/docs/. Accedido: 1 dic. 2026.",
-};
-
 // ================================================================================
 // Apéndices (una columna)
 // ================================================================================
@@ -756,37 +743,39 @@ const apendices = [];
 const apendice = (...e) => e.flat().forEach((x) => apendices.push(x));
 
 apendice(
-  f.seccionSinNumero("Apéndice A. Matriz de la rúbrica y sus evidencias"),
+  f.seccionSinNumero("Apéndice A", { nuevaPagina: true }),
+  f.seccionSinNumero("Matriz de la rúbrica y sus evidencias"),
   P(`La ${TAB("matriz")} relaciona cada competencia de la rúbrica del Track 1 con la evidencia que la sustenta y el integrante que la defiende. Se presenta también como diapositiva final.`, { sinSangria: true, despues: 60 }),
   tabla(
     "matriz",
     "Competencias del Track 1 (nivel N1) y evidencias de Puntual",
     ["Competencia", "Qué pide para Excelente", "Evidencia en Puntual", "Dónde", "Defiende"],
     [
-      ["CG01 Aprendizaje independiente", "Plan, fuentes, registro de avances y reflexión aplicada", "Plan de trabajo, bitácora de aprendizaje, commits por módulo con coautores, reflexión final", "Sec. X, Apéndice B", "Los tres"],
-      ["CG02 Investigación universitaria", "Problema delimitado, fuentes confiables, síntesis", "Formulación, pregunta, fuentes locales, encuesta", "Sec. I, II y IV-B; instrumento de la encuesta", "Los tres"],
-      ["CG03 Comunicación integral", "Ideas ordenadas, vocabulario técnico, recursos visuales", "Informe, presentación, demostración, preparación de la defensa", "Todo, Apéndice D", "Los tres"],
-      ["CG04 Ciudadanía y desarrollo", "Actores, inclusión, privacidad, riesgos y medidas", `Mapa de actores, zonas en lugar de direcciones, perfil accesible, ${TAB("etica")}`, "Sec. IV", "Jhonstyn"],
-      ["CG05 Manejo de información", "Datos organizados, consultas, reportes y visualizaciones", "Bitácora con GPS, encuesta, Q1–Q9, mapas y gráficos SVG", "Sec. VII y IX", "Maricielo"],
-      ["CE01 Matemática", "Variables, restricciones, fórmulas, verificación", "Ecuaciones (1)–(9), ejemplo resuelto a mano, métricas", "Sec. V", "Maricielo"],
-      ["CES01 Desarrollo de software", "Entradas, procesos, salidas; código funcional y legible; pruebas", `Algoritmos 1–2, ${FIG("flujo")}, código en TypeScript con servidor e interfaz, ${TAB("casos")}`, "Sec. VI y IX", "Alessandro"],
-      ["CES02 Datos y analítica", "Entidades, claves, implementación, consultas útiles", `Modelo E-R, esquema SQL, SQLite embebido, Q1–Q9, ${TAB("restricciones")}`, "Sec. VII, Apéndice C", "Maricielo"],
-      ["CES03 Infraestructura", "Componentes físicos y lógicos y diagrama coherente", `${FIG("arquitectura")} y ${TAB("componentes")}`, "Sec. VIII", "Alessandro"],
-      ["CES04 Gestión de TI", "Actores, procesos, análisis sistémico, alternativa", `${FIG("actores")}, ${FIG("proceso")}, ${TAB("causas")}, horario escalonado`, "Sec. IV", "Jhonstyn"],
-      ["CES05 Innovación", "Problema, antecedentes, objetivos, diferenciación", "Paradoja individual-colectiva, Puntual Campus y resultado de H1 con población simulada", "Sec. I–III", "Los tres"],
+      ["CG01 Aprendizaje independiente", "Plan, fuentes, registro de avances y reflexión aplicada", "Plan de trabajo, bitácora de aprendizaje, commits por módulo con coautores, reflexión final", "Organización del trabajo; Apéndice B", "Los tres"],
+      ["CG02 Investigación universitaria", "Problema delimitado, fuentes confiables, síntesis", "Formulación, pregunta, fuentes locales, encuesta", "Introducción, Antecedentes, Población de estudio y datos; instrumento de la encuesta", "Los tres"],
+      ["CG03 Comunicación integral", "Ideas ordenadas, vocabulario técnico, recursos visuales", "Informe, presentación, demostración y defensa", "Todo el informe; presentación", "Los tres"],
+      ["CG04 Ciudadanía y desarrollo", "Actores, inclusión, privacidad, riesgos y medidas", `Mapa de actores, zonas en lugar de direcciones, perfil accesible, ${TAB("etica")}`, "Contexto, actores y ética", "Maricielo"],
+      ["CG05 Manejo de información", "Datos organizados, consultas, reportes y visualizaciones", "Bitácora con GPS, encuesta, Q1–Q9, mapas y gráficos SVG", "Modelo de datos; Plan de pruebas", "Maricielo"],
+      ["CE01 Matemática", "Variables, restricciones, fórmulas, verificación", "Ecuaciones (1)–(9), ejemplo resuelto a mano, métricas", "Modelo matemático", "Jhonstyn"],
+      ["CES01 Desarrollo de software", "Entradas, procesos, salidas; código funcional y legible; pruebas", `Algoritmos 1–2, ${FIG("flujo")}, código en TypeScript con servidor e interfaz, ${TAB("casos")}`, "Diseño algorítmico; Plan de pruebas", "Alessandro"],
+      ["CES02 Datos y analítica", "Entidades, claves, implementación, consultas útiles", `Modelo E-R, esquema SQL, SQLite embebido, Q1–Q9, ${TAB("restricciones")}`, "Modelo de datos; bd/esquema.sql", "Maricielo"],
+      ["CES03 Infraestructura", "Componentes físicos y lógicos y diagrama coherente", `${FIG("arquitectura")} y ${TAB("componentes")}`, "Arquitectura e infraestructura", "Alessandro"],
+      ["CES04 Gestión de TI", "Actores, procesos, análisis sistémico, alternativa", `${FIG("actores")}, ${FIG("proceso")}, ${TAB("causas")}, horario escalonado`, "Contexto, actores y ética", "Jhonstyn"],
+      ["CES05 Innovación", "Problema, antecedentes, objetivos, diferenciación", "Paradoja individual-colectiva, Puntual Campus y resultado de H1 con población simulada", "Introducción, Antecedentes, Objetivos", "Los tres"],
     ],
     [1700, 2300, 3182, 1500, 1600]
   )
 );
 
 apendice(
-  f.seccionSinNumero("Apéndice B. Plantillas de bitácora"),
+  f.seccionSinNumero("Apéndice B", { nuevaPagina: true }),
+  f.seccionSinNumero("Plantillas de bitácora"),
   P(`**Bitácora de aprendizaje** (${TAB("bitacora")}). Una fila por bloque de trabajo y por integrante.`, { sinSangria: true, despues: 40 }),
   tabla(
     "bitacora",
     "Bitácora de aprendizaje (ejemplo de fila)",
     ["Fecha y hora", "Integrante", "Qué necesitaba aprender", "Fuente", "Qué hice", "Dificultad y solución"],
-    [["[[dd/mm hh:mm]]", "[[nombre]]", "Cómo invertir un grafo dirigido", "Cormen [@cormen], documentación de TypeScript", "Función invertir() en grafo.ts", "[[completar]]"]],
+    [["[[dd/mm hh:mm]]", "[[nombre]]", "Cómo invertir un grafo dirigido", "[@!cormen]; documentación de TypeScript [@typescript]", "Función invertir() en grafo.ts", "[[completar]]"]],
     [1300, 1300, 1900, 1800, 1800, 2182]
   ),
   P(`**Bitácora de viajes** (${TAB("csv")}). La app Puntual Bitácora exporta un archivo JSON (formato puntual-bitacora, versión 2) con el alias, el centro de la zona de 250 m, las clases y los viajes. Los viajes grabados incluyen el recorrido GPS completo y sus tramos; el archivo solo sale del teléfono cuando el integrante lo comparte, y en puntual.db se guardan los tramos con sus nodos de subida y bajada, nunca la casa ni el recorrido. Al importarlo, el módulo datos calcula min_real, min_estimado y min_basico.`, { sinSangria: true, despues: 40 }),
@@ -811,50 +800,21 @@ apendice(
   )
 );
 
-apendice(
-  f.seccionSinNumero("Apéndice C. Esquema SQL"),
-  P("Script ejecutado con `bd.exec(esquema)` de node:sqlite y verificado en SQLite 3.54.1 junto con las consultas del Listado 2 (`bd/probar_sql.ts`).", { sinSangria: true, despues: 40 }),
-  f.codigo(
-    "**Listado 3.** esquema.sql",
-    fs.readFileSync(path.join(RAIZ, "..", "bd", "esquema.sql"), "utf8").replace(/\r/g, "").trimEnd().split("\n"),
-    { tam: 15 }
-  )
-);
-
-apendice(
-  f.seccionSinNumero("Apéndice D. Preparación de la defensa individual"),
-  P(`La ficha de defensa evalúa a cada estudiante en seis criterios, en cinco a siete minutos, con al menos cinco tipos de pregunta. Los seis criterios se aplican a cada integrante, no solo los de su rol: cada uno prepara respuestas sobre su propio módulo y sobre los temas comunes (Dijkstra, P80, BPR, la arquitectura y la protección de datos), con evidencia del repositorio y de la bitácora (${TAB("defensa")}).`, { sinSangria: true, despues: 40 }),
-  tabla(
-    "defensa",
-    "Preguntas probables por integrante",
-    ["Tipo de pregunta", "Alessandro (algoritmos)", "Maricielo (datos y predicción)", "Jhonstyn (interfaz y pruebas)"],
-    [
-      ["Contribución", "¿Qué módulos escribiste y qué decisiones tomaste?", "¿Qué tablas, consultas y funciones de datos.ts escribiste?", "¿Cómo construiste la interfaz web y las pruebas?"],
-      ["Problema y datos", "¿De dónde sale la red vial y por qué el transporte público queda como trabajo futuro?", "¿Cuántos viajes y respuestas de encuesta hay y cómo se registraron?", "¿Qué datos ve el usuario y cuáles no?"],
-      ["Técnica", "¿Por qué Dijkstra y no BFS? ¿Por qué basta un Dijkstra inverso?", "¿Por qué percentil 80 y no promedio? ¿Por qué la clave compuesta de resultado_tramo?", "¿Qué valida la prueba A6? ¿Cómo se genera el SVG?"],
-      ["Infraestructura, seguridad y gestión", "¿Por qué basta una laptop? ¿Qué pasa sin internet?", "¿Cómo se protege y respalda puntual.db?", "¿Cómo se conecta el celular a la laptop y qué datos viajan?"],
-      ["Riesgos, ética, innovación", "¿Cuánto cuesta la ruta segura?", "¿Por qué guardar la zona y no la dirección? ¿Qué exige la Ley 29733?", "¿Qué gana la universidad con Campus?"],
-      ["Reflexión", "La dificultad registrada en tu bitácora", "La dificultad registrada en tu bitácora", "La dificultad registrada en tu bitácora"],
-    ],
-    [1700, 2860, 2860, 2862]
-  )
-);
-
 // ================================================================================
 // Ensamblado
 // ================================================================================
-const pie = f.piePagina("CodeJAM · Puntual · III Hackathon UPLA 2026");
 const documento = new d.Document({
   creator: "Equipo CodeJAM",
-  title: "Puntual: hora de salida, transbordo óptimo y simulación colectiva de llegadas",
-  description: "Informe en formato IEEE del proyecto Puntual (Track 1)",
+  title: TITULO,
+  description: "Informe en formato APA 7 del proyecto Puntual (Track 1)",
   styles: f.estilos(),
   numbering: f.numeracion(),
   sections: [
-    { properties: f.propiedadesSeccion(1), footers: pie, children: encabezado },
-    { properties: f.propiedadesSeccion(2, d.SectionType.CONTINUOUS), footers: pie, children: cuerpo },
-    { properties: f.propiedadesSeccion(1, d.SectionType.NEXT_PAGE), footers: pie, children: apendices },
-    { properties: f.propiedadesSeccion(2, d.SectionType.NEXT_PAGE), footers: pie, children: [f.seccionSinNumero("Referencias"), ...f.referencias(CATALOGO)] },
+    {
+      properties: f.propiedadesSeccion(1),
+      headers: f.encabezadoPagina(),
+      children: [...encabezado, ...cuerpo, f.seccion("Referencias", { nuevaPagina: true }), ...f.referencias(), ...apendices],
+    },
   ],
 });
 

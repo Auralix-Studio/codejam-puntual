@@ -1,0 +1,9 @@
+# Solo se envía lo que necesita el servidor; nunca datos personales ni la base local.
+*
+!package.json
+!package-lock.json
+!tsconfig.json
+!src/**
+!web/**
+web/dist
+!datos/red.json

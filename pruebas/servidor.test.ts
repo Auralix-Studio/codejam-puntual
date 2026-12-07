@@ -4,7 +4,9 @@ import type { AddressInfo } from "node:net";
 import http from "node:http";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Mapa, PedidoPlan, RespuestaPlan } from "../src/compartido/api.ts";
+import { clasificarLluvia, proximaHora } from "../src/servidor/clima.ts";
 import { trazarLinea } from "../src/servidor/lineas.ts";
+import { traficoEstimado } from "../src/servidor/trafico.ts";
 import { crearServicio, responderPlan, type Servicio } from "../src/servidor/planificador.ts";
 import { crearServidor } from "../src/servidor/servidor.ts";
 import { CENTRO, UPLA, redDelSector } from "./ayuda.ts";
@@ -134,6 +136,14 @@ describe("validación de pedidos", () => {
     expect((await fetch(`${base}/api/otra`)).status).toBe(404);
   });
 
+  it("la app Flutter puede usar la API desde otro origen (CORS y consulta previa)", async () => {
+    const previa = await fetch(`${base}/api/plan`, { method: "OPTIONS" });
+    expect(previa.status).toBe(204);
+    expect(previa.headers.get("access-control-allow-methods")).toMatch(/POST/);
+    expect(previa.headers.get("access-control-allow-headers")).toMatch(/Content-Type/i);
+    expect((await fetch(`${base}/api/mapa`)).headers.get("access-control-allow-origin")).toBe("*");
+  });
+
   it("no entrega archivos fuera de web/dist", async () => {
     const res = await fetch(`${base}/..%2f..%2fpackage.json`);
     expect([404, 503]).toContain(res.status);
@@ -173,5 +183,47 @@ describe("líneas de combi", () => {
     const plan = exigirOk(responderPlan(conLinea, { ...PEDIDO, modo: "combi", linea: lineaDePrueba.nombre }));
     expect(plan.recomendada.minutos.transbordo).toBeGreaterThanOrEqual(3); // espera = frecuencia / 2
     expect(plan.recomendada.tramosVehiculo.length).toBeGreaterThan(0);
+  });
+});
+
+describe("clima automático (Open-Meteo)", () => {
+  it("clasifica la intensidad de lluvia en los tres niveles del modelo", () => {
+    expect(clasificarLluvia(0)).toBe("sin");
+    expect(clasificarLluvia(0.19)).toBe("sin");
+    expect(clasificarLluvia(0.2)).toBe("ligera");
+    expect(clasificarLluvia(2.49)).toBe("ligera");
+    expect(clasificarLluvia(2.5)).toBe("intensa");
+  });
+
+  it("busca el pronóstico de la próxima vez que llega la hora de entrada, en hora de Lima", () => {
+    // 2026-12-07 05:00 en Lima = 10:00 UTC
+    const ahora = new Date("2026-12-07T10:00:00Z");
+    expect(proximaHora("07:00", ahora)).toBe("2026-12-07T07:00");
+    expect(proximaHora("07:45", ahora)).toBe("2026-12-07T07:00");
+    expect(proximaHora("04:30", ahora)).toBe("2026-12-08T04:00"); // ya pasó: mañana
+  });
+
+  it("una hora mal escrita responde 400 sin consultar el clima", async () => {
+    const res = await fetch(`${base}/api/clima?hora=7am`);
+    expect(res.status).toBe(400);
+  });
+});
+
+describe("tráfico estimado por el modelo", () => {
+  it("en hora punta las avenidas van 1,6 veces más lento y las calles locales 1,25", () => {
+    const r = traficoEstimado("06:40", "sin");
+    expect(r).toEqual({ ok: true, hora: "06:40", horaPunta: true, franja: "06:30–08:15", factores: { principal: 1.6, local: 1.25 } });
+  });
+
+  it("fuera de hora punta hay flujo libre, salvo lo que añade la lluvia", () => {
+    const r = traficoEstimado("10:00", "intensa");
+    expect(r.ok && r.horaPunta).toBe(false);
+    expect(r.ok && r.factores).toEqual({ principal: 1.3, local: 1.3 });
+  });
+
+  it("la API valida la hora y la lluvia", async () => {
+    expect((await fetch(`${base}/api/trafico?hora=06:40&lluvia=sin`)).status).toBe(200);
+    expect((await fetch(`${base}/api/trafico?hora=6:40`)).status).toBe(400);
+    expect((await fetch(`${base}/api/trafico?hora=06:40&lluvia=nieve`)).status).toBe(400);
   });
 });

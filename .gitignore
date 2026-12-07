@@ -18,3 +18,14 @@ Thumbs.db
 
 # Guías de defensa individual (material interno de estudio)
 docs/defensa/
+
+# Material interno que no forma parte de los entregables
+datos/crudo/
+docs/propuesta.docx
+docs/herramientas/generar_propuesta.cjs
+docs/herramientas/renderizar_logo.py
+
+# Datos de campo y respuestas de la encuesta: no se publican
+datos/lineas_combi.json
+*.csv
+*.csv.zip

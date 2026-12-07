@@ -1,0 +1,39 @@
+# Publica las láminas (carpeta presentacion/) en GitHub Pages, con el dominio laminas.aurx.pro.
+# Se ejecuta en cada push a main que cambie presentacion/, o a mano desde la pestaña Actions.
+name: Láminas en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["presentacion/**", ".github/workflows/laminas.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar el sitio solo con lo que se ve en las láminas
+        run: |
+          mkdir _sitio
+          cp -r presentacion/index.html presentacion/estilo.css presentacion/datos.js \
+                presentacion/completar.js presentacion/presentacion.js presentacion/fuentes _sitio/
+          echo "laminas.aurx.pro" > _sitio/CNAME
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _sitio
+      - id: despliegue
+        uses: actions/deploy-pages@v4

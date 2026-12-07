@@ -52,10 +52,10 @@ web/              Interfaz web (Vite): portada (/) y app (/app/) con formulario,
 pruebas/          Casos de prueba del informe (Vitest)
 herramientas/     Medición, referencia en Python, carga de la bitácora y catálogo de la app
 bitacora_app/     App Flutter «Puntual Bitácora» (ver bitacora_app/README.md)
+puntual_app/      App Flutter «Puntual»: pide al servidor el plan de viaje y lo muestra en el mapa
 datos/            Red vial del sector (OpenStreetMap, ODbL)
   red.json        6645 nodos, 9668 tramos y 40 lugares
   puntual.db      Base SQLite; la crea npm start (no se sube al repositorio)
-  crudo/          Descargas originales de la API Overpass
   bitacora/       Archivos JSON exportados por la app (no se suben al repositorio)
   encuesta/       respuestas.csv de Google Forms (no se sube al repositorio)
 bd/               Modelo de datos
@@ -63,14 +63,11 @@ bd/               Modelo de datos
   consultas.sql   Consultas Q1 a Q9 y borrado B1
   probar_sql.ts   Verifica el esquema y las consultas con datos de ejemplo
 docs/             Documentación del proyecto
-  CodeJAM_Puntual_Informe_IEEE.docx
+  CodeJAM_Puntual_Informe_APA.docx  Informe (normas APA 7)
   CodeJAM_Puntual_Encuesta.docx
   encuesta/       Script que crea la encuesta en Google Forms y guía para aplicarla
-  propuesta.docx  Idea principal para el asesor
   figuras/        Figuras del informe (PNG) y sus fuentes (HTML/SVG); logo/ con el logo de Puntual
   herramientas/   Generadores de los documentos y de las figuras
-  diseno/         Versiones anteriores del diseño
-  referencia/     Bases, rúbrica del Track 1 y ficha de defensa
 ```
 
 ## Cómo ejecutar
@@ -126,12 +123,9 @@ Los generadores usan la biblioteca `docx` instalada de forma global (`npm instal
 ```
 node herramientas/mapa_sector.ts
 bash herramientas/renderizar_figuras.sh
-python herramientas/renderizar_logo.py     # logo en PNG e íconos de la app
 NODE_PATH="$APPDATA/npm/node_modules" node herramientas/generar_informe.cjs
 NODE_PATH="$APPDATA/npm/node_modules" node herramientas/generar_encuesta.cjs
 ```
-
-`propuesta.docx` se editó a mano en Word; `generar_propuesta.cjs` lo reemplazaría.
 
 ## Uso de inteligencia artificial
 

@@ -194,7 +194,7 @@
 
   // ------------------------------------------------------------------ demostración en vivo
   // En la laptop (archivo local) la demo es el servidor local; publicada en laminas.<dominio>,
-  // es la app que expone el túnel de Cloudflare en puntual.<dominio>.
+  // es la app del servidor de Azure en puntual.<dominio>.
   const publicada = location.protocol === 'https:' && location.hostname.startsWith('laminas.');
   const DEMO = publicada ? `https://puntual.${location.hostname.slice('laminas.'.length)}/app/` : 'http://localhost:3000/app/';
   document.querySelectorAll('[data-demo-url]').forEach((e) => { e.textContent = DEMO.replace(/^https?:\/\/|\/$/g, ''); });

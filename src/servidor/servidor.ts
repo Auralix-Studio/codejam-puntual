@@ -12,6 +12,8 @@ import zlib from "node:zlib";
 import { prepararRed } from "../nucleo/contexto.ts";
 import { leerRed } from "../nucleo/red.ts";
 import { crearCampus } from "./campus.ts";
+import { climaPara } from "./clima.ts";
+import { traficoEstimado } from "./trafico.ts";
 import { cargarLineas } from "./lineas.ts";
 import { construirMapa, crearServicio, responderPlan, type Servicio } from "./planificador.ts";
 
@@ -31,6 +33,14 @@ const TIPOS: Readonly<Record<string, string>> = {
   ".webmanifest": "application/manifest+json",
 };
 
+// La app Puntual (Flutter) también puede ejecutarse como página web desde otra dirección: se permite
+// leer la API desde cualquier origen. La API solo calcula; no guarda ni devuelve datos personales.
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+} as const;
+
 const enviar = (res: http.ServerResponse, req: http.IncomingMessage, estado: number, tipo: string, cuerpo: string | Buffer): void => {
   const aceptaGzip = /\bgzip\b/.test(String(req.headers["accept-encoding"] ?? ""));
   const datos = aceptaGzip ? zlib.gzipSync(cuerpo) : Buffer.from(cuerpo);
@@ -38,6 +48,7 @@ const enviar = (res: http.ServerResponse, req: http.IncomingMessage, estado: num
     "Content-Type": tipo,
     "Content-Length": datos.length,
     "Cache-Control": "no-store",
+    ...CORS,
     ...(aceptaGzip ? { "Content-Encoding": "gzip" } : {}),
   });
   res.end(datos);
@@ -85,7 +96,9 @@ export const crearServidor = (servicio: Servicio, rutaBd?: string): http.Server 
   return http.createServer(async (req, res) => {
     const url = new URL(req.url ?? "/", "http://localhost");
     try {
-      if (req.method === "GET" && url.pathname === "/api/mapa") {
+      if (req.method === "OPTIONS" && url.pathname.startsWith("/api/")) {
+        res.writeHead(204, CORS).end(); // consulta previa del navegador antes de un POST con JSON
+      } else if (req.method === "GET" && url.pathname === "/api/mapa") {
         enviar(res, req, 200, TIPOS[".json"]!, mapa);
       } else if (req.method === "POST" && url.pathname === "/api/plan") {
         let cuerpo: unknown;
@@ -97,6 +110,12 @@ export const crearServidor = (servicio: Servicio, rutaBd?: string): http.Server 
         }
         const respuesta = responderPlan(servicio, cuerpo);
         enviarJson(res, req, respuesta.ok || respuesta.mensaje.startsWith("No hay ruta") ? 200 : 400, respuesta);
+      } else if (req.method === "GET" && url.pathname === "/api/clima") {
+        const respuesta = await climaPara(url.searchParams.get("hora") ?? "");
+        enviarJson(res, req, respuesta.ok ? 200 : 400, respuesta);
+      } else if (req.method === "GET" && url.pathname === "/api/trafico") {
+        const respuesta = traficoEstimado(url.searchParams.get("hora") ?? "", url.searchParams.get("lluvia") ?? "sin");
+        enviarJson(res, req, respuesta.ok ? 200 : 400, respuesta);
       } else if (req.method === "GET" && url.pathname === "/api/campus") {
         const respuesta = campus();
         enviarJson(res, req, respuesta.ok ? 200 : 500, respuesta);
